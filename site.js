@@ -11,7 +11,9 @@ function afficher() {
   if (!document.querySelector('.page#' + nom)) nom = 'accueil';
   document.querySelectorAll('.page').forEach(function (p) { p.classList.toggle('ouverte', p.id === nom); });
   nav.querySelectorAll('a:not(.bouton)').forEach(function (a) { a.classList.toggle('actif', a.hash === '#' + nom); });
-  document.getElementById('appel').hidden = nom === 'contact';
+  var appel = document.getElementById('appel');
+  appel.hidden = nom === 'contact';
+  ecrire(appel, nom === 'formation' || nom === 'crm' ? nom : 'general');
   nav.classList.remove('ouvert'); menu.setAttribute('aria-expanded', 'false');
   ecrire(document.getElementById('contact'), sujet);
   if (nom === 'contact') document.querySelector('#formulaire select').value = choix[sujet] || '';
@@ -25,9 +27,11 @@ document.addEventListener('click', function (e) {
     var page = document.querySelector('.page.ouverte').id;
     sujet = a.dataset.sujet || (choix[page] ? page : 'general');
   }
-  history.replaceState(null, '', a.getAttribute('href'));
+  if (a.hash !== (location.hash || '#accueil')) history.pushState(null, '', a.getAttribute('href'));
   afficher();
 });
+// Le bouton « Retour » du téléphone ramène à la page précédente du site
+window.addEventListener('popstate', afficher);
 menu.addEventListener('click', function () { menu.setAttribute('aria-expanded', String(nav.classList.toggle('ouvert'))); });
 // La demande arrive dans le Pipeline du portail. La clé est publique : elle permet seulement d'envoyer une demande.
 var DEMANDE = { url: 'https://fdxqmmudhhofvtuxntqu.supabase.co/rest/v1/rpc/korpo_demande_site', cle: 'sb_publishable_3O9kZKQw37CbTWvqM__9Rw_EneiNPpo' };
@@ -109,14 +113,14 @@ document.getElementById('formulaire').addEventListener('submit', function (e) {
 })();
 // La maison en 3D de l'accueil : chargée après le reste, seulement si l'appareil le permet
 function batirMaison() {
-  var bloc = document.querySelector('.ouverture'), cadre = document.getElementById('maison'), metiers = document.getElementById('metiers');
+  var bloc = document.getElementById('chantier'), cadre = document.getElementById('maison'), metiers = document.getElementById('metiers');
   function sansMaison() { bloc.classList.add('sans-maison'); }
   try { if (!document.createElement('canvas').getContext('webgl2')) return sansMaison(); } catch (e) { return sansMaison(); }
   if (navigator.connection && navigator.connection.saveData) return sansMaison();
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=5').then(function (m) {
+    import('./maison.js?v=6').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, surEtape: function (s) {
         metiers.querySelectorAll('button').forEach(function (b) { b.classList.toggle('ici', !!s && s.metier === b.dataset.metier); });
       } });
