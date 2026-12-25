@@ -107,6 +107,27 @@ document.getElementById('formulaire').addEventListener('submit', function (e) {
   zone.addEventListener('input', calculer);
   calculer();
 })();
+// La maison en 3D de l'accueil : chargée après le reste, seulement si l'appareil le permet
+function batirMaison() {
+  var bloc = document.querySelector('.ouverture'), cadre = document.getElementById('maison'), metiers = document.getElementById('metiers');
+  function sansMaison() { bloc.classList.add('sans-maison'); }
+  try { if (!document.createElement('canvas').getContext('webgl2')) return sansMaison(); } catch (e) { return sansMaison(); }
+  if (navigator.connection && navigator.connection.saveData) return sansMaison();
+  var guet = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    guet.disconnect();
+    import('./maison.js?v=5').then(function (m) {
+      var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, surEtape: function (s) {
+        metiers.querySelectorAll('button').forEach(function (b) { b.classList.toggle('ici', !!s && s.metier === b.dataset.metier); });
+      } });
+      metiers.classList.remove('attend');
+      metiers.addEventListener('click', function (e) { var b = e.target.closest('[data-metier]'); if (b) maison.montrer(b.dataset.metier); });
+      window.maison3d = maison;
+    }).catch(sansMaison);
+  });
+  guet.observe(cadre);
+}
+if (document.readyState === 'complete') batirMaison(); else window.addEventListener('load', batirMaison);
 afficher();
 // Démo du CRM : chaque plan ne décrit que ce qui change par rapport au précédent
 (function () {
