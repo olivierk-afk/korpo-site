@@ -2,7 +2,7 @@
 var nav = document.getElementById('nav'), menu = document.getElementById('menu');
 // Le service d'où vient le visiteur ajuste les phrases et le formulaire
 var sujet = 'general';
-var choix = { representants: 'representant', formation: 'formation', trousse: 'trousse', crm: 'crm', rdv: 'rdv' };
+var choix = { representants: 'representant', formation: 'formation', crm: 'crm', rdv: 'rdv' };
 function ecrire(zone, cle) {
   zone.querySelectorAll('[data-pour]').forEach(function (e) { e.hidden = e.dataset.pour !== cle; });
 }
@@ -14,7 +14,6 @@ function afficher() {
   document.getElementById('appel').hidden = nom === 'contact';
   nav.classList.remove('ouvert'); menu.setAttribute('aria-expanded', 'false');
   ecrire(document.getElementById('contact'), sujet);
-  ecrire(document.getElementById('appel'), choix[nom] ? nom : 'general');
   if (nom === 'contact') document.querySelector('#formulaire select').value = choix[sujet] || '';
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -33,16 +32,19 @@ menu.addEventListener('click', function () { menu.setAttribute('aria-expanded', 
 // La demande arrive dans le Pipeline du portail. La clé est publique : elle permet seulement d'envoyer une demande.
 var DEMANDE = { url: 'https://fdxqmmudhhofvtuxntqu.supabase.co/rest/v1/rpc/korpo_demande_site', cle: 'sb_publishable_3O9kZKQw37CbTWvqM__9Rw_EneiNPpo' };
 var ouvertLe = Date.now(), envoi = false;
+function demander(v, interet, message) {
+  return fetch(DEMANDE.url, { method: 'POST', headers: { apikey: DEMANDE.cle, 'Content-Type': 'application/json' }, body: JSON.stringify({ p: {
+    nom: v.nom.value, entreprise: v.entreprise.value, interet: interet, telephone: v.telephone.value, courriel: v.courriel.value,
+    consentement: v.consentement.checked, site_web: v.site_web.value, message: message, duree: Date.now() - ouvertLe } }) })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+}
 document.getElementById('formulaire').addEventListener('submit', function (e) {
   e.preventDefault();
   if (envoi) return;
   var form = e.target, retour = document.getElementById('retour'), bouton = form.querySelector('[type="submit"]'), v = form.elements;
   envoi = bouton.disabled = true;
   retour.textContent = 'Envoi en cours…';
-  fetch(DEMANDE.url, { method: 'POST', headers: { apikey: DEMANDE.cle, 'Content-Type': 'application/json' }, body: JSON.stringify({ p: {
-    nom: v.nom.value, entreprise: v.entreprise.value, interet: v.interet.value, telephone: v.telephone.value, courriel: v.courriel.value,
-    consentement: v.consentement.checked, site_web: v.site_web.value, duree: Date.now() - ouvertLe } }) })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  demander(v, v.interet.value, '')
     .then(function (r) {
       if (r.ok) form.reset();
       retour.textContent = r.ok ? 'Merci ! Votre demande est reçue. Nous vous rappelons bientôt.' : r.message;
@@ -50,49 +52,62 @@ document.getElementById('formulaire').addEventListener('submit', function (e) {
     .catch(function () { retour.textContent = 'La demande n’a pas pu partir. Réessayez, ou appelez-nous au 514-718-6809.'; })
     .then(function () { envoi = bouton.disabled = false; });
 });
-// Animations : le contenu reste visible si elles ne peuvent pas démarrer
-var entete = document.querySelector('header'), progres = document.getElementById('progres');
-function defilement() {
-  var max = document.documentElement.scrollHeight - innerHeight;
-  progres.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
-  entete.classList.toggle('serre', scrollY > 30);
-}
-addEventListener('scroll', defilement, { passive: true });
-document.addEventListener('pointermove', function (e) {
-  var c = e.target.closest && e.target.closest('.carte');
-  if (!c) return;
-  var r = c.getBoundingClientRect();
-  c.style.setProperty('--x', (e.clientX - r.left) + 'px');
-  c.style.setProperty('--y', (e.clientY - r.top) + 'px');
-});
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  var i;
-  document.querySelectorAll('h1').forEach(function (h) {
-    i = 0;
-    var textes = [], marche = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), n;
-    while ((n = marche.nextNode())) textes.push(n);
-    textes.forEach(function (t) {
-      var f = document.createDocumentFragment();
-      t.textContent.split(/(\s+)/).forEach(function (m) {
-        if (!m.trim()) { f.append(m); return; }
-        var s = document.createElement('span');
-        s.className = 'mot'; s.style.setProperty('--i', i++); s.textContent = m; f.append(s);
-      });
-      t.replaceWith(f);
+// Débloquer une trousse : les coordonnées d'abord, le téléchargement ensuite. Une seule fois ouvre les trois.
+(function () {
+  var TROUSSES = { suivi: ['Le suivi des soumissions', 'le-suivi-des-soumissions'], visite: ['De la visite au dépôt', 'de-la-visite-au-depot'], route: ['Des ventes sur la route', 'des-ventes-sur-la-route'] };
+  var fenetre = document.getElementById('debloquer'), form = document.getElementById('trousse-form'), prete = document.getElementById('trousse-prete');
+  var retour = document.getElementById('trousse-retour'), voulue = 'suivi', enCours = false;
+  function lien(cle, texte, classe) {
+    var a = document.createElement('a');
+    a.href = 'trousses/' + TROUSSES[cle][1] + '.pdf'; a.download = 'Korpo - ' + TROUSSES[cle][0] + '.pdf'; a.className = classe; a.textContent = texte;
+    return a;
+  }
+  function ouvrirTout() {
+    var liens = document.getElementById('trousse-liens');
+    liens.replaceChildren(lien(voulue, 'Télécharger « ' + TROUSSES[voulue][0] + ' »', 'bouton'));
+    Object.keys(TROUSSES).forEach(function (cle) {
+      if (cle !== voulue) liens.append(lien(cle, TROUSSES[cle][0], 'bouton vide2'));
+      var b = document.querySelector('[data-trousse="' + cle + '"]');
+      b.parentNode.classList.add('ouverte-trousse');
+      b.replaceWith(lien(cle, 'Télécharger', 'bouton'));
     });
+    form.hidden = true; prete.hidden = false; prete.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-trousse]'), voir = e.target.closest('[data-voir]');
+    if (voir) document.getElementById(voir.dataset.voir).closest('section').scrollIntoView({ behavior: 'smooth' });
+    if (b) { voulue = b.dataset.trousse; document.getElementById('trousse-nom').textContent = '« ' + TROUSSES[voulue][0] + ' », gratuite. Le téléchargement est immédiat.'; retour.textContent = ''; fenetre.showModal(); }
+    if (e.target === fenetre || e.target.closest('[data-fermer]')) fenetre.close();
   });
-  var oeil = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); oeil.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.chiffre, section h2, section .sous, .carte, .vide, .ecran, .ligne, details, .fin').forEach(function (el) {
-    el.classList.add('revele');
-    el.style.setProperty('--d', (Array.prototype.indexOf.call(el.parentNode.children, el) % 4) * 90 + 'ms');
-    oeil.observe(el);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (enCours) return;
+    var bouton = form.querySelector('[type="submit"]');
+    enCours = bouton.disabled = true; retour.textContent = 'Un instant…';
+    demander(form.elements, 'trousse', 'Trousse débloquée : ' + TROUSSES[voulue][0] + '.')
+      .then(function (r) { if (r.ok) { form.reset(); ouvrirTout(); } else retour.textContent = r.message; })
+      .catch(function () { retour.textContent = 'La demande n’a pas pu partir. Réessayez, ou appelez-nous au 514-718-6809.'; })
+      .then(function () { enCours = bouton.disabled = false; });
   });
-  document.documentElement.classList.add('anim');
-}
+})();
+// Le coût des soumissions perdues : perdues × montant moyen × marge × part récupérable
+(function () {
+  var zone = document.getElementById('calcul'), champs = zone.querySelectorAll('input');
+  var argent = function (n) { return Math.round(n).toLocaleString('fr-CA') + ' $'; };
+  function calculer() {
+    var v = {};
+    champs.forEach(function (c) {
+      v[c.name] = Number(c.value);
+      c.parentNode.querySelector('output').textContent = c.name === 'montant' ? argent(v.montant) : c.value + (c.name === 'perdues' ? '' : ' %');
+    });
+    var mois = v.perdues * v.montant * v.marge / 100 * v.part / 100;
+    document.getElementById('calcul-mois').textContent = argent(mois);
+    document.getElementById('calcul-an').textContent = argent(mois * 12) + ' par année';
+  }
+  zone.addEventListener('input', calculer);
+  calculer();
+})();
 afficher();
-defilement();
 // Démo du CRM : chaque plan ne décrit que ce qui change par rapport au précédent
 (function () {
   var q = function (id) { return document.getElementById('dm-' + id); };
