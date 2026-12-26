@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/crm-tableau.jpg">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <header><div class="large">
@@ -469,7 +469,7 @@
   <div class="large">
     <div class="tete-crm">
       <h1>Sachez si un chantier est payant avant de le commencer</h1>
-      <p class="intro">Un CRM fait pour la construction : clients, soumissions, équipes, heures et factures au même endroit. Il s’utilise sur un téléphone.</p>
+      <p class="intro">Korpo CRM est fait pour la construction : clients, soumissions, équipes, heures et factures au même endroit. Il s’utilise sur un téléphone.</p>
       <div class="actions"><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits, sans carte</a><button class="lien" type="button" data-film>Voir la vidéo d’une minute</button><a class="lien" href="https://crm.korposolutions.com/tests/voir.html?visite" target="_blank" rel="noopener">Explorer la démonstration</a></div>
     </div>
     <div class="film" id="film" role="region" aria-label="Vidéo : le CRM en une minute">
@@ -521,6 +521,7 @@
       <details><summary>J’ai déjà une liste de clients. Je dois tout retaper ?</summary><p>Non. Prenez votre fichier Excel ou CSV, ou l’exportation de QuickBooks ou de Google Contacts. Le CRM reconnaît les colonnes et met les doublons de côté.</p></details>
       <details><summary>Je ne suis pas bon avec les ordinateurs.</summary><p>Un guide vous montre quoi faire, une étape à la fois, jusqu’à votre première facture. Tout se fait aussi au téléphone.</p></details>
       <details><summary>Ça marche avec mon comptable et QuickBooks ?</summary><p>Vous téléchargez vos factures, vos paiements et vos dépenses dans un fichier prêt pour votre comptable. Le branchement direct à QuickBooks n’est pas encore offert.</p></details>
+      <details><summary>Mes courriels peuvent partir de mon Gmail ?</summary><p>Oui, c’est prévu : cette option de Korpo CRM ouvrira dès que Google l’aura approuvée. Vous connectez votre compte, et vos soumissions, vos factures et vos relances partent de votre adresse. Korpo CRM demande seulement le droit d’envoyer : il ne peut pas lire votre boîte. Tout est expliqué dans la <a href="confidentialite.html">politique de confidentialité</a>. En attendant, vos envois partent de notre service de courriel, au nom de votre entreprise.</p></details>
       <details><summary>À qui appartiennent mes données ?</summary><p>À vous. Elles sont hébergées aux États-Unis, et nous ne les vendons pas. Les détails sont dans les <a href="https://crm.korposolutions.com/conditions.html" target="_blank" rel="noopener">conditions d’utilisation</a>.</p></details>
       <p class="note">Vous avez déjà un compte ? <a href="https://crm.korposolutions.com/" target="_blank" rel="noopener">Se connecter au CRM</a></p>
     </section>
@@ -793,6 +794,6 @@
   <p class="pied-fin"><span>© 2026 Korpo Solutions</span><a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=24"></script>
+<script src="site.js?v=25"></script>
 </body>
 </html>
