@@ -286,3 +286,19 @@ section.mot{display:grid;grid-template-columns:minmax(0,.8fr) 1fr;gap:0 56px;ali
 header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 /* Au téléphone, seize lignes se croiseraient : seule celle du service en cours ou touché se montre, les points restent */
 .traits .choisi polyline{stroke:var(--or);stroke-width:2}.traits .choisi circle{fill:var(--or)}@media(max-width:920px){.traits g:not(.ici):not(.choisi) polyline{opacity:0}}
+/* La page des prix */
+.rythme{border:0;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:10px}.rythme legend{font-weight:600;margin-bottom:12px;padding:0}.rythme input{position:absolute;opacity:0;width:1px;height:1px}
+.rythme label{position:relative;cursor:pointer}.rythme span{display:block;border:2px solid var(--trait);border-radius:8px;padding:12px 22px;font-weight:600;font-size:18px;background:#fff}.rythme small{display:block;font-size:15px;font-weight:400;color:var(--doux)}
+.rythme input:checked+span{background:var(--noir);border-color:var(--noir);color:#fff}.rythme input:checked+span small{color:#d2d0ca}.rythme input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.cartes-prix{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.cartes-prix article{border:1px solid var(--trait);border-radius:8px;background:#fff;padding:24px 22px;display:flex;flex-direction:column}.cartes-prix h2{font-size:20px;margin:0 0 12px}
+.montant{margin:0 0 20px;color:var(--doux);font-size:16px}.montant strong{display:block;font-size:44px;line-height:1.1;color:var(--texte);font-variant-numeric:tabular-nums}.montant small{display:block;font-size:15px;margin-top:8px}.cartes-prix .bouton{margin-top:auto;padding:14px 8px}
+.tarifs .par-an,.tarifs:has([value=an]:checked) .par-mois{display:none}.tarifs:has([value=an]:checked) .par-an{display:block}
+.inclus{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.inclus li{padding:16px 0;border-top:1px solid var(--trait)}.inclus b{display:block;font-size:19px}
+.mise-en-place{background:var(--gris);border-radius:8px;padding:32px 34px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px 44px;align-items:center}.mise-en-place h2{margin-bottom:8px}
+.reponses h3{margin:24px 0 4px}.reponses p{max-width:44em}
+@media(max-width:920px){.cartes-prix{grid-template-columns:1fr 1fr;gap:12px}.cartes-prix article{padding:20px 16px}.montant strong{font-size:36px}.inclus{grid-template-columns:1fr}.mise-en-place{grid-template-columns:1fr;padding:24px 20px}}
+@media(max-width:420px){.cartes-prix{grid-template-columns:1fr}.rythme label{flex:1}.rythme span{padding:12px 12px}}
+/* En défilant, chaque bloc monte doucement et devient visible */
+@media screen{.a-venir{opacity:0;transform:translateY(42px)}.a-venir.venu{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.6,.2,1) var(--attend,0s),transform .8s cubic-bezier(.2,.6,.2,1) var(--attend,0s)}}
+.rythme label{display:grid}
+@media(min-width:921px) and (max-width:1120px){nav{gap:15px}nav a:not(.bouton){font-size:15px}nav .bouton{white-space:nowrap;padding:10px 12px;font-size:15px}.marque{white-space:nowrap}}

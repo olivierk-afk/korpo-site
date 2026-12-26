@@ -13,13 +13,13 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/crm-tableau.jpg">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <header><div class="large">
   <a class="marque" href="#accueil" title="Retour à l’accueil"><img src="img/logo.png" alt="">Korpo Solutions</a>
   <nav id="nav">
-    <a href="#accueil">Accueil</a><a href="#representants">Représentants</a><a href="#formation">Formation</a><a href="#crm">CRM</a><a href="#resultats">Résultats</a><a href="#apropos">À propos</a><a class="bouton" href="#contact">Réserver un appel</a>
+    <a href="#accueil">Accueil</a><a href="#representants">Représentants</a><a href="#formation">Formation</a><a href="#crm">CRM</a><a href="#prix">Prix</a><a href="#resultats">Résultats</a><a href="#apropos">À propos</a><a class="bouton" href="#contact">Réserver un appel</a>
   </nav>
   <button type="button" class="menu" id="menu" aria-expanded="false">Menu</button>
 </div></header>
@@ -508,11 +508,13 @@
       <h2>Le prix dépend de la taille de votre équipe</h2>
       <p class="sous">Toutes les fonctions sont incluses. Par mois, c’est sans engagement. Par année, vous payez 11 mois pour 12. Les 14 premiers jours sont gratuits, sans carte. Ensuite, vous vous abonnez dans le CRM.</p>
       <div class="prix">
-        <div><span>1 à 5 employés</span><strong>149 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 1 639 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
-        <div><span>6 à 25 employés</span><strong>229 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 2 519 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
-        <div><span>26 à 50 employés</span><strong>349 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 3 839 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>1 à 3 employés</span><strong>149 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 1 639 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>4 à 10 employés</span><strong>249 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 2 739 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>11 à 25 employés</span><strong>399 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 4 389 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>26 à 50 employés</span><strong>599 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 6 589 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
         <div><span>Plus de 50 employés</span><strong><small>Prix sur demande</small></strong><a class="lien" href="#contact" data-sujet="crm">Écrivez-nous</a></div>
       </div>
+      <p class="note"><a href="#prix">Voir les prix par mois et par année, et ce qui est inclus</a></p>
     </section>
     <section>
       <h2>Avant de commencer</h2>
@@ -521,6 +523,66 @@
       <details><summary>Ça marche avec mon comptable et QuickBooks ?</summary><p>Vous téléchargez vos factures, vos paiements et vos dépenses dans un fichier prêt pour votre comptable. Le branchement direct à QuickBooks n’est pas encore offert.</p></details>
       <details><summary>À qui appartiennent mes données ?</summary><p>À vous. Elles sont hébergées aux États-Unis, et nous ne les vendons pas. Les détails sont dans les <a href="https://crm.korposolutions.com/conditions.html" target="_blank" rel="noopener">conditions d’utilisation</a>.</p></details>
       <p class="note">Vous avez déjà un compte ? <a href="https://crm.korposolutions.com/" target="_blank" rel="noopener">Se connecter au CRM</a></p>
+    </section>
+  </div>
+</div>
+
+<div class="page" id="prix">
+  <div class="large">
+    <div class="tete-crm">
+      <h1>Les prix du CRM</h1>
+      <p class="intro">Un seul choix à faire : la taille de votre équipe. Toutes les fonctions sont dans chaque forfait.</p>
+    </div>
+    <div class="tarifs">
+      <fieldset class="rythme"><legend>Comment voulez-vous payer ?</legend>
+        <label><input type="radio" name="rythme" value="mois" checked><span>Par mois<small>Sans engagement</small></span></label>
+        <label><input type="radio" name="rythme" value="an"><span>Par année<small>11 mois payés pour 12</small></span></label>
+      </fieldset>
+      <div class="cartes-prix">
+        <article><h2>1 à 3 employés</h2>
+          <p class="montant par-mois"><strong>149 $</strong> par mois</p>
+          <p class="montant par-an"><strong>1 639 $</strong> par année<small>Soit 136,58 $ par mois. Vous économisez 149 $.</small></p>
+          <a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer gratuitement</a></article>
+        <article><h2>4 à 10 employés</h2>
+          <p class="montant par-mois"><strong>249 $</strong> par mois</p>
+          <p class="montant par-an"><strong>2 739 $</strong> par année<small>Soit 228,25 $ par mois. Vous économisez 249 $.</small></p>
+          <a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer gratuitement</a></article>
+        <article><h2>11 à 25 employés</h2>
+          <p class="montant par-mois"><strong>399 $</strong> par mois</p>
+          <p class="montant par-an"><strong>4 389 $</strong> par année<small>Soit 365,75 $ par mois. Vous économisez 399 $.</small></p>
+          <a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer gratuitement</a></article>
+        <article><h2>26 à 50 employés</h2>
+          <p class="montant par-mois"><strong>599 $</strong> par mois</p>
+          <p class="montant par-an"><strong>6 589 $</strong> par année<small>Soit 549,08 $ par mois. Vous économisez 599 $.</small></p>
+          <a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer gratuitement</a></article>
+      </div>
+      <p class="note">Prix en dollars canadiens, plus taxes. Votre propre accès et vos sous-traitants ne comptent pas comme des employés. Plus de 50 employés ? <a href="#contact" data-sujet="crm">Écrivez-nous pour un prix</a>.</p>
+    </div>
+    <section>
+      <h2>Dans chaque forfait</h2>
+      <ul class="inclus">
+        <li><b>Clients</b>Vos demandes, vos relances et l’historique de chaque client.</li>
+        <li><b>Soumissions</b>Votre client signe en ligne, sur son téléphone ou devant vous.</li>
+        <li><b>Chantiers et calendrier</b>Qui travaille où, pendant combien de jours, avec une carte.</li>
+        <li><b>Heures</b>Vos employés pointent de leur téléphone, même sans réseau.</li>
+        <li><b>Factures et dépôts</b>Le dépôt payé et les extras signés sont déjà comptés.</li>
+        <li><b>Rentabilité</b>Votre profit par chantier, selon le vrai salaire de votre équipe.</li>
+        <li><b>Accès par rôle</b>Le vendeur et l’équipe de chantier ne voient pas vos coûts.</li>
+        <li><b>Votre image</b>Votre logo et vos couleurs sur ce que voit votre client.</li>
+      </ul>
+    </section>
+    <section>
+      <div class="mise-en-place">
+        <div><h2>On peut tout installer pour vous</h2><p>On importe vos clients, on inscrit vos services et vos prix, puis on montre le CRM à votre équipe. C’est facultatif : un guide vous aide aussi à commencer seul.</p></div>
+        <div><p class="montant"><strong>495 $</strong> une seule fois, plus taxes</p><a class="bouton noir" href="#contact" data-sujet="crm">Demander la mise en place</a></div>
+      </div>
+    </section>
+    <section class="reponses">
+      <h2>Avant de choisir</h2>
+      <h3>Comment fonctionne l’essai gratuit ?</h3><p>Vous essayez toutes les fonctions pendant 14 jours, sans donner de carte. Si vous ne vous abonnez pas, rien n’est facturé.</p>
+      <h3>Et si j’embauche ?</h3><p>Le CRM vous avertit quand votre équipe dépasse votre forfait. Rien n’est bloqué ni facturé de plus sans votre accord.</p>
+      <h3>Est-ce que je peux arrêter ?</h3><p>Par mois, vous arrêtez quand vous voulez et gardez votre accès jusqu’à la fin du mois payé. Par année, la partie restante n’est pas remboursée.</p>
+      <h3>Est-ce que la représentation est comprise ?</h3><p>Non. Le CRM se loue seul. Pour un représentant qui vend à votre nom, voyez <a href="#representants">notre service sur la route</a>.</p>
     </section>
   </div>
 </div>
@@ -645,6 +707,6 @@
   <p>© Korpo Solutions · <a href="#accueil">Accueil</a> · <a href="#formation" data-ancre="guides">Guides de vente</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=20"></script>
+<script src="site.js?v=21"></script>
 </body>
 </html>

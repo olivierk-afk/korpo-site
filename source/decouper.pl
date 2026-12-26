@@ -8,6 +8,7 @@ my %p = (
   representants => ['representants.html', 'Représentant des ventes en construction, sans l’embaucher · Korpo Solutions', 'Un représentant appelle vos demandes, visite vos clients, prépare les soumissions et fait les relances, au nom de votre entreprise de construction ou de rénovation.', 'olivier.jpg'],
   formation => ['formation.html', 'Formation en vente pour entrepreneurs en construction · Korpo Solutions', 'Visite, prix, objections et relances : une formation en vente pour la construction. Calculez ce que vos soumissions perdues vous coûtent et débloquez une trousse gratuite.', 'trousse-visite.jpg'],
   crm => ['crm.html', 'CRM pour entrepreneurs en construction · Korpo Solutions', 'Clients, soumissions, équipes, heures, chantiers et factures au même endroit. Un CRM en français fait pour la construction, avec 14 jours d’essai gratuits.', 'crm-tableau.jpg'],
+  prix => ['prix.html', 'Prix du CRM pour entrepreneurs en construction · Korpo Solutions', 'Le CRM Korpo coûte de 149 $ à 599 $ par mois selon la taille de votre équipe, toutes les fonctions incluses. Payez par mois ou par année. 14 jours gratuits, sans carte.', 'crm-tableau.jpg'],
   resultats => ['resultats.html', 'Résultats de vente en construction et témoignages · Korpo Solutions', 'Plus de 25 M$ de ventes conclues en 5 ans, dont 6,2 M$ en 2026, et les témoignages de nos clients.', 'olivier.jpg'],
   apropos => ['a-propos.html', 'À propos de Korpo Solutions et de son fondateur', 'Korpo Solutions s’occupe de la vente pour des entreprises de construction et de rénovation. Voyez qui est derrière l’équipe.', 'olivier.jpg'],
   contact => ['contact.html', 'Réserver un appel de 20 minutes · Korpo Solutions', 'Trouvez où vous perdez des ventes, en 20 minutes au téléphone. Sans frais et sans engagement.', 'olivier.jpg'],
@@ -34,7 +35,7 @@ for my $n (sort keys %p) {
   my @g = ($korpo); my $adresse = "$site$fichier"; (my $court = $titre) =~ s/ · Korpo Solutions$//;
   if ($n ne 'accueil') { my $parent = $n =~ /^g-/ ? qq({"\@type":"ListItem","position":2,"name":"Formation","item":"${site}formation.html"},) : ''; push @g, qq({"\@type":"BreadcrumbList","itemListElement":[{"\@type":"ListItem","position":1,"name":"Accueil","item":"$site"},${parent}{"\@type":"ListItem","position":) . ($parent ? 3 : 2) . ',"name":"' . $j->($court) . qq(","item":"$adresse"}]}); }
   push @g, qq({"\@type":"Service","name":") . $j->($court) . '","description":"' . $j->($desc) . qq(","url":"$adresse","areaServed":"Québec","provider":{"\@id":"${site}#korpo"}}) if $n eq 'representants' || $n eq 'formation';
-  push @g, qq({"\@type":"SoftwareApplication","name":"CRM Korpo","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":") . $j->($desc) . qq(","url":"$adresse","offers":{"\@type":"AggregateOffer","priceCurrency":"CAD","lowPrice":"149","highPrice":"349","offerCount":"3"}}) if $n eq 'crm';
+  push @g, qq({"\@type":"SoftwareApplication","name":"CRM Korpo","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":") . $j->($desc) . qq(","url":"$adresse","offers":{"\@type":"AggregateOffer","priceCurrency":"CAD","lowPrice":"149","highPrice":"599","offerCount":"4"}}) if $n eq 'crm' || $n eq 'prix';
   push @g, qq({"\@type":"Article","headline":") . $j->($court) . '","description":"' . $j->($desc) . qq(","inLanguage":"fr-CA","datePublished":"2026-12-26","image":"${site}img/$image","mainEntityOfPage":"$adresse","isAccessibleForFree":false,"hasPart":{"\@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".suite"},"author":{"\@id":"${site}#korpo"},"publisher":{"\@id":"${site}#korpo"}}) if $n =~ /^g-/;
   if ($n eq 'representants' || $n eq 'crm') { my @q; while ($corps =~ m{<details><summary>(.*?)</summary>(.*?)</details>}gs) { push @q, '{"@type":"Question","name":"' . $j->($1) . '","acceptedAnswer":{"@type":"Answer","text":"' . $j->($2) . '"}}'; } push @g, '{"@type":"FAQPage","mainEntity":[' . join(',', @q) . ']}' if @q; }
   my $graphe = join ',', @g; $tete =~ s{</head>}{<script type="application/ld+json">{"\@context":"https://schema.org","\@graph":[$graphe]}</script>\n</head>};
@@ -47,7 +48,7 @@ for my $n (sort keys %p) {
   }
   # Demandé par la direction : aucun numéro de téléphone sur le site
   die "numéro sur $n" if "$tete$corps$fin" =~ /href="tel:/;
-  $tete =~ s{(<link rel="stylesheet")}{<script src="intro.js?v=20"></script>\n$1} if $n eq 'accueil';
+  $tete =~ s{(<link rel="stylesheet")}{<script src="intro.js?v=21"></script>\n$1} if $n eq 'accueil';
   my $page = $tete . $corps . $fin;
   my $lien = sub { my ($avantH, $cible, $reste) = @_;
     my $s = $reste =~ s/ data-sujet="([^"]*)"// ? $1 : ($sujet{$n} ? $n : ''); my $ancre = $reste =~ s/ data-ancre="([^"]*)"// ? "#$1" : '';

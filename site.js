@@ -151,7 +151,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=20').then(function (m) {
+    import('./maison.js?v=21').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
       // Une touche ouvre la description du service, une deuxième la referme
       function choisir(metier) {
@@ -172,7 +172,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=20').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=21').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });
@@ -205,4 +205,25 @@ if (document.documentElement.classList.contains('intro')) (function () {
   function demander() { if (!attente) attente = requestAnimationFrame(placer); }
   addEventListener('scroll', demander, { passive: true }); addEventListener('resize', demander); placer();
   document.getElementById('intro-passer').addEventListener('click', function () { scrollTo({ top: zone.offsetHeight - 68, behavior: 'smooth' }); });
+})();
+// En défilant, les blocs sous l'écran apparaissent un à un. Rien n'est caché si le visiteur préfère moins de mouvement
+if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) (function () {
+  var grilles = '.gains,.avis,.services,.seul,.trousses,.cartes-prix,.inclus,.prix,.lignes', blocs = [];
+  document.querySelectorAll('main section,main .tarifs').forEach(function (s) {
+    if (s.closest('.suite,dialog')) return;
+    [].forEach.call(s.children, function (b) {
+      if (b.matches('dialog,.suite,[hidden]')) return;
+      if (b.matches(grilles)) [].forEach.call(b.children, function (c, i) { blocs.push([c, Math.min(i, 5) * 0.09]); }); else blocs.push([b, 0]);
+    });
+  });
+  function finir(b) { b.classList.remove('a-venir', 'venu'); b.style.removeProperty('--attend'); }
+  var guet = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      guet.unobserve(e.target);
+      if (e.boundingClientRect.bottom < 0) return finir(e.target); // sauté d'un coup
+      e.target.classList.add('venu'); setTimeout(finir, 1500, e.target);
+    });
+  }, { rootMargin: '99999px 0px 0px 0px' });
+  blocs.forEach(function (x) { if (x[0].getBoundingClientRect().top < innerHeight) return; x[0].style.setProperty('--attend', x[1] + 's'); x[0].classList.add('a-venir'); guet.observe(x[0]); });
 })();
