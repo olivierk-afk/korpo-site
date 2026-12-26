@@ -1,4 +1,4 @@
-// La maison de l'accueil : elle se bâtit une seule fois, dans l'ordre d'un vrai chantier, puis s'arrête.
+// La maison de l'accueil : une vente chez le client, puis la maison se bâtit une seule fois, un métier à la fois, et s'arrête.
 // Chargée par site.js seulement quand l'accueil est affiché.
 import * as T from './three/three.module.min.js';
 
@@ -16,8 +16,18 @@ export const ETAPES = [
   { nom: 'Époxy', de: 13.9, a: 15.3, metier: 'epoxy' },
   { nom: 'Clôture', de: 15.3, a: 16.7, metier: 'cloture' }
 ];
-const FIN = 17.8, borner = x => Math.min(1, Math.max(0, x));
+const FIN = 17.8, INTRO = 7.4, borner = x => Math.min(1, Math.max(0, x));
 const doux = x => 1 - Math.pow(1 - x, 3);
+const adouci = x => x * x * (3 - 2 * x);
+// Durée de chaque étape à l'écran : le temps d'approcher la caméra, puis celui du travail
+let DUREE = INTRO;
+for (const s of ETAPES) { s.u = DUREE; DUREE += s.metier ? 0.8 + (s.a - s.de) * 1.15 : s.a - s.de; s.v = DUREE; }
+DUREE += 2.6;
+function chantier(u) {
+  if (u <= INTRO) return Math.min(0, u - INTRO);
+  for (const s of ETAPES) if (u < s.v) { const x = u - s.u, l = s.a - s.de; if (!s.metier) return s.de + x; return x < 0.8 ? s.de + x / 0.8 * 0.12 * l : s.de + 0.12 * l + (x - 0.8) / (s.v - s.u - 0.8) * 0.88 * l; }
+  const f = ETAPES[ETAPES.length - 1]; return Math.min(FIN, f.a + (u - f.v) / 2.4 * (FIN - f.a));
+}
 
 export function creer(cadre, { calme, surEtape }) {
   const rendu = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -27,8 +37,8 @@ export function creer(cadre, { calme, surEtape }) {
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(27, 1, 1, 80);
   scene.add(new T.HemisphereLight('#ffffff', '#55524c', 1.7));
   const soleil = new T.DirectionalLight('#fff1d2', 2.7);
-  soleil.position.set(9, 13, 11); soleil.castShadow = true; soleil.shadow.mapSize.set(1024, 1024);
-  Object.assign(soleil.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 2, far: 40 }); soleil.shadow.normalBias = 0.04;
+  soleil.position.set(9, 13, 11); soleil.castShadow = true; soleil.shadow.mapSize.setScalar(cadre.clientWidth > 700 ? 2048 : 1024);
+  Object.assign(soleil.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 2, far: 40 }); soleil.shadow.normalBias = 0.04; soleil.shadow.radius = 3;
   scene.add(soleil);
 
   const mat = (c, o) => new T.MeshStandardMaterial({ color: c, roughness: 0.85, ...o });
@@ -255,8 +265,98 @@ export function creer(cadre, { calme, surEtape }) {
   });
   lot(mat('#ffffff'), cloture);
 
-  let t = 0, montree = -1;
+  // Avant le chantier : le représentant visite le client dans sa vieille maison, puis ressort avec une vente
+  rendu.localClippingEnabled = true;
+  const ras = [new T.Plane(new T.Vector3(0, 1, 0), 0)], vieux = c => mat(c, { clippingPlanes: ras });
+  const V = { mur: vieux('#b5ab9b'), toit: vieux('#6b5648'), tache: vieux('#57463b'), cadre: vieux('#ded8cb'), porte: vieux('#7d3b32'), dalle: vieux('#8f8d88'), fond: vieux('#d8c3a0'), vitre: vieux('#59656c') };
+  V.vitre.emissive.set('#ffc65a'); V.fond.emissive.set('#ffb84a');
+  const ancienne = new T.Group(), AV = 2.2, solide = m => { m.traverse(o => { o.castShadow = o.receiveShadow = true; }); return m; };
+  ancienne.add(bloc(6, 0.15, 4.4, V.dalle, 0, 0.075, 0), bloc(1.7, 0.1, 0.8, V.dalle, 0, 0.05, 2.6),
+    bloc(2.5, 2.4, 0.14, V.mur, -1.75, 1.35, AV - 0.07), bloc(2.5, 2.4, 0.14, V.mur, 1.75, 1.35, AV - 0.07), bloc(1, 0.35, 0.14, V.mur, 0, 2.375, AV - 0.07),
+    bloc(0.14, 2.4, 4.4, V.mur, 2.93, 1.35, 0), bloc(0.14, 2.4, 4.4, V.mur, -2.93, 1.35, 0), bloc(6, 2.4, 0.14, V.mur, 0, 1.35, -AV + 0.07), bloc(5.7, 2.4, 0.05, V.fond, 0, 1.35, 0.75),
+    bloc(0.09, 2.1, 0.2, V.cadre, -0.54, 1.2, AV - 0.05), bloc(0.09, 2.1, 0.2, V.cadre, 0.54, 1.2, AV - 0.05), bloc(1.17, 0.09, 0.2, V.cadre, 0, 2.24, AV - 0.05));
+  for (const x of [-1.75, 1.75]) ancienne.add(bloc(1.3, 1.1, 0.06, V.cadre, x, 1.5, AV + 0.01), bloc(1.12, 0.92, 0.06, V.vitre, x, 1.5, AV + 0.03), bloc(0.06, 0.94, 0.07, V.cadre, x, 1.5, AV + 0.04));
+  ancienne.add(bloc(0.06, 1.1, 1.3, V.cadre, 3.01, 1.5, 0), bloc(0.06, 0.92, 1.12, V.vitre, 3.03, 1.5, 0), bloc(0.07, 0.94, 0.06, V.cadre, 3.04, 1.5, 0));
+  const pignon = new T.Mesh(new T.ExtrudeGeometry(new T.Shape([new T.Vector2(-AV, 0), new T.Vector2(AV, 0), new T.Vector2(0, 1.7)]), { depth: 6, bevelEnabled: false }), V.mur);
+  pignon.rotation.y = Math.PI / 2; pignon.position.set(-3, 2.55, 0); ancienne.add(pignon);
+  const av = Math.atan2(1.7, AV), lv = 3.2, pan = (l, p, x, s, matiere, e, cote) => { const m = bloc(l, 0.1, p, matiere, x, 4.27 - Math.sin(av) * s + e, cote * Math.cos(av) * s); m.rotation.x = cote * av; return m; };
+  for (const cote of [1, -1]) ancienne.add(pan(6.7, lv, 0, lv / 2, V.toit, 0.06, cote));
+  ancienne.add(pan(1.1, 0.7, -1.7, 1.2, V.tache, 0.08, 1), pan(0.8, 0.5, 1.2, 2.1, V.tache, 0.08, 1), pan(0.6, 0.6, 2.4, 0.8, V.tache, 0.08, 1));
+  for (let i = 0; i < 4; i++) ancienne.add(bloc(1.1, 0.05, 0.72, V.dalle, 0, 0.025, 3.55 + i * 0.95));
+  const battant = new T.Group(); battant.position.set(-0.49, 0.15, AV - 0.02); battant.add(bloc(0.98, 2.04, 0.07, V.porte, 0.49, 1.02, 0), bloc(0.07, 0.07, 0.1, V.cadre, 0.86, 1, 0.05)); ancienne.add(battant);
+  scene.add(solide(ancienne));
+
+  // Le représentant : des formes simples, avec des hanches et des épaules qui pivotent. Casque, veste de sécurité, jeans et bottes
+  const R = { chemise: mat('#34506f'), veste: mat('#ff7a1f'), bande: mat('#f1f0ea', { roughness: 0.4 }), jeans: mat('#4a6380'), peau: mat('#f3cdb2', { emissive: '#f3cdb2', emissiveIntensity: 0.12 }), cheveux: mat('#7a5636'), botte: mat('#b98a4e'), semelle: mat('#2b2b2e'), casque: mat('#ffd65a', { roughness: 0.45 }), papier: mat('#ffffff') };
+  const capsule = (r, h, matiere, x, y, z) => bout3(new T.CapsuleGeometry(r, h, 6, 18), matiere, x, y, z), plat = m => { m.scale.z = 0.78; return m; };
+  const rep = new T.Group(), membre = (x, y, ...formes) => { const g3 = new T.Group(); g3.position.set(x, y, 0); g3.add(...formes); rep.add(g3); return g3; };
+  const jambes = [-0.12, 0.12].map(x => membre(x, 0.82, capsule(0.095, 0.52, R.jeans, 0, -0.36, 0), capsule(0.1, 0.1, R.botte, 0, -0.66, 0), bloc(0.17, 0.11, 0.3, R.botte, 0, -0.74, 0.05), bloc(0.18, 0.035, 0.32, R.semelle, 0, -0.805, 0.05)));
+  rep.add(plat(capsule(0.2, 0.36, R.chemise, 0, 1.08, 0)), plat(bout3(new T.CylinderGeometry(0.222, 0.215, 0.5, 28), R.veste, 0, 1.07, 0)), plat(bout3(new T.SphereGeometry(0.222, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2), R.veste, 0, 1.3, 0)));
+  for (const y of [0.94, 1.09]) rep.add(plat(bout3(new T.CylinderGeometry(0.227, 0.227, 0.045, 28), R.bande, 0, y, 0)));
+  for (const x of [-0.11, 0.11]) for (const z of [1, -1]) rep.add(bloc(0.045, 0.24, 0.02, R.bande, x, 1.22, z * 0.152));
+  rep.add(bloc(0.02, 0.48, 0.02, R.semelle, 0, 1.07, 0.172), capsule(0.075, 0.08, R.peau, 0, 1.48, 0), plat(bout3(new T.CylinderGeometry(0.095, 0.11, 0.07, 20), R.chemise, 0, 1.46, 0)));
+  const bras = [-0.28, 0.28].map(x => membre(x, 1.32, capsule(0.072, 0.42, R.chemise, 0, -0.22, 0), bout3(new T.SphereGeometry(0.068, 16, 12), R.peau, 0, -0.55, 0)));
+  bras[0].add(bloc(0.05, 0.36, 0.27, R.papier, -0.02, -0.55, 0.06));
+  const visiere = bout3(new T.CylinderGeometry(0.2, 0.2, 0.025, 28), R.casque, 0, 1.735, 0.045); visiere.scale.z = 1.15;
+  const cheveux = bout3(new T.SphereGeometry(0.174, 24, 16), R.cheveux, 0, 1.655, -0.022); cheveux.scale.y = 0.92;
+  rep.add(bout3(new T.SphereGeometry(0.165, 24, 18), R.peau, 0, 1.64, 0.012), cheveux, visiere, bout3(new T.SphereGeometry(0.19, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), R.casque, 0, 1.735, 0), bloc(0.05, 0.03, 0.3, R.casque, 0, 1.915, 0));
+  for (const x of [-0.055, 0.055]) rep.add(bout3(new T.SphereGeometry(0.017, 10, 8), R.semelle, x, 1.645, 0.168));
+  scene.add(solide(rep)); rep.traverse(o => { if (o.material === R.peau) o.receiveShadow = false; }); // le visage reste clair sous le casque
+
+  // Le « +1 », au-dessus de sa tête
+  const carton = document.createElement('canvas'); carton.width = 320; carton.height = 200;
+  const d3 = carton.getContext('2d'); d3.fillStyle = '#ffd65a'; d3.beginPath(); d3.roundRect(6, 6, 308, 188, 94); d3.fill();
+  d3.fillStyle = '#1b1b1d'; d3.font = '700 142px Outfit, system-ui, sans-serif'; d3.textAlign = 'center'; d3.textBaseline = 'middle'; d3.fillText('+1', 154, 108);
+  const image1 = new T.CanvasTexture(carton); image1.colorSpace = T.SRGBColorSpace;
+  const plusUn = new T.Sprite(new T.SpriteMaterial({ map: image1, depthTest: false, transparent: true })); plusUn.renderOrder = 9; scene.add(plusUn);
+
+  const entre = (a, b) => adouci(borner((u - a) / (b - a)));
+  // Distance à la rue au fil du temps : arrive, entre, ressort, s'arrête, repart
+  const PAS = [[0, 7], [1.9, 3.45], [2.2, 3.45], [2.85, 1.35], [4.3, 1.35], [5.35, 4], [6.3, 4], [7.5, 6.9]];
+  const marche = x => { for (let i = 1; i < PAS.length; i++) if (x < PAS[i][0]) { const [a, p] = PAS[i - 1], [b, r] = PAS[i]; return p + (r - p) * borner((x - a) / (b - a)); } return 6.9; };
+  function visite() {
+    ancienne.visible = u < INTRO + 0.2; rep.visible = u < INTRO + 0.1 && !(u > 3.2 && u < 3.95); plusUn.visible = u > 4.8 && u < INTRO;
+    if (!ancienne.visible) return;
+    ancienne.position.y = -4.6 * Math.pow(borner((u - 6.5) / 1.05), 2);
+    battant.rotation.y = -1.75 * (entre(1.75, 2.15) - entre(2.85, 3.2) + entre(3.95, 4.3) - entre(5.05, 5.45));
+    const dedans = entre(2.5, 3) - entre(5.6, 6.3); V.vitre.emissiveIntensity = 1.15 * dedans; V.fond.emissiveIntensity = 0.35 * dedans;
+    const z = marche(u), vite = Math.min(1, Math.abs(marche(u + 0.09) - marche(u - 0.09)) / 0.22), cadence = Math.sin(z * 4.3) * vite, joie = entre(5.35, 5.65) - entre(6.05, 6.35);
+    rep.position.set(0, 0.13 * borner((3.15 - z) / 0.3) + Math.abs(Math.cos(z * 4.3)) * 0.035 * vite + Math.abs(Math.sin((u - 5.4) * 7)) * 0.16 * joie, z);
+    rep.rotation.y = u < 3.5 ? Math.PI : 0;
+    jambes[0].rotation.x = cadence * 0.6; jambes[1].rotation.x = -cadence * 0.6; bras[0].rotation.x = -cadence * 0.25; bras[1].rotation.x = cadence * 0.55 - joie * 2.9; bras[1].rotation.z = joie * 0.5;
+    const la = borner(u / 0.35) * (1 - borner((u - 7) / 0.45));
+    for (const k in R) { R[k].transparent = la < 1; R[k].opacity = la; }
+    const n = borner((u - 4.8) / 0.45), gros = n < 1 ? 1 + 2.2 * Math.pow(n - 1, 3) + 1.2 * Math.pow(n - 1, 2) : 1; // surgit un peu trop gros, puis se place
+    plusUn.scale.set(1.12 * gros, 0.7 * gros, 1); plusUn.position.set(0, 2.42 + 0.12 * n + 0.25 * entre(5.3, 7), z); plusUn.material.opacity = 1 - borner((u - 6.7) / 0.5);
+  }
+
+  // Une prise de vue : angle, élévation, distance, puis le point regardé (x, y, z). Chacune glisse de « p » à « q »
+  const LARGE = [0.6, 0.234, 25.7, 0, 2.45, 0];
+  const VUES = {
+    toiture: [[0.95, 0.42, 18, 0, 4, 0.4], [0.5, 0.5, 15.5, 0, 4.2, 0.8]],
+    fenetres: [[0.05, 0.12, 14, -0.6, 1.8, 2.6], [0.6, 0.14, 14, 1.4, 1.8, 2]],
+    isolation: [[0.8, 0.14, 15, 1.4, 2.3, 1], [0.45, 0.14, 14, 0.4, 2.2, 1.6]],
+    maconnerie: [[0.35, 0.1, 11.5, 1.2, 1.3, 2.8], [1.1, 0.16, 15, 3.4, 2.9, 0]],
+    revetement: [[0.85, 0.12, 14.5, 2, 2.4, 1.4], [0.3, 0.1, 13.5, 0.6, 2.2, 2.4]],
+    peinture: [[-0.2, 0.1, 12.5, -2, 2, 2.6], [1.05, 0.12, 13, 3.2, 2.1, 0.4]],
+    climatisation: [[1.2, 0.2, 8.5, 4.6, 1, 1.9], [0.85, 0.16, 7, 4.7, 0.8, 1.95]],
+    epoxy: [[0.3, 0.24, 12, -2.2, 1.3, 2.6], [-0.05, 0.27, 9, -2.35, 1, 2.6]],
+    cloture: [[0.5, 0.26, 14, 4.9, 1.2, -1.2], [0.95, 0.24, 11.5, 5.4, 1, -1.6]]
+  };
+  const prises = [{ u: 0, p: [0.85, 0.17, 13.5, 0, 1.7, 3.8], q: [0.5, 0.13, 10.5, 0, 1.75, 2.9] }, { u: INTRO - 0.95, p: [0.95, ...LARGE.slice(1)], q: [0.75, ...LARGE.slice(1)] }];
+  for (const s of ETAPES) if (s.metier) prises.push({ u: s.u - 0.3, p: VUES[s.metier][0], q: VUES[s.metier][1] });
+  prises.push({ u: DUREE - 2.3, p: LARGE, q: LARGE });
+  const melange = (p, q, x) => p.map((v, i) => v + (q[i] - v) * x);
+  const glisse = (i, x) => melange(prises[i].p, prises[i].q, adouci(borner(x)));
+  function vue() {
+    let i = prises.length - 1; while (i && u < prises[i].u) i--;
+    const s = prises[i], ici = glisse(i, (u - s.u) / ((prises[i + 1]?.u ?? DUREE) - s.u));
+    return i ? melange(glisse(i - 1, 1), ici, adouci(borner((u - s.u) / 1.25))) : ici;
+  }
+
+  let u = 0, t = 0, montree = -1, posee = null, depart = null, reste = 0; // u : temps du film ; t : avancement du chantier
   function dessiner() {
+    t = chantier(u);
     for (const p of pieces) {
       const x = Math.min(1, Math.max(0, (t - p.t) / 0.55));
       p.m.visible = x > 0;
@@ -268,39 +368,41 @@ export function creer(cadre, { calme, surEtape }) {
       morceaux.forEach((p, i) => { const x = borner((t - p.t) / 0.45), k = 1 - doux(x); lieu.set(p.pos[0] + p.de[0] * k, p.pos[1] + p.de[1] * k, p.pos[2] + p.de[2] * k); m.setMatrixAt(i, mx.compose(lieu, p.q, x > 0 ? p.e : rien)); });
       m.instanceMatrix.needsUpdate = true;
     }
-    peindre(); couler();
+    visite(); peindre(); couler();
     M.vitre.emissiveIntensity = 1.1 * borner((t - 16.7) / 0.9);
     pales.forEach((m, i) => { m.rotation.x = i * Math.PI / 3 + t * 5; });
-    const a = 0.95 - 0.42 * doux(Math.min(1, t / FIN)), r = 25; // la caméra tourne lentement autour du chantier
-    camera.position.set(Math.sin(a) * r, 8.4, Math.cos(a) * r); camera.lookAt(0, 2.45, 0);
+    posee = vue(); if (reste > 0) posee = melange(depart, posee, adouci(1 - reste)); // après un clic, la caméra se rend au métier sans sauter
+    const [a, e, r, x, y, z] = posee;
+    camera.position.set(x + Math.sin(a) * Math.cos(e) * r, y + Math.sin(e) * r, z + Math.cos(a) * Math.cos(e) * r); camera.lookAt(x, y, z);
     rendu.render(scene, camera);
-    const e = t >= 16.7 ? -1 : ETAPES.findIndex(s => t < s.a);
-    if (e !== montree) { montree = e; surEtape(e < 0 ? null : ETAPES[e]); }
+    const n = t >= 16.7 ? -1 : ETAPES.findIndex(s => t < s.a);
+    if (n !== montree) { montree = n; surEtape(n < 0 ? null : ETAPES[n]); }
   }
 
-  // Le temps n'avance que si la maison est à l'écran
-  let visible = false, image = 0, avant = 0, arret = null, pause = 0;
+  // Le temps n'avance que si la maison est à l'écran ; il part quand on en voit au moins la moitié
+  let visible = false, commence = false, image = 0, avant = 0, arret = null, pause = 0;
   function avancer(ici) {
     image = 0;
-    const dt = Math.min(0.05, (ici - avant) / 1000); avant = ici;
+    const dt = Math.min(0.1, Math.max(0, ici - avant) / 1000); avant = ici;
     if (pause > 0) { pause -= dt; if (pause <= 0) arret = null; }
-    else { t = Math.min(arret ?? FIN, t + dt); dessiner(); if (arret !== null && t >= arret) pause = 2.6; }
+    else { reste = Math.max(0, reste - dt / 1.1); u = Math.min(arret ?? DUREE, u + dt); dessiner(); if (arret !== null && u >= arret) pause = 2.2; }
     lancer();
   }
-  function lancer() { if (!image && visible && !calme && (t < FIN || pause > 0)) { image = requestAnimationFrame(avancer); } }
+  function lancer() { if (!image && visible && !calme && (u < DUREE || pause > 0)) { image = requestAnimationFrame(avancer); } }
   function demarrer() { if (!image) avant = performance.now(); lancer(); }
-  new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; if (visible) demarrer(); else { cancelAnimationFrame(image); image = 0; } }, { threshold: 0.15 }).observe(cadre);
+  new IntersectionObserver(es => { const vu = es[es.length - 1].intersectionRatio; visible = vu >= (commence ? 0.15 : 0.5); if (visible) { commence = true; demarrer(); } else { cancelAnimationFrame(image); image = 0; } }, { threshold: [0, 0.15, 0.5] }).observe(cadre);
   new ResizeObserver(() => {
     const l = cadre.clientWidth, h = cadre.clientHeight; if (!l || !h) return;
     rendu.setSize(l, h, false); camera.aspect = l / h;
     camera.fov = 2 * Math.atan(Math.tan(T.MathUtils.degToRad(13.5)) * Math.max(1, 1.28 / camera.aspect)) * 180 / Math.PI; // toute la maison reste visible dans un cadre étroit
     camera.updateProjectionMatrix(); dessiner();
   }).observe(cadre);
-  if (calme) t = FIN;
+  if (calme) u = DUREE;
   return {
-    pieces: pieces.length,
+    pieces: pieces.length, duree: DUREE, etapes: ETAPES,
+    get temps() { return u; },
     // Refait une étape, s'y arrête un moment, puis termine la maison
-    montrer(metier) { const s = ETAPES.find(x => x.metier === metier); pause = 0; if (calme) { t = s.a - 0.001; dessiner(); return; } t = s.de; arret = s.a - 0.001; dessiner(); demarrer(); },
-    aller(x) { t = x; dessiner(); }
+    montrer(metier) { const s = ETAPES.find(x => x.metier === metier); pause = 0; commence = true; if (calme) { u = s.v - 0.01; dessiner(); return; } depart = posee; reste = depart ? 1 : 0; u = s.u; arret = s.v - 0.01; visible = true; dessiner(); demarrer(); },
+    aller(x) { u = x; reste = 0; dessiner(); }
   };
 }
