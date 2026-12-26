@@ -1,3 +1,4 @@
+@font-face{font-family:Outfit;font-weight:400 700;font-display:swap;src:url(polices/outfit.woff2) format('woff2')}
 :root{--noir:#1b1b1d;--texte:#1d1d1f;--doux:#5b5a56;--trait:#d9d7d1;--gris:#f4f3f1;--or:#ffd65a}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -35,7 +36,12 @@ section{padding-top:84px}
 .ouverture{background:var(--noir);color:#fff;padding:44px 0 40px}.ouverture h1{font-size:clamp(38px,4.6vw,56px)}
 .ouverture>.large{display:grid;grid-template-columns:1fr 1.08fr;gap:0 28px;align-items:center}
 .maison{height:460px}.maison canvas{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
-.metiers.attend{visibility:hidden}.metiers{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;min-height:44px}.metiers button{background:none;border:0;border-bottom:2px solid transparent;color:#bdbbb5;font:500 16px Outfit,system-ui,sans-serif;padding:10px 0;cursor:pointer}.metiers button:hover{color:#fff}.metiers button.ici{color:#fff;border-color:var(--or)}
+.aide-maison{color:#bdbbb5;margin-top:8px}.scene{position:relative}.scene .maison{height:540px}
+.traits{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.traits polyline{fill:none;stroke:#8d8b85;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s,stroke .3s}.traits circle{fill:#8d8b85;opacity:0;transition:opacity .3s .4s,fill .3s}.traits .la polyline{stroke-dashoffset:0}.traits .la circle{opacity:1}.traits .ici polyline{stroke:var(--or);stroke-width:2}.traits .ici circle{fill:var(--or)}
+.services button{position:absolute;transform:translateY(-50%);visibility:hidden;opacity:0;transition:opacity .4s;background:var(--noir);border:0;border-radius:5px;color:#e4e2dc;font:600 17px/1.2 Outfit,system-ui,sans-serif;padding:12px 10px;cursor:pointer;white-space:nowrap}.services button.la{visibility:visible;opacity:1}.services button:hover{color:var(--or)}.services button.ici{color:var(--or)}.services button[aria-expanded=true]{background:var(--or);color:var(--texte)}
+.services [data-metier=toiture]{left:0;top:10%}.services [data-metier=entretoit]{left:0;top:32%}.services [data-metier=revetement]{left:0;top:54%}.services [data-metier=epoxy]{left:0;top:78%}
+.services [data-metier=maconnerie]{right:0;top:12%}.services [data-metier=peinture]{right:0;top:30%}.services [data-metier=fenetres]{right:0;top:48%}.services [data-metier=cloture]{right:0;top:66%}.services [data-metier=climatisation]{right:0;top:84%}
+.service-texte{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px 40px;text-align:left;background:#29292c;border-top:3px solid var(--or);border-radius:0 0 8px 8px;padding:24px 64px 24px 28px;margin:10px auto 0;max-width:860px;scroll-margin-bottom:20px}.service-texte h3{font-size:22px;margin-bottom:4px}.service-texte .ensuite{color:#bdbbb5}.service-texte .bouton{flex:none}.service-fermer{position:absolute;top:6px;right:8px;width:44px;height:44px;background:none;border:0;color:#d2d0ca;font:400 28px/1 Outfit,system-ui,sans-serif;cursor:pointer}.service-fermer:hover{color:#fff}
 .sans-maison{display:none}.ouverture .intro{color:#d2d0ca}
 .lien-clair{color:#fff;padding:8px 0}
 #accueil>.large{padding-top:0}
@@ -47,7 +53,7 @@ section{padding-top:84px}
 .cote-a-cote{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.cote-a-cote.haut{align-items:start}.large-droite{grid-template-columns:1fr 1.7fr}.cote-a-cote p{max-width:34em}
 .colle{position:sticky;top:128px}
 .suite{list-style:none;counter-reset:s}.suite li{counter-increment:s;position:relative;padding:0 0 30px 52px;border-left:0}.suite li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:2px solid var(--texte);display:grid;place-items:center;font-size:15px;font-weight:700}.suite li:not(:last-child)::after{content:"";position:absolute;left:14px;top:34px;bottom:4px;width:2px;background:var(--trait)}.suite p{color:var(--doux)}
-dl.lignes,.reponses dl{display:grid;grid-template-columns:1fr 2fr;border-top:1px solid var(--texte);margin-top:22px}dt,dd{padding:17px 0;border-bottom:1px solid var(--trait)}dt{font-weight:600;padding-right:24px}dd{color:var(--doux)}
+dl.lignes{display:grid;grid-template-columns:1fr 2fr;border-top:1px solid var(--texte);margin-top:22px}dt,dd{padding:17px 0;border-bottom:1px solid var(--trait)}dt{font-weight:600;padding-right:24px}dd{color:var(--doux)}
 details{border-bottom:1px solid var(--trait);padding:16px 0}summary{font-weight:600;cursor:pointer}details p{color:var(--doux);margin-top:8px;max-width:42em}
 .objections{border-top:1px solid var(--texte)}.objections summary{font-size:20px}.objections p{color:var(--texte)}.objections .ensuite{color:var(--doux)}
 .calcul{display:grid;grid-template-columns:1.5fr 1fr;border:1px solid var(--texte);border-radius:8px;overflow:hidden}.calcul-champs{padding:28px;display:grid;gap:22px}.calcul-champs label{display:grid;gap:8px;font-size:17px;font-weight:500}.calcul-champs label span{display:flex;justify-content:space-between;gap:12px}.calcul-champs output{font-weight:700;white-space:nowrap}.calcul input{width:100%;height:28px;accent-color:var(--noir);cursor:pointer}
@@ -85,7 +91,7 @@ main{padding-bottom:104px}footer{background:var(--noir);color:#d2d0ca;padding:40
   body{font-size:17px}section{padding-top:60px}.page>.large{padding-top:36px}.ouverture{padding:44px 0 28px}.ouverture>.large{grid-template-columns:1fr}.maison{height:300px;margin:0 -20px}
   .cote-a-cote,.large-droite,.temoins,.calcul{grid-template-columns:1fr;gap:32px}.calcul{gap:0}.colle{position:static}
   .cas>div{grid-template-columns:1fr}.ligne{grid-template-columns:1fr 1fr}.ligne>div:first-child{grid-column:1/-1;padding-bottom:0}.ligne:first-child>div:first-child{display:none}.ligne>div:last-child{padding-left:14px}
-  dl.lignes,.reponses dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:3px}
+  dl.lignes{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:3px}
   .trousses{grid-template-columns:1fr;gap:44px;max-width:440px}.prix>div{grid-template-columns:1fr auto}.prix>div>:last-child{grid-column:1/-1;justify-self:start}.prix strong{text-align:right;font-size:26px}.prix small{display:block;font-size:14px}
   .graphique{height:280px}.barre span{font-size:12px}.barre b{font-size:12px;letter-spacing:-.03em}.phrase{font-size:19px}main{padding-bottom:72px}
 }
@@ -111,7 +117,7 @@ main{padding-bottom:104px}footer{background:var(--noir);color:#d2d0ca;padding:40
 .avis{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}.avis figure{background:var(--gris);border-radius:8px;padding:28px;display:flex;flex-direction:column}.avis figure:first-child{grid-column:1/-1;background:#fff1c4;padding:34px}.avis blockquote{font-size:19px;line-height:1.5}.avis figure:first-child blockquote{font-size:clamp(20px,2.2vw,25px)}
 .avis figcaption{margin-top:auto;padding-top:18px;color:var(--doux);font-size:16px}.avis figcaption b{display:block;color:var(--texte);font-size:17px}
 .bande-maison{background:var(--noir);color:#fff;margin-top:84px;padding:56px 0 34px;text-align:center}.bande-maison h2{margin:0}#accueil:has(.bande-maison:not(.sans-maison)){margin-bottom:-104px}
-.appel{background:var(--or);padding:52px 0}.appel .large{display:flex;justify-content:space-between;align-items:center;gap:28px 48px}.appel h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}.appel p{font-size:19px}.appel .actions{margin:0;flex:none}.appel .bouton{background:var(--noir);color:#fff;padding:17px 28px;font-size:18px}.appel .bouton:hover{background:#38383c}.appel .actions>a:last-child{padding:8px 0}
+.appel{background:var(--or);padding:52px 0}.appel .large{display:flex;justify-content:space-between;align-items:center;gap:28px 48px}.appel h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}.appel p{font-size:19px}.appel .actions{margin:0;flex:none}.appel .bouton{background:var(--noir);color:#fff;padding:17px 28px;font-size:18px}.appel .bouton:hover{background:#38383c}.appel .actions>a:not(.bouton){padding:8px 0}
 @media(max-width:920px){
   .ouverture>.large{grid-template-columns:1fr}.portrait{margin-top:30px}.portrait img{max-width:340px}.portrait.cadre{margin-top:0}.faits{margin-top:14px;gap:0 14px;padding:20px 0 22px}.faits dt{font-size:15px;line-height:1.3}.faits dd{font-size:clamp(28px,8.6vw,48px)}
   .gains,.services,.avis{grid-template-columns:1fr}.gains strong{font-size:27px}.gains p{margin-bottom:18px}.avis figure,.avis figure:first-child{padding:22px}.vue{height:132px;justify-content:flex-start;padding-top:18px}
@@ -140,7 +146,7 @@ section.mot{display:grid;grid-template-columns:minmax(0,.8fr) 1fr;gap:0 56px;ali
 .barre-appel{display:none}
 @media(max-width:920px){
   .barre-appel:not([hidden]){display:grid;grid-template-columns:auto 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--noir);padding:10px 16px calc(10px + env(safe-area-inset-bottom));animation:monte .2s}
-  .barre-appel .bouton{padding:13px 18px;font-size:17px}.barre-appel .contour{background:none;color:#fff;border:1px solid #77767d}
+  .barre-appel .bouton{padding:13px 18px;font-size:17px}.barre-appel .contour{background:none;color:#fff;border:1px solid #77767d}.barre-appel .bouton:only-child{grid-column:1/-1;text-align:center}
 }
 @media(max-width:480px){.actions .grand{width:100%}}
 /* contact sur téléphone : le formulaire juste après le titre, les explications ensuite */
@@ -206,7 +212,7 @@ section.mot{display:grid;grid-template-columns:minmax(0,.8fr) 1fr;gap:0 56px;ali
 .f-cases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.f-cases p{background:#fff;border-radius:16px;padding:16px 18px}.f-cases b{font-size:34px;font-weight:600;line-height:1.2}.f-objectif{background:#26364a;color:#fff;border-radius:16px;padding:24px 28px;margin-top:16px}.f-objectif small{color:#c6cdd6;font-size:18px}.f-objectif>b{font-size:58px;line-height:1.15;color:#f3b04b;font-weight:600}.f-objectif u{margin:12px 0 14px;height:16px;border-radius:8px}
 .f-curseur{position:absolute;left:0;top:0;width:34px;height:34px;z-index:9;opacity:0;translate:480px 460px;transition:translate .85s cubic-bezier(.6,0,.25,1),opacity .3s,scale .12s}.f-curseur.la{opacity:1}.f-curseur.clic{scale:.72}
 /* même vidéo sur téléphone : images en hauteur */
-.etroit{width:400px;height:520px}.etroit .f-app{inset:0 0 80px}.etroit .f-dit{height:80px;font-size:21px;left:14px;right:14px}.etroit .f-menu{display:none}
+.film .etroit{width:400px;height:520px}.etroit .f-app{inset:0 0 80px}.etroit .f-dit{height:80px;font-size:21px;left:14px;right:14px}.etroit .f-menu{display:none}
 .etroit .f-s{padding:18px 16px}.etroit .f-tete{height:38px;margin-bottom:14px}.etroit .f-tete b{font-size:27px}.etroit .f-tete em{font-size:15px;padding:7px 14px}
 .etroit .f-plein1{padding:0 24px}.etroit .f-titre b{font-size:39px}
 .etroit .f-colonnes{gap:8px;height:330px}.etroit .f-colonnes>div:not(.f-carte){padding:9px 7px;border-radius:12px}.etroit .f-colonnes h6{font-size:15px}.etroit .f-carte{padding:9px 9px;font-size:15px}.etroit .f-carte b{font-size:15px;line-height:1.2}.etroit .f-carte small{font-size:14px}.etroit .f-carte.f-julie{left:7px;top:42px;height:146px;width:calc((100% - 16px)/3 - 14px);transform:translateX(calc(var(--pas,0)*(100% + 22px)))}.etroit .f-julie i{left:9px;right:6px;bottom:9px;font-size:14px;line-height:1.2}.etroit .f-colonnes>div:nth-child(2)>.f-carte{margin-top:158px}
@@ -246,3 +252,17 @@ section.mot{display:grid;grid-template-columns:minmax(0,.8fr) 1fr;gap:0 56px;ali
 .garantie.seule{border-radius:8px;padding:34px 40px}
 @media(max-width:920px){.offre>.garantie,.garantie.seule{padding:24px 22px}}
 #calcul{scroll-margin-top:240px}
+/* Les services autour de la maison, au téléphone : deux rangées au-dessus, deux au-dessous */
+@media(max-width:920px){.scene{padding:96px 0 92px;margin-top:10px}.scene .maison{height:310px}.services button{transform:translate(-50%,-50%);font-size:15px;padding:13px 7px}
+  .services [data-metier]{right:auto}.services [data-metier=toiture]{left:38%;top:22px}.services [data-metier=maconnerie]{left:86%;top:68px}.services [data-metier=entretoit]{left:20%;top:68px}.services [data-metier=peinture]{left:73%;top:22px}
+  .services [data-metier=revetement]{left:32%;top:calc(100% - 22px)}.services [data-metier=climatisation]{left:52%;top:calc(100% - 68px)}.services [data-metier=cloture]{left:88%;top:calc(100% - 68px)}.services [data-metier=epoxy]{left:12%;top:calc(100% - 68px)}.services [data-metier=fenetres]{left:74%;top:calc(100% - 22px)}
+  .service-texte{flex-direction:column;align-items:flex-start;padding:22px 52px 22px 20px;scroll-margin-bottom:86px}}
+.autres{margin-top:18px}.autres p{color:#bdbbb5}.autres>div{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px;max-width:900px;margin:0 auto}.autres button{background:none;border:0;border-radius:5px;color:#e4e2dc;font:600 17px/1.2 Outfit,system-ui,sans-serif;padding:12px 8px;cursor:pointer}.autres button:hover{color:var(--or)}.autres button[aria-expanded=true]{background:var(--or);color:var(--texte)}
+@media(max-width:920px){.autres>div{gap:0 10px}.autres button{font-size:16px}}
+/* Guides et politique de confidentialité */
+.article{padding-top:36px}.article h1{margin-top:0}.article h2{font-size:26px;margin:44px 0 8px}.article h3{margin:22px 0 4px}.article p{color:var(--texte);margin-bottom:12px}.article ul,.article ol{padding-left:22px;margin:0 0 14px}.article li{margin:6px 0}.article .intro{color:var(--doux)}.article blockquote{border-left:4px solid var(--or);padding:4px 0 4px 18px;margin:12px 0 16px}.article .actions{margin:28px 0 8px}
+.article table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:17px}.article th,.article td{text-align:left;overflow-wrap:anywhere;vertical-align:top;padding:11px 12px 11px 0;border-bottom:1px solid var(--trait)}
+.sommaire{columns:2;column-gap:36px;background:var(--gris);border-radius:8px;padding:20px 22px 20px 44px!important;margin:22px 0 10px!important}.sommaire li{break-inside:avoid;margin:3px 0!important}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}.guides a{display:block;border-top:3px solid var(--or);padding-top:16px;text-decoration:none}.guides b{display:block;font-size:20px;line-height:1.3;text-decoration:underline;text-underline-offset:3px;margin-bottom:6px}.guides span{color:var(--doux)}
+@media(max-width:920px){.guides{grid-template-columns:1fr}.sommaire{columns:1}.article h2{font-size:23px}}
+@media(max-width:480px){.article table{font-size:16px}.article th,.article td{padding-right:8px}.article h1{font-size:33px;overflow-wrap:break-word}}

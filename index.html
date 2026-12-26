@@ -3,25 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://fdxqmmudhhofvtuxntqu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://fdxqmmudhhofvtuxntqu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#1b1b1d">
-<title>Korpo Solutions : représentants, formation et CRM pour la construction</title>
+<title>Représentants des ventes en construction au Québec · Korpo Solutions</title>
 <meta name="description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation.">
 <link rel="canonical" href="https://korposolutions.com/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_CA"><meta property="og:site_name" content="Korpo Solutions">
-<meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/olivier.jpg">
+<meta property="og:title" content="Représentants des ventes en construction au Québec · Korpo Solutions"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/olivier.jpg">
 <link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Korpo Solutions","url":"https://korposolutions.com/","logo":"https://korposolutions.com/img/logo.png","image":"https://korposolutions.com/img/olivier.jpg","telephone":"+1-514-718-6809","founder":{"@type":"Person","name":"Olivier Kropodra"},"areaServed":{"@type":"AdministrativeArea","name":"Québec"},"description":"Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."}</script>
+<link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=16">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://korposolutions.com/#korpo","name":"Korpo Solutions","legalName":"Korpo Solutions inc.","url":"https://korposolutions.com/","logo":"https://korposolutions.com/img/logo.png","image":"https://korposolutions.com/img/olivier.jpg","founder":{"@type":"Person","name":"Olivier Kropodra"},"areaServed":{"@type":"AdministrativeArea","name":"Québec"}}]}</script>
 </head>
 <body>
 <header><div class="large">
-  <a class="marque" href="./"><img src="img/logo.png" alt="">Korpo Solutions</a>
+  <a class="marque" href="./" title="Retour à l’accueil"><img src="img/logo.png" alt="">Korpo Solutions</a>
   <nav id="nav">
-    <a href="representants.html">Représentants</a><a href="formation.html">Formation</a><a href="crm.html">CRM</a><a href="resultats.html">Résultats</a><a href="a-propos.html">À propos</a><a class="bouton" href="contact.html">Réserver un appel</a>
+    <a href="./" class="actif" aria-current="page">Accueil</a><a href="representants.html">Représentants</a><a href="formation.html">Formation</a><a href="crm.html">CRM</a><a href="resultats.html">Résultats</a><a href="a-propos.html">À propos</a><a class="bouton" href="contact.html">Réserver un appel</a>
   </nav>
   <button type="button" class="menu" id="menu" aria-expanded="false">Menu</button>
 </div></header>
@@ -31,7 +30,7 @@
     <div class="ouverture-texte">
       <h1>On s’occupe de votre département des ventes pour remplir votre plan de production.</h1>
       <p class="intro">De la prise de rendez-vous à la signature de la soumission, nous représentons votre compagnie et faisons tout pour que chaque prospect devienne un client.</p>
-      <div class="actions" id="premier"><a class="bouton grand" href="contact.html">Réserver mon appel de 20 minutes</a><a class="lien-clair" href="tel:5147186809">ou appelez au 514-718-6809</a></div>
+      <div class="actions" id="premier"><a class="bouton grand" href="contact.html">Réserver mon appel de 20 minutes</a></div>
       <p class="rassure">On trouve où vous perdez des ventes. Sans frais et sans engagement.</p>
     </div>
     <dl class="faits">
@@ -117,8 +116,36 @@
   </div>
   <div class="bande-maison" id="chantier"><div class="large">
     <h2>On vend pour tous ces métiers</h2>
-    <div class="maison" id="maison" role="img" aria-label="Un représentant visite un client et ressort avec une vente, puis une maison en 3D se construit étape par étape : charpente, toiture, portes et fenêtres, isolation, maçonnerie, revêtement, peinture extérieure, climatisation, plancher en époxy et clôture."></div>
-    <div class="metiers attend" id="metiers"><button type="button" data-metier="toiture">Toiture</button><button type="button" data-metier="fenetres">Portes et fenêtres</button><button type="button" data-metier="isolation">Isolation</button><button type="button" data-metier="maconnerie">Maçonnerie</button><button type="button" data-metier="revetement">Revêtement</button><button type="button" data-metier="peinture">Peinture extérieure</button><button type="button" data-metier="climatisation">Climatisation</button><button type="button" data-metier="epoxy">Époxy</button><button type="button" data-metier="cloture">Clôture</button></div>
+    <p class="aide-maison">Touchez un service pour voir ce que fait notre représentant.</p>
+    <div class="scene">
+      <div class="maison" id="maison" role="img" aria-label="Un représentant visite un client et ressort avec une vente, puis une maison en 3D se construit étape par étape : charpente, toiture, isolation de l’entretoit, portes et fenêtres, maçonnerie, revêtement, peinture extérieure, climatisation, plancher en époxy et clôture."></div>
+      <svg class="traits" id="traits" aria-hidden="true"></svg>
+      <div class="services" id="services"><button type="button" data-metier="toiture" aria-expanded="false" aria-controls="service-texte">Toiture</button><button type="button" data-metier="entretoit" aria-expanded="false" aria-controls="service-texte">Isolation d’entretoit</button><button type="button" data-metier="fenetres" aria-expanded="false" aria-controls="service-texte">Portes et fenêtres</button><button type="button" data-metier="maconnerie" aria-expanded="false" aria-controls="service-texte">Maçonnerie</button><button type="button" data-metier="revetement" aria-expanded="false" aria-controls="service-texte">Revêtement</button><button type="button" data-metier="peinture" aria-expanded="false" aria-controls="service-texte">Peinture extérieure</button><button type="button" data-metier="climatisation" aria-expanded="false" aria-controls="service-texte">Climatisation</button><button type="button" data-metier="epoxy" aria-expanded="false" aria-controls="service-texte">Époxy</button><button type="button" data-metier="cloture" aria-expanded="false" aria-controls="service-texte">Clôture</button></div>
+    </div>
+    <div class="autres" id="autres"><p>On vend aussi pour ces domaines</p><div><button type="button" data-metier="excavation" aria-expanded="false" aria-controls="service-texte">Excavation</button><button type="button" data-metier="pavage" aria-expanded="false" aria-controls="service-texte">Pavage</button><button type="button" data-metier="paysager" aria-expanded="false" aria-controls="service-texte">Aménagement paysager</button><button type="button" data-metier="gouttieres" aria-expanded="false" aria-controls="service-texte">Gouttières</button><button type="button" data-metier="plomberie" aria-expanded="false" aria-controls="service-texte">Plomberie</button><button type="button" data-metier="electricite" aria-expanded="false" aria-controls="service-texte">Électricité</button><button type="button" data-metier="cuisine" aria-expanded="false" aria-controls="service-texte">Cuisine et salle de bain</button></div></div>
+    <div class="service-texte" id="service-texte" hidden>
+      <div aria-live="polite">
+        <div data-service="toiture" hidden><h3>Toiture</h3><p>Le représentant regarde l’état du toit avec le propriétaire, présente vos matériaux et vos garanties, puis prépare la soumission.</p></div>
+        <div data-service="entretoit" hidden><h3>Isolation d’entretoit</h3><p>Le représentant parle au client de son confort et de l’isolant déjà en place, explique ce que vous proposez d’ajouter, puis prépare la soumission.</p></div>
+        <div data-service="fenetres" hidden><h3>Portes et fenêtres</h3><p>Le représentant fait le tour des ouvertures avec le client, présente vos modèles et vos options, puis prépare la soumission.</p></div>
+        <div data-service="maconnerie" hidden><h3>Maçonnerie</h3><p>Joints, briques ou cheminée : le représentant note ce qui est à refaire, explique vos travaux au client, puis prépare la soumission.</p></div>
+        <div data-service="revetement" hidden><h3>Revêtement</h3><p>Le représentant aide le client à choisir parmi vos matériaux et vos couleurs, puis prépare la soumission.</p></div>
+        <div data-service="peinture" hidden><h3>Peinture extérieure</h3><p>Le représentant regarde les surfaces à peindre au pistolet, parle des couleurs et de la préparation, puis prépare la soumission.</p></div>
+        <div data-service="climatisation" hidden><h3>Climatisation</h3><p>Le représentant demande quelles pièces sont trop chaudes ou trop froides, présente vos appareils, puis prépare la soumission.</p></div>
+        <div data-service="epoxy" hidden><h3>Époxy</h3><p>Garage ou sous-sol : le représentant regarde le plancher, montre vos finis et explique la préparation, puis prépare la soumission.</p></div>
+        <div data-service="cloture" hidden><h3>Clôture</h3><p>Le représentant fait le tour du terrain avec le client, présente vos modèles, puis prépare la soumission.</p></div>
+        <div data-service="excavation" hidden><h3>Excavation</h3><p>Le représentant rencontre le client sur le terrain, note les accès et les travaux voulus, puis prépare la soumission selon vos prix.</p></div>
+        <div data-service="pavage" hidden><h3>Pavage</h3><p>Le représentant mesure l’entrée avec le client, présente vos matériaux et vos finis, puis prépare la soumission.</p></div>
+        <div data-service="paysager" hidden><h3>Aménagement paysager</h3><p>Le représentant parcourt le terrain avec le client, écoute son projet et son budget, puis prépare la soumission.</p></div>
+        <div data-service="gouttieres" hidden><h3>Gouttières</h3><p>Le représentant fait le tour de la maison avec le client, présente vos couleurs et vos options, puis prépare la soumission.</p></div>
+        <div data-service="plomberie" hidden><h3>Plomberie</h3><p>Le représentant fait préciser les travaux et l’échéance, prend des photos pour votre équipe, puis prépare la soumission selon vos prix.</p></div>
+        <div data-service="electricite" hidden><h3>Électricité</h3><p>Le représentant fait la liste des besoins du client, prend des photos pour votre équipe, puis prépare la soumission selon vos prix.</p></div>
+        <div data-service="cuisine" hidden><h3>Cuisine et salle de bain</h3><p>Le représentant fait raconter le projet, prend les mesures et les photos, présente vos matériaux, puis prépare la soumission.</p></div>
+        <p class="ensuite">Ensuite, il relance le client à votre nom, jusqu’à un oui ou un non.</p>
+      </div>
+      <a class="bouton" href="contact.html?sujet=representants">En parler à l’appel</a>
+      <button type="button" class="service-fermer" id="service-fermer" aria-label="Fermer la description">×</button>
+    </div>
   </div></div>
 </div>
 </main>
@@ -143,12 +170,12 @@
 <aside class="appel" id="appel"><div class="large">
   <div><h2>Trouvez où vous perdez des ventes</h2>
   <p>Une vingtaine de minutes au téléphone, sans frais et sans engagement.</p></div>
-  <div class="actions"><a class="bouton" href="contact.html">Réserver mon appel</a><a href="tel:5147186809">ou appelez au 514-718-6809</a></div>
+  <div class="actions"><a class="bouton" href="contact.html">Réserver mon appel</a></div>
 </div></aside>
 <footer><div class="large">
-  <p>© Korpo Solutions · <a href="confidentialite.html">Politique de confidentialité</a></p>
+  <p>© Korpo Solutions · <a href="./">Accueil</a> · <a href="formation.html#guides">Guides de vente</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
-<div class="barre-appel" id="barre-appel" hidden><a class="bouton contour" href="tel:5147186809">Appeler</a><a class="bouton" href="contact.html">Réserver un appel</a></div>
-<script src="site.js?v=15"></script>
+<div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="contact.html">Réserver un appel</a></div>
+<script src="site.js?v=16"></script>
 </body>
 </html>

@@ -56,7 +56,7 @@ formulaire.addEventListener('submit', function (e) {
       if (r.ok) form.reset();
       retour.textContent = r.ok ? 'Merci ! Votre demande est reçue. On vous rappelle au ' + numero + '.' : r.message;
     })
-    .catch(function () { retour.textContent = 'La demande n’a pas pu partir. Réessayez, ou appelez-nous au 514-718-6809.'; })
+    .catch(function () { retour.textContent = page === 'accueil' ? 'La demande n’a pas pu partir. Réessayez dans quelques minutes.' : 'La demande n’a pas pu partir. Réessayez, ou appelez-nous au 514-718-6809.'; })
     .then(function () { envoi = bouton.disabled = false; });
 });
 })();
@@ -94,7 +94,7 @@ if (document.getElementById('debloquer')) (function () {
     enCours = bouton.disabled = true; retour.textContent = 'Un instant…';
     demander(form.elements, 'trousse', 'Trousse débloquée : ' + TROUSSES[voulue][0] + '.')
       .then(function (r) { if (r.ok) { form.reset(); ouvrirTout(); prete.focus(); memoire.garder('trousses', true); } else retour.textContent = r.message; })
-      .catch(function () { retour.textContent = 'La demande n’a pas pu partir. Réessayez, ou appelez-nous au 514-718-6809.'; })
+      .catch(function () { retour.textContent = page === 'accueil' ? 'La demande n’a pas pu partir. Réessayez dans quelques minutes.' : 'La demande n’a pas pu partir. Réessayez, ou appelez-nous au 514-718-6809.'; })
       .then(function () { enCours = bouton.disabled = false; });
   });
   if (memoire.lire('trousses')) ouvrirTout();
@@ -136,19 +136,24 @@ if (document.getElementById('plan')) (function () {
 })();
 // La maison en 3D de l'accueil : chargée après le reste, seulement si l'appareil le permet
 function batirMaison() {
-  var bloc = document.getElementById('chantier'), cadre = document.getElementById('maison'), metiers = document.getElementById('metiers');
+  var bloc = document.getElementById('chantier'), cadre = document.getElementById('maison'), services = document.getElementById('services'), texte = document.getElementById('service-texte');
   function sansMaison() { bloc.classList.add('sans-maison'); }
   try { if (!document.createElement('canvas').getContext('webgl2')) return sansMaison(); } catch (e) { return sansMaison(); }
   if (navigator.connection && navigator.connection.saveData) return sansMaison();
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=15').then(function (m) {
-      var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, surEtape: function (s) {
-        metiers.querySelectorAll('button').forEach(function (b) { b.classList.toggle('ici', !!s && s.metier === b.dataset.metier); });
-      } });
-      metiers.classList.remove('attend');
-      metiers.addEventListener('click', function (e) { var b = e.target.closest('[data-metier]'); if (b) maison.montrer(b.dataset.metier); });
+    import('./maison.js?v=16').then(function (m) {
+      var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
+      // Une touche ouvre la description du service, une deuxième la referme
+      function choisir(metier) {
+        bloc.querySelectorAll('[data-metier]').forEach(function (b) { b.setAttribute('aria-expanded', String(b.dataset.metier === metier)); });
+        texte.querySelectorAll('[data-service]').forEach(function (d) { d.hidden = d.dataset.service !== metier; });
+        texte.hidden = !metier; maison.choisir(metier);
+        if (metier) texte.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      bloc.addEventListener('click', function (e) { var b = e.target.closest('[data-metier]'); if (b) choisir(b.getAttribute('aria-expanded') === 'true' ? null : b.dataset.metier); });
+      document.getElementById('service-fermer').addEventListener('click', function () { var b = bloc.querySelector('[aria-expanded=true]'); choisir(null); if (b) b.focus({ preventScroll: true }); });
       window.maison3d = maison;
     }).catch(sansMaison);
   });
@@ -159,7 +164,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=15').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=16').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });

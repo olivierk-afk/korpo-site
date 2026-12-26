@@ -4,13 +4,16 @@ use strict; use warnings; use utf8; local $/;
 my $site = 'https://korposolutions.com/';
 open my $f, '<:raw:utf8', 'source/site.txt' or die $!; my $h = <$f>; close $f;
 my %p = (
-  accueil => ['', 'Korpo Solutions : représentants, formation et CRM pour la construction', 'Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation.', 'olivier.jpg'],
+  accueil => ['', 'Représentants des ventes en construction au Québec · Korpo Solutions', 'Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation.', 'olivier.jpg'],
   representants => ['representants.html', 'Représentant des ventes en construction, sans l’embaucher · Korpo Solutions', 'Un représentant appelle vos demandes, visite vos clients, prépare les soumissions et fait les relances, au nom de votre entreprise de construction ou de rénovation.', 'olivier.jpg'],
   formation => ['formation.html', 'Formation en vente pour entrepreneurs en construction · Korpo Solutions', 'Visite, prix, objections et relances : une formation en vente pour la construction. Calculez ce que vos soumissions perdues vous coûtent et débloquez une trousse gratuite.', 'trousse-visite.jpg'],
   crm => ['crm.html', 'CRM pour entrepreneurs en construction · Korpo Solutions', 'Clients, soumissions, équipes, heures, chantiers et factures au même endroit. Un CRM en français fait pour la construction, avec 14 jours d’essai gratuits.', 'crm-tableau.jpg'],
   resultats => ['resultats.html', 'Résultats de vente en construction et témoignages · Korpo Solutions', 'Plus de 25 M$ de ventes conclues en 5 ans, les ventes de 2026 mois par mois et les témoignages de nos clients.', 'olivier.jpg'],
   apropos => ['a-propos.html', 'À propos de Korpo Solutions et de son fondateur', 'Korpo Solutions s’occupe de la vente pour des entreprises de construction et de rénovation. Voyez qui est derrière l’équipe.', 'olivier.jpg'],
   contact => ['contact.html', 'Réserver un appel de 20 minutes · Korpo Solutions', 'Trouvez où vous perdez des ventes, en 20 minutes au téléphone. Sans frais et sans engagement.', 'olivier.jpg'],
+  'g-relances' => ['relancer-une-soumission.html', 'Relancer une soumission : quand et quoi écrire · Korpo Solutions', 'Un calendrier de relances sur 30 jours et trois messages à copier pour vos soumissions en construction.', 'trousse-suivi.jpg'],
+  'g-cher' => ['client-trop-cher.html', '« C’est trop cher » : quoi répondre au client · Korpo Solutions', 'Quoi répondre à un client qui trouve votre soumission trop chère, et aux quatre autres objections fréquentes en construction.', 'trousse-visite.jpg'],
+  'g-vendeur' => ['embaucher-un-vendeur.html', 'Embaucher un vendeur ou un représentant externe ? · Korpo Solutions', 'Coût, formation, encadrement et contrôle : comment choisir entre un vendeur employé et un représentant externe en construction.', 'olivier.jpg'],
 );
 my %sujet = map { $_ => 1 } qw(representants formation crm);
 my ($avant, $milieu, $apres) = $h =~ m{^(.*?<main>\n)(.*?)(</main>.*)$}s or die 'main';
@@ -25,7 +28,16 @@ for my $n (sort keys %p) {
   $tete =~ s{(rel="canonical" href=")[^"]*}{$1$site$fichier}; $tete =~ s{(og:url" content=")[^"]*}{$1$site$fichier};
   $tete =~ s{(og:image" content=")[^"]*}{$1${site}img/$image};
   $tete =~ s{<a href="#$n">}{<a href="#$n" class="actif" aria-current="page">};
-  $tete =~ s{</head>}{<script type="application/ld+json">{"\@context":"https://schema.org","\@type":"ProfessionalService","name":"Korpo Solutions","url":"$site","logo":"${site}img/logo.png","image":"${site}img/olivier.jpg","telephone":"+1-514-718-6809","founder":{"\@type":"Person","name":"Olivier Kropodra"},"areaServed":{"\@type":"AdministrativeArea","name":"Québec"},"description":"$p{accueil}[2]"}</script>\n</head>} if $n eq 'accueil';
+  # Ce que Google lit : l'entreprise, le service ou le guide, le fil d'Ariane et les questions déjà affichées sur la page
+  my $j = sub { my $x = shift; $x =~ s/<[^>]+>//g; $x =~ s/&nbsp;/ /g; $x =~ s/&amp;/&/g; $x =~ s/([\\"])/\\$1/g; $x =~ s/\s+/ /g; $x };
+  my $korpo = qq({"\@type":"ProfessionalService","\@id":"${site}#korpo","name":"Korpo Solutions","legalName":"Korpo Solutions inc.","url":"$site","logo":"${site}img/logo.png","image":"${site}img/olivier.jpg","founder":{"\@type":"Person","name":"Olivier Kropodra"},"areaServed":{"\@type":"AdministrativeArea","name":"Québec"}) . ($n eq 'contact' ? ',"telephone":"+1-514-718-6809"' : '') . '}';
+  my @g = ($korpo); my $adresse = "$site$fichier"; (my $court = $titre) =~ s/ · Korpo Solutions$//;
+  if ($n ne 'accueil') { my $parent = $n =~ /^g-/ ? qq({"\@type":"ListItem","position":2,"name":"Formation","item":"${site}formation.html"},) : ''; push @g, qq({"\@type":"BreadcrumbList","itemListElement":[{"\@type":"ListItem","position":1,"name":"Accueil","item":"$site"},${parent}{"\@type":"ListItem","position":) . ($parent ? 3 : 2) . ',"name":"' . $j->($court) . qq(","item":"$adresse"}]}); }
+  push @g, qq({"\@type":"Service","name":") . $j->($court) . '","description":"' . $j->($desc) . qq(","url":"$adresse","areaServed":"Québec","provider":{"\@id":"${site}#korpo"}}) if $n eq 'representants' || $n eq 'formation';
+  push @g, qq({"\@type":"SoftwareApplication","name":"CRM Korpo","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":") . $j->($desc) . qq(","url":"$adresse","offers":{"\@type":"AggregateOffer","priceCurrency":"CAD","lowPrice":"129","highPrice":"349","offerCount":"3"}}) if $n eq 'crm';
+  push @g, qq({"\@type":"Article","headline":") . $j->($court) . '","description":"' . $j->($desc) . qq(","inLanguage":"fr-CA","datePublished":"2026-12-26","image":"${site}img/$image","mainEntityOfPage":"$adresse","author":{"\@id":"${site}#korpo"},"publisher":{"\@id":"${site}#korpo"}}) if $n =~ /^g-/;
+  if ($n eq 'representants' || $n eq 'crm') { my @q; while ($corps =~ m{<details><summary>(.*?)</summary>(.*?)</details>}gs) { push @q, '{"@type":"Question","name":"' . $j->($1) . '","acceptedAnswer":{"@type":"Answer","text":"' . $j->($2) . '"}}'; } push @g, '{"@type":"FAQPage","mainEntity":[' . join(',', @q) . ']}' if @q; }
+  my $graphe = join ',', @g; $tete =~ s{</head>}{<script type="application/ld+json">{"\@context":"https://schema.org","\@graph":[$graphe]}</script>\n</head>};
   # La fenêtre des trousses et le bandeau d'appel seulement où ils servent
   $fin =~ s{<dialog.*?</dialog>\n}{}s unless $corps =~ /data-trousse=/;
   if ($n eq 'contact') { $fin =~ s{<aside class="appel".*?</aside>\n}{}s; $fin =~ s{<div class="barre-appel".*?</div>\n}{}s; }
@@ -33,14 +45,16 @@ for my $n (sort keys %p) {
     my $cle = $fin =~ /<aside.*?data-pour="$n".*?<\/aside>/s ? $n : 'general';
     $fin =~ s{(<aside.*?</aside>)}{ my $a = $1; $a =~ s{<span data-pour="$cle"(?: hidden)?>(.*?)</span>}{$1}; $a =~ s{<span data-pour=.*?</span>}{}g; $a }se;
   }
+  # Demandé par Olivier : aucun numéro de téléphone sur la page d'accueil
+  if ($n eq 'accueil') { s{<a [^>]*href="tel:[^>]*>.*?</a>}{}g for $corps, $fin; die "numéro encore sur l'accueil" if "$tete$corps$fin" =~ /718.?6809/; }
   my $page = $tete . $corps . $fin;
   my $lien = sub { my ($avantH, $cible, $reste) = @_;
     my $s = $reste =~ s/ data-sujet="([^"]*)"// ? $1 : ($sujet{$n} ? $n : ''); my $ancre = $reste =~ s/ data-ancre="([^"]*)"// ? "#$1" : '';
     my $u = $cible eq 'accueil' ? './' : $p{$cible}[0]; $u .= "?sujet=$s" if $cible eq 'contact' && $s;
     "<a${avantH} href=\"$u$ancre\"$reste>" };
-  my $noms = join '|', keys %p;
+  my $noms = join '|', map { quotemeta } keys %p;
   $page =~ s{<a((?: class="[^"]*")?) href="#($noms)"([^>]*)>}{$lien->($1, $2, $3)}ge;
   die "lien oublié dans $n" if $page =~ /href="#(?:$noms)"/;
   open my $o, '>:raw:utf8', $fichier || 'index.html' or die $!; print $o $page; close $o;
 }
-open my $o, '>:raw:utf8', 'sitemap.xml'; print $o qq{<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">} . join('', map { "<url><loc>$site$_</loc></url>" } '', (sort grep { $_ } map { $_->[0] } values %p), 'confidentialite.html') . "</urlset>\n"; close $o;
+open my $o, '>:raw:utf8', 'sitemap.xml'; print $o qq{<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">} . join('', map { "<url><loc>$site$_</loc><lastmod>2026-12-26</lastmod></url>" } '', (sort grep { $_ } map { $_->[0] } values %p), 'confidentialite.html') . "</urlset>\n"; close $o;

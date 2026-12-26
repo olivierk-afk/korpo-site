@@ -8,7 +8,7 @@ export const ETAPES = [
   { nom: 'Charpente', de: 0.8, a: 3.4 },
   { nom: 'Toiture', de: 3.4, a: 5.4, metier: 'toiture' },
   { nom: 'Portes et fenêtres', de: 5.4, a: 6.6, metier: 'fenetres' },
-  { nom: 'Isolation', de: 6.6, a: 7.9, metier: 'isolation' },
+  { nom: 'Isolation d’entretoit', de: 6.6, a: 7.9, metier: 'entretoit' },
   { nom: 'Maçonnerie', de: 7.9, a: 9.3, metier: 'maconnerie' },
   { nom: 'Revêtement', de: 9.3, a: 11.1, metier: 'revetement' },
   { nom: 'Peinture', de: 11.1, a: 13.1, metier: 'peinture' },
@@ -19,17 +19,18 @@ export const ETAPES = [
 const FIN = 17.8, INTRO = 7.4, borner = x => Math.min(1, Math.max(0, x));
 const doux = x => 1 - Math.pow(1 - x, 3);
 const adouci = x => x * x * (3 - 2 * x);
-// Durée de chaque étape à l'écran : le temps d'approcher la caméra, puis celui du travail
+// Durée de chaque étape à l'écran : un court temps pour lire le nom du service, puis celui du travail
+const LIRE = 0.5;
 let DUREE = INTRO;
-for (const s of ETAPES) { s.u = DUREE; DUREE += s.metier ? 0.8 + (s.a - s.de) * 1.15 : s.a - s.de; s.v = DUREE; }
+for (const s of ETAPES) { s.u = DUREE; DUREE += s.metier ? Math.max(2.5, LIRE + (s.a - s.de) * 1.15) : s.a - s.de; s.v = DUREE; }
 DUREE += 2.6;
 function chantier(u) {
   if (u <= INTRO) return Math.min(0, u - INTRO);
-  for (const s of ETAPES) if (u < s.v) { const x = u - s.u, l = s.a - s.de; if (!s.metier) return s.de + x; return x < 0.8 ? s.de + x / 0.8 * 0.12 * l : s.de + 0.12 * l + (x - 0.8) / (s.v - s.u - 0.8) * 0.88 * l; }
+  for (const s of ETAPES) if (u < s.v) { const x = u - s.u, l = s.a - s.de; if (!s.metier) return s.de + x; return x < LIRE ? s.de + x / LIRE * 0.08 * l : s.de + 0.08 * l + (x - LIRE) / (s.v - s.u - LIRE) * 0.92 * l; }
   const f = ETAPES[ETAPES.length - 1]; return Math.min(FIN, f.a + (u - f.v) / 2.4 * (FIN - f.a));
 }
 
-export function creer(cadre, { calme, surEtape }) {
+export function creer(cadre, { calme, services, traits }) {
   const rendu = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   rendu.setPixelRatio(Math.min(devicePixelRatio, 2));
   rendu.shadowMap.enabled = true; rendu.shadowMap.type = T.PCFSoftShadowMap;
@@ -43,8 +44,11 @@ export function creer(cadre, { calme, surEtape }) {
 
   const mat = (c, o) => new T.MeshStandardMaterial({ color: c, roughness: 0.85, ...o });
   const M = { sol: mat('#2c2c2f'), beton: mat('#a9a7a1'), bois: mat('#d9a866'), pontage: mat('#c79a5e'), bardeau: [mat('#5f5e65'), mat('#696870')],
-    isolant: mat('#f2c4c6'), mur: [mat('#efece4'), mat('#e6e2d8')], bordure: mat('#efece4'), mortier: mat('#b8b0a4'), gypse: mat('#e9e6df'), cadre: mat('#2b2b2e'), porte: mat('#ffd65a', { roughness: 0.6 }), metal: mat('#c9c9cc'), noir: mat('#3a3a3e'),
+    membrane: mat('#dfe3e4'), mur: [mat('#efece4'), mat('#e6e2d8')], bordure: mat('#efece4'), mortier: mat('#b8b0a4'), gypse: mat('#e9e6df'), cadre: mat('#2b2b2e'), porte: mat('#ffd65a', { roughness: 0.6 }), metal: mat('#c9c9cc'), noir: mat('#3a3a3e'),
     vitre: mat('#8fa3ad', { roughness: 0.25, emissive: '#ffc65a', emissiveIntensity: 0 }) };
+  // Le pan de toit de devant devient transparent pendant qu'on isole l'entretoit
+  const devant = { pontage: M.pontage.clone(), bardeau: M.bardeau.map(x => x.clone()) }, panDevant = [];
+  for (const m of [devant.pontage, ...devant.bardeau]) m.transparent = true;
   // Peinture au pistolet : la couleur avance le long de la façade, puis du mur de côté
   const front = { value: -1 };
   ['#54798a', '#4e7181'].forEach((c, i) => { M.mur[i].onBeforeCompile = s => {
@@ -55,10 +59,11 @@ export function creer(cadre, { calme, surEtape }) {
   }; });
   const cube = new T.BoxGeometry(1, 1, 1), pieces = [], lots = [];
   // Beaucoup de petites pièces semblables (briques, planches de clôture), dessinées d'un seul coup
-  function lot(matiere, morceaux) {
-    const m = new T.InstancedMesh(cube, matiere, morceaux.length); m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
+  function lot(matiere, morceaux, forme = cube) {
+    const m = new T.InstancedMesh(forme, matiere, morceaux.length); m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
     morceaux.forEach((p, i) => { p.q = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), p.angle || 0); p.e = new T.Vector3(...p.taille); m.setColorAt(i, new T.Color(p.couleur)); });
     scene.add(m); lots.push({ m, morceaux, de: Math.min(...morceaux.map(p => p.t)), a: Math.max(...morceaux.map(p => p.t)) + 0.45, vu: null });
+    return m;
   }
   const mx = new T.Matrix4(), lieu = new T.Vector3(), rien = new T.Vector3(0, 0, 0);
   // Chaque pièce arrive à son heure, en glissant depuis « dx, dy, dz »
@@ -123,11 +128,11 @@ export function creer(cadre, { calme, surEtape }) {
 
   // Toiture : pontage, puis bardeaux du bas vers le faîte
   for (const cote of [1, -1]) {
-    poser([L + 0.8, 0.05, total], surToit(0, total / 2, 0.11, cote), M.pontage, 3.45 + (cote < 0 ? 0.12 : 0), [0, 1.8, 0], [cote * angle, 0, 0]);
+    const N = cote > 0 ? devant : M, pose = (...a) => { const m = poser(...a); if (cote > 0) { m.renderOrder = 1 + panDevant.length; panDevant.push(m); } };
+    pose([L + 0.8, 0.05, total], surToit(0, total / 2, 0.11, cote), N.pontage, 3.45 + (cote < 0 ? 0.12 : 0), [0, 1.8, 0], [cote * angle, 0, 0]);
     const rangs = 11, r = total / rangs;
-    for (let i = 0; i < rangs; i++) poser([L + 0.9, 0.05, r + 0.09], surToit(0, total - r * (i + 0.5), 0.17, cote), M.bardeau[i % 2], 3.85 + i * 0.1, [0, 0.9, 0], [cote * angle + cote * -0.06, 0, 0]);
-  }
-  for (const cote of [1, -1]) { // bordures du toit
+    for (let i = 0; i < rangs; i++) pose([L + 0.9, 0.05, r + 0.09], surToit(0, total - r * (i + 0.5), 0.17, cote), N.bardeau[i % 2], 3.85 + i * 0.1, [0, 0.9, 0], [cote * angle + cote * -0.06, 0, 0]);
+    // bordures du toit
     poser([L + 0.86, 0.24, 0.06], surToit(0, total + 0.02, 0, cote), M.bordure, 4.95, [0, -0.6, 0], [cote * angle, 0, 0]);
     for (const x of [1, -1]) poser([0.06, 0.24, total + 0.04], surToit(x * (L / 2 + 0.42), total / 2, 0, cote), M.bordure, 5.02, [x * 0.8, 0, 0], [cote * angle, 0, 0]);
   }
@@ -154,7 +159,7 @@ export function creer(cadre, { calme, surEtape }) {
     }
   }
 
-  // Isolation : des panneaux entre les ouvertures, puis les pignons
+  // Les murs se ferment avant la toiture : des panneaux entre les ouvertures, puis les pignons
   const largeurPignon = y => P * (1 - y / PENTE); // à la hauteur y au-dessus des murs
   MURS.forEach((mur, k) => {
     const bords = [...new Set([-mur.long / 2, mur.long / 2, ...mur.trous.flatMap(([a, b]) => [a, b])])].sort((a, b) => a - b);
@@ -164,17 +169,26 @@ export function creer(cadre, { calme, surEtape }) {
       const bandes = trou ? [[0, trou[2]], [trou[3], H]].filter(([c, d]) => d - c > 0.1) : [[0, H]];
       for (let p = 0; p < n; p++) for (const [c, d] of bandes) {
         const l = (b - a) / n;
-        poser(dim(mur, l - 0.03, d - c - 0.02, 0.07), surMur(mur, a + l * (p + 0.5), S + (c + d) / 2, -0.01), M.isolant, 6.62 + k * 0.1 + i++ * 0.05, dehors(mur, 1.1));
+        poser(dim(mur, l - 0.03, d - c - 0.02, 0.07), surMur(mur, a + l * (p + 0.5), S + (c + d) / 2, -0.01), M.membrane, 2.55 + k * 0.06 + i++ * 0.02, dehors(mur, 1.1));
       }
     }
-    if (mur.cote === 'x') for (let p = 0; p < 6; p++) { const h = (PENTE - 0.15) / 6, y = h * (p + 0.5); poser(dim(mur, largeurPignon(y), h - 0.02, 0.07), surMur(mur, 0, haut + y, -0.01), M.isolant, 7.1 + p * 0.05, dehors(mur, 1.1)); }
+    if (mur.cote === 'x') for (let p = 0; p < 6; p++) { const h = (PENTE - 0.15) / 6, y = h * (p + 0.5); poser(dim(mur, largeurPignon(y), h - 0.02, 0.07), surMur(mur, 0, haut + y, -0.01), M.membrane, 2.75 + p * 0.03, dehors(mur, 1.1)); }
   });
 
-  // Intérieur du garage, fermé en même temps que l'isolation
+  // Intérieur du garage, fermé en même temps que les murs
   const FOND = -1.5, gm = (P / 2 - 0.2 + FOND) / 2, gp = P / 2 - 0.2 - FOND;
-  for (const x of [-L / 2 + 0.24, -0.92]) poser([0.05, 2.5, gp], [x, S + 1.25, gm], M.gypse, 7.2, [0, 1.2, 0]);
-  poser([2.84, 2.5, 0.05], [GX, S + 1.25, FOND], M.gypse, 7.25, [0, 1.2, 0]);
-  poser([2.84, 0.05, gp], [GX, S + 2.5, gm], M.gypse, 7.3, [0, 1.2, 0]);
+  for (const x of [-L / 2 + 0.24, -0.92]) poser([0.05, 2.5, gp], [x, S + 1.25, gm], M.gypse, 2.7, [0, 1.2, 0]);
+  poser([2.84, 2.5, 0.05], [GX, S + 1.25, FOND], M.gypse, 2.72, [0, 1.2, 0]);
+  poser([2.84, 0.05, gp], [GX, S + 2.5, gm], M.gypse, 2.75, [0, 1.2, 0]);
+
+  // Isolation de l'entretoit : un plafond, puis un épais tapis de laine soufflée d'un bout à l'autre
+  poser([L - 0.4, 0.05, P - 0.4], [0, haut - 0.02, 0], M.gypse, 2.8, [0, 0.6, 0]);
+  let gl = 11; const auHasard = () => (gl = (gl * 16807) % 2147483647) / 2147483647, laine = [], LA = 6.85, LB = 7.45;
+  for (let i = 0; i < 44; i++) for (let j = 0; j < 27; j++) {
+    const x = -L / 2 + 0.33 + i * 0.1705, z = -2.35 + j * 0.181, r = 0.24 + auHasard() * 0.17;
+    laine.push({ taille: [r, r * 0.9, r * 1.1], pos: [x + (auHasard() - 0.5) * 0.12, haut + 0.14 + auHasard() * 0.13, z + (auHasard() - 0.5) * 0.12], angle: auHasard() * 3, t: LA + (LB - LA) * i / 43 + auHasard() * 0.05, de: [0, 0.75, 0], couleur: ['#f4c3c8', '#f0b5bc', '#f8d3d6'][Math.floor(auHasard() * 3)] });
+  }
+  const tapis = lot(mat('#ffffff', { roughness: 1, flatShading: true }), laine, new T.IcosahedronGeometry(0.62, 0));
 
   // Maçonnerie : le bas des murs, son couronnement, puis la cheminée
   const BAS = H / 12 * 4, rangsB = 8, hb = BAS / rangsB, lb = 0.44, TEINTES = ['#a4553f', '#96493a', '#b0624a', '#8b4335'], briques = [];
@@ -235,6 +249,20 @@ export function creer(cadre, { calme, surEtape }) {
       gouttes[i] = Math.cos(a) * l; gouttes[i + 1] = Math.sin(a) * l; gouttes[i + 2] = 0.32 + d * 1.1;
     }
     brume.geometry.attributes.position.needsUpdate = true;
+  }
+
+  // Entretoit : le boyau souffle la laine d'un bout à l'autre pendant que le toit de devant s'efface
+  const boyau = new T.Group(), flocs = new Float32Array(260 * 3), arc = new T.CatmullRomCurve3([[0, 0, 0], [0.12, 0.45, 0], [0.05, 0.85, -0.2], [-0.3, 1.0, -0.5]].map(p => new T.Vector3(...p)));
+  const neige = new T.Points(new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(flocs, 3)), new T.PointsMaterial({ color: '#ffdfe2', size: 0.1, transparent: true, opacity: 0.9, depthWrite: false })); neige.frustumCulled = false;
+  boyau.add(new T.Mesh(new T.TubeGeometry(arc, 24, 0.09, 10), M.noir), bout3(new T.CylinderGeometry(0.1, 0.14, 0.24, 16), M.porte, -0.01, -0.06, 0), neige); scene.add(boyau);
+  function isoler() {
+    const ouvert = Math.max(adouci(borner((t - 6.58) / 0.22)) * (1 - adouci(borner((t - 7.62) / 0.26))), vitrine), x = (t - LA) / (LB - LA);
+    for (const m of [devant.pontage, ...devant.bardeau]) { m.depthWrite = !ouvert; m.opacity = 1 - 0.93 * ouvert; }
+    for (const m of panDevant) m.castShadow = ouvert < 0.5; tapis.visible = tapis.visible && ouvert > 0; // caché sous le toit fermé : rien à dessiner
+    boyau.visible = x > 0 && x < 1; if (!boyau.visible) return;
+    boyau.position.set(-L / 2 + 0.5 + x * (L - 1), haut + 1.05, 0.55 + Math.sin(t * 16) * 0.5);
+    for (let i = 0; i < flocs.length; i += 3) { const d = Math.random(), a = Math.random() * 6.283, l = d * 0.5 * Math.sqrt(Math.random()); flocs[i] = Math.cos(a) * l; flocs[i + 1] = -0.15 - d * 0.7; flocs[i + 2] = Math.sin(a) * l; }
+    neige.geometry.attributes.position.needsUpdate = true;
   }
 
   // Époxy : le plancher du garage et le palier se couvrent du fond vers l'entrée
@@ -330,31 +358,47 @@ export function creer(cadre, { calme, surEtape }) {
     plusUn.scale.set(1.12 * gros, 0.7 * gros, 1); plusUn.position.set(0, 2.42 + 0.12 * n + 0.25 * entre(5.3, 7), z); plusUn.material.opacity = 1 - borner((u - 6.7) / 0.5);
   }
 
-  // Une prise de vue : angle, élévation, distance, puis le point regardé (x, y, z). Chacune glisse de « p » à « q »
-  const LARGE = [0.6, 0.234, 25.7, 0, 2.45, 0];
+  // La caméra montre toujours la maison au complet. Elle tourne très lentement, dans un seul sens, et s'approche à peine de chaque service
+  // Une prise de vue : élévation, distance, puis le point regardé (x, y, z)
+  const LARGE = [0.234, 25.7, 0, 2.45, 0];
   const VUES = {
-    toiture: [[0.95, 0.42, 18, 0, 4, 0.4], [0.5, 0.5, 15.5, 0, 4.2, 0.8]],
-    fenetres: [[0.05, 0.12, 14, -0.6, 1.8, 2.6], [0.6, 0.14, 14, 1.4, 1.8, 2]],
-    isolation: [[0.8, 0.14, 15, 1.4, 2.3, 1], [0.45, 0.14, 14, 0.4, 2.2, 1.6]],
-    maconnerie: [[0.35, 0.1, 11.5, 1.2, 1.3, 2.8], [1.1, 0.16, 15, 3.4, 2.9, 0]],
-    revetement: [[0.85, 0.12, 14.5, 2, 2.4, 1.4], [0.3, 0.1, 13.5, 0.6, 2.2, 2.4]],
-    peinture: [[-0.2, 0.1, 12.5, -2, 2, 2.6], [1.05, 0.12, 13, 3.2, 2.1, 0.4]],
-    climatisation: [[1.2, 0.2, 8.5, 4.6, 1, 1.9], [0.85, 0.16, 7, 4.7, 0.8, 1.95]],
-    epoxy: [[0.3, 0.24, 12, -2.2, 1.3, 2.6], [-0.05, 0.27, 9, -2.35, 1, 2.6]],
-    cloture: [[0.5, 0.26, 14, 4.9, 1.2, -1.2], [0.95, 0.24, 11.5, 5.4, 1, -1.6]]
+    toiture: [0.31, 23, 0.2, 2.9, 0], entretoit: [0.35, 23.5, 0, 2.8, 0], fenetres: [0.21, 22.5, 0.4, 2.4, 0], maconnerie: [0.21, 22.5, 0.5, 2.7, 0], revetement: [0.21, 22.5, 0, 2.5, 0],
+    peinture: [0.21, 22.5, 0.3, 2.5, 0], climatisation: [0.22, 22, 0.8, 2.3, 0], epoxy: [0.24, 22, -0.6, 2.2, 0], cloture: [0.26, 24.5, 0, 2.3, 0]
   };
-  const prises = [{ u: 0, p: [0.85, 0.17, 13.5, 0, 1.7, 3.8], q: [0.5, 0.13, 10.5, 0, 1.75, 2.9] }, { u: INTRO - 0.95, p: [0.95, ...LARGE.slice(1)], q: [0.75, ...LARGE.slice(1)] }];
-  for (const s of ETAPES) if (s.metier) prises.push({ u: s.u - 0.3, p: VUES[s.metier][0], q: VUES[s.metier][1] });
-  prises.push({ u: DUREE - 2.3, p: LARGE, q: LARGE });
+  const prises = [{ u: INTRO - 0.9, v: LARGE }, ...ETAPES.filter(s => s.metier).map(s => ({ u: s.u - 0.5, v: VUES[s.metier] })), { u: DUREE - 2.6, v: LARGE }];
   const melange = (p, q, x) => p.map((v, i) => v + (q[i] - v) * x);
-  const glisse = (i, x) => melange(prises[i].p, prises[i].q, adouci(borner(x)));
   function vue() {
-    let i = prises.length - 1; while (i && u < prises[i].u) i--;
-    const s = prises[i], ici = glisse(i, (u - s.u) / ((prises[i + 1]?.u ?? DUREE) - s.u));
-    return i ? melange(glisse(i - 1, 1), ici, adouci(borner((u - s.u) / 1.25))) : ici;
+    let p = melange([0.15, 13.2, 0, 1.7, 3.6], [0.14, 11.6, 0, 1.75, 3], adouci(borner(u / (INTRO - 0.9))));
+    for (const s of prises) { if (u <= s.u) break; p = melange(p, s.v, adouci(borner((u - s.u) / 2))); }
+    return [0.5 + 0.2 * adouci(borner((u - INTRO) / (DUREE - INTRO))), ...p];
   }
 
-  let u = 0, t = 0, montree = -1, posee = null, depart = null, reste = 0; // u : temps du film ; t : avancement du chantier
+  // Une ligne relie chaque service à sa place sur la maison. Elle arrive avec son étape et reste jusqu'à la fin
+  const ANCRES = {
+    toiture: surToit(-1.6, 0.6, 0.2, 1), entretoit: surToit(-1.1, 2.3, 0.2, 1), fenetres: [L / 2 + 0.1, S + 1.6, 0.35], maconnerie: [chx, chh - 0.5, chz + 0.45], revetement: [-0.87, S + 1.75, P / 2 + 0.1],
+    peinture: [L / 2 + 0.1, haut + 0.55, 0.5], climatisation: [cx, 1.05, cz], epoxy: [GX - 0.3, S + 0.05, GZ + 0.5], cloture: [5.9, 1.1, -1.05]
+  };
+  const etroit = matchMedia('(max-width: 920px)'), SVG = 'http://www.w3.org/2000/svg', scene2 = services.parentElement, point = new T.Vector3();
+  const reperes = [...services.querySelectorAll('[data-metier]')].map(b => {
+    const g = document.createElementNS(SVG, 'g'), ligne = document.createElementNS(SVG, 'polyline'), rond = document.createElementNS(SVG, 'circle');
+    ligne.setAttribute('pathLength', '1'); rond.setAttribute('r', '4.5'); g.append(ligne, rond); traits.append(g);
+    return { b, g, ligne, rond, s: ETAPES.find(s => s.metier === b.dataset.metier), ancre: ANCRES[b.dataset.metier], la: false, x: 0, y: 0, l: 0, h: 0 };
+  });
+  function mesurer() { for (const r of reperes) { const a = r.b.getBoundingClientRect(), o = scene2.getBoundingClientRect(); r.x = a.left - o.left; r.y = a.top - o.top; r.l = a.width; r.h = a.height; } }
+  function reperer() {
+    const l = cadre.clientWidth, h = cadre.clientHeight, dx = cadre.offsetLeft, dy = cadre.offsetTop, milieu = scene2.clientWidth / 2;
+    for (const r of reperes) {
+      if (!r.la && u >= r.s.u + 0.15) { r.la = true; r.b.classList.add('la'); r.g.classList.add('la'); }
+      const ici = u >= r.s.u && u < r.s.v; r.b.classList.toggle('ici', ici); r.g.classList.toggle('ici', ici);
+      if (!r.la) continue;
+      point.set(...r.ancre).project(camera);
+      const x = (dx + (point.x + 1) / 2 * l).toFixed(1), y = (dy + (1 - point.y) / 2 * h).toFixed(1), cy = r.y + r.h / 2, gauche = r.x < milieu;
+      r.ligne.setAttribute('points', etroit.matches ? `${r.x + r.l / 2},${cy < dy ? r.y + r.h - 8 : r.y + 8} ${x},${y}` : gauche ? `${r.x + r.l},${cy} ${r.x + r.l + 26},${cy} ${x},${y}` : `${r.x},${cy} ${r.x - 26},${cy} ${x},${y}`);
+      r.rond.setAttribute('cx', x); r.rond.setAttribute('cy', y);
+    }
+  }
+
+  let u = 0, t = 0, posee = null, depart = null, reste = 0, choisi = null, vitrine = 0; // u : temps du film ; t : avancement du chantier ; vitrine : toit ouvert à la demande
   function dessiner() {
     t = chantier(u);
     for (const p of pieces) {
@@ -368,41 +412,40 @@ export function creer(cadre, { calme, surEtape }) {
       morceaux.forEach((p, i) => { const x = borner((t - p.t) / 0.45), k = 1 - doux(x); lieu.set(p.pos[0] + p.de[0] * k, p.pos[1] + p.de[1] * k, p.pos[2] + p.de[2] * k); m.setMatrixAt(i, mx.compose(lieu, p.q, x > 0 ? p.e : rien)); });
       m.instanceMatrix.needsUpdate = true;
     }
-    visite(); peindre(); couler();
+    visite(); peindre(); couler(); isoler();
     M.vitre.emissiveIntensity = 1.1 * borner((t - 16.7) / 0.9);
     pales.forEach((m, i) => { m.rotation.x = i * Math.PI / 3 + t * 5; });
-    posee = vue(); if (reste > 0) posee = melange(depart, posee, adouci(1 - reste)); // après un clic, la caméra se rend au métier sans sauter
+    posee = vue(); if (choisi) posee = [posee[0], ...VUES[choisi]]; if (reste > 0) posee = melange(depart, posee, adouci(1 - reste)); // après un clic, la caméra glisse sans sauter
     const [a, e, r, x, y, z] = posee;
     camera.position.set(x + Math.sin(a) * Math.cos(e) * r, y + Math.sin(e) * r, z + Math.cos(a) * Math.cos(e) * r); camera.lookAt(x, y, z);
-    rendu.render(scene, camera);
-    const n = t >= 16.7 ? -1 : ETAPES.findIndex(s => t < s.a);
-    if (n !== montree) { montree = n; surEtape(n < 0 ? null : ETAPES[n]); }
+    rendu.render(scene, camera); reperer();
   }
 
   // Le temps n'avance que si la maison est à l'écran ; il part quand on en voit au moins la moitié
-  let visible = false, commence = false, image = 0, avant = 0, arret = null, pause = 0;
+  let visible = false, commence = false, image = 0, avant = 0;
   function avancer(ici) {
     image = 0;
     const dt = Math.min(0.1, Math.max(0, ici - avant) / 1000); avant = ici;
-    if (pause > 0) { pause -= dt; if (pause <= 0) arret = null; }
-    else { reste = Math.max(0, reste - dt / 1.1); u = Math.min(arret ?? DUREE, u + dt); dessiner(); if (arret !== null && u >= arret) pause = 2.2; }
+    const but = choisi === 'entretoit' ? 1 : 0; reste = Math.max(0, reste - dt / 1.6); vitrine += Math.max(-dt / 0.8, Math.min(dt / 0.8, but - vitrine)); u = Math.min(DUREE, u + dt); dessiner();
     lancer();
   }
-  function lancer() { if (!image && visible && !calme && (u < DUREE || pause > 0)) { image = requestAnimationFrame(avancer); } }
+  function lancer() { if (!image && visible && !calme && (u < DUREE || reste > 0 || vitrine !== (choisi === 'entretoit' ? 1 : 0))) { image = requestAnimationFrame(avancer); } }
   function demarrer() { if (!image) avant = performance.now(); lancer(); }
   new IntersectionObserver(es => { const vu = es[es.length - 1].intersectionRatio; visible = vu >= (commence ? 0.15 : 0.5); if (visible) { commence = true; demarrer(); } else { cancelAnimationFrame(image); image = 0; } }, { threshold: [0, 0.15, 0.5] }).observe(cadre);
   new ResizeObserver(() => {
     const l = cadre.clientWidth, h = cadre.clientHeight; if (!l || !h) return;
     rendu.setSize(l, h, false); camera.aspect = l / h;
     camera.fov = 2 * Math.atan(Math.tan(T.MathUtils.degToRad(13.5)) * Math.max(1, 1.28 / camera.aspect)) * 180 / Math.PI; // toute la maison reste visible dans un cadre étroit
-    camera.updateProjectionMatrix(); dessiner();
+    camera.updateProjectionMatrix(); mesurer(); dessiner();
   }).observe(cadre);
+  document.fonts?.ready.then(() => { mesurer(); dessiner(); });
+  rendu.compileAsync?.(scene, camera).catch(() => {}); // tout est prêt d'avance : pas de saccade quand un nouveau matériau apparaît
   if (calme) u = DUREE;
   return {
     pieces: pieces.length, duree: DUREE, etapes: ETAPES,
     get temps() { return u; },
-    // Refait une étape, s'y arrête un moment, puis termine la maison
-    montrer(metier) { const s = ETAPES.find(x => x.metier === metier); pause = 0; commence = true; if (calme) { u = s.v - 0.01; dessiner(); return; } depart = posee; reste = depart ? 1 : 0; u = s.u; arret = s.v - 0.01; visible = true; dessiner(); demarrer(); },
+    // Le visiteur a choisi un service (ou l'a refermé). Pendant la construction, rien ne bouge : la caméra s'approche seulement une fois la maison finie
+    choisir(metier) { if (u < DUREE) return; choisi = VUES[metier] ? metier : null; if (calme) { vitrine = choisi === 'entretoit' ? 1 : 0; dessiner(); return; } depart = posee; reste = 1; demarrer(); },
     aller(x) { u = x; reste = 0; dessiner(); }
   };
 }

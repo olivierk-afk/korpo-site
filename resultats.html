@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://fdxqmmudhhofvtuxntqu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://fdxqmmudhhofvtuxntqu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#1b1b1d">
 <title>Résultats de vente en construction et témoignages · Korpo Solutions</title>
@@ -12,15 +12,15 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_CA"><meta property="og:site_name" content="Korpo Solutions">
 <meta property="og:title" content="Résultats de vente en construction et témoignages · Korpo Solutions"><meta property="og:description" content="Plus de 25 M$ de ventes conclues en 5 ans, les ventes de 2026 mois par mois et les témoignages de nos clients."><meta property="og:url" content="https://korposolutions.com/resultats.html"><meta property="og:image" content="https://korposolutions.com/img/olivier.jpg">
 <link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=16">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://korposolutions.com/#korpo","name":"Korpo Solutions","legalName":"Korpo Solutions inc.","url":"https://korposolutions.com/","logo":"https://korposolutions.com/img/logo.png","image":"https://korposolutions.com/img/olivier.jpg","founder":{"@type":"Person","name":"Olivier Kropodra"},"areaServed":{"@type":"AdministrativeArea","name":"Québec"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://korposolutions.com/"},{"@type":"ListItem","position":2,"name":"Résultats de vente en construction et témoignages","item":"https://korposolutions.com/resultats.html"}]}]}</script>
 </head>
 <body>
 <header><div class="large">
-  <a class="marque" href="./"><img src="img/logo.png" alt="">Korpo Solutions</a>
+  <a class="marque" href="./" title="Retour à l’accueil"><img src="img/logo.png" alt="">Korpo Solutions</a>
   <nav id="nav">
-    <a href="representants.html">Représentants</a><a href="formation.html">Formation</a><a href="crm.html">CRM</a><a href="resultats.html" class="actif" aria-current="page">Résultats</a><a href="a-propos.html">À propos</a><a class="bouton" href="contact.html">Réserver un appel</a>
+    <a href="./">Accueil</a><a href="representants.html">Représentants</a><a href="formation.html">Formation</a><a href="crm.html">CRM</a><a href="resultats.html" class="actif" aria-current="page">Résultats</a><a href="a-propos.html">À propos</a><a class="bouton" href="contact.html">Réserver un appel</a>
   </nav>
   <button type="button" class="menu" id="menu" aria-expanded="false">Menu</button>
 </div></header>
@@ -63,7 +63,7 @@
         <table><tr><th>Client</th><th>Travaux</th><th>Dépôt</th><th>Montant</th></tr>
         <tr><td>Julie Exemple</td><td>Toiture</td><td><em>Reçu</em></td><td>12 900 $</td></tr>
         <tr><td>Marc Exemple</td><td>Fenêtres</td><td><em>Reçu</em></td><td>8 400 $</td></tr>
-        <tr><td>Sophie Exemple</td><td>Isolation</td><td><em class="attend">À venir</em></td><td>5 650 $</td></tr>
+        <tr><td>Sophie Exemple</td><td>Entretoit</td><td><em class="attend">À venir</em></td><td>5 650 $</td></tr>
         <tr class="total"><td colspan="3">Total du mois</td><td>26 950 $</td></tr></table>
         <figcaption>Données inventées</figcaption></figure>
     </section>
@@ -80,9 +80,9 @@
   <div class="actions"><a class="bouton" href="contact.html">Réserver mon appel</a><a href="tel:5147186809">ou appelez au 514-718-6809</a></div>
 </div></aside>
 <footer><div class="large">
-  <p>© Korpo Solutions · <a href="confidentialite.html">Politique de confidentialité</a></p>
+  <p>© Korpo Solutions · <a href="./">Accueil</a> · <a href="formation.html#guides">Guides de vente</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton contour" href="tel:5147186809">Appeler</a><a class="bouton" href="contact.html">Réserver un appel</a></div>
-<script src="site.js?v=15"></script>
+<script src="site.js?v=16"></script>
 </body>
 </html>

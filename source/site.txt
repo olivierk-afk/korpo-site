@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://fdxqmmudhhofvtuxntqu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://fdxqmmudhhofvtuxntqu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#1b1b1d">
 <title>Korpo Solutions : représentants, formation et CRM pour la construction</title>
@@ -12,15 +12,14 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_CA"><meta property="og:site_name" content="Korpo Solutions">
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/crm-tableau.jpg">
 <link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <header><div class="large">
-  <a class="marque" href="#accueil"><img src="img/logo.png" alt="">Korpo Solutions</a>
+  <a class="marque" href="#accueil" title="Retour à l’accueil"><img src="img/logo.png" alt="">Korpo Solutions</a>
   <nav id="nav">
-    <a href="#representants">Représentants</a><a href="#formation">Formation</a><a href="#crm">CRM</a><a href="#resultats">Résultats</a><a href="#apropos">À propos</a><a class="bouton" href="#contact">Réserver un appel</a>
+    <a href="#accueil">Accueil</a><a href="#representants">Représentants</a><a href="#formation">Formation</a><a href="#crm">CRM</a><a href="#resultats">Résultats</a><a href="#apropos">À propos</a><a class="bouton" href="#contact">Réserver un appel</a>
   </nav>
   <button type="button" class="menu" id="menu" aria-expanded="false">Menu</button>
 </div></header>
@@ -31,7 +30,7 @@
     <div class="ouverture-texte">
       <h1>On s’occupe de votre département des ventes pour remplir votre plan de production.</h1>
       <p class="intro">De la prise de rendez-vous à la signature de la soumission, nous représentons votre compagnie et faisons tout pour que chaque prospect devienne un client.</p>
-      <div class="actions" id="premier"><a class="bouton grand" href="#contact">Réserver mon appel de 20 minutes</a><a class="lien-clair" href="tel:5147186809">ou appelez au 514-718-6809</a></div>
+      <div class="actions" id="premier"><a class="bouton grand" href="#contact">Réserver mon appel de 20 minutes</a></div>
       <p class="rassure">On trouve où vous perdez des ventes. Sans frais et sans engagement.</p>
     </div>
     <dl class="faits">
@@ -117,8 +116,36 @@
   </div>
   <div class="bande-maison" id="chantier"><div class="large">
     <h2>On vend pour tous ces métiers</h2>
-    <div class="maison" id="maison" role="img" aria-label="Un représentant visite un client et ressort avec une vente, puis une maison en 3D se construit étape par étape : charpente, toiture, portes et fenêtres, isolation, maçonnerie, revêtement, peinture extérieure, climatisation, plancher en époxy et clôture."></div>
-    <div class="metiers attend" id="metiers"><button type="button" data-metier="toiture">Toiture</button><button type="button" data-metier="fenetres">Portes et fenêtres</button><button type="button" data-metier="isolation">Isolation</button><button type="button" data-metier="maconnerie">Maçonnerie</button><button type="button" data-metier="revetement">Revêtement</button><button type="button" data-metier="peinture">Peinture extérieure</button><button type="button" data-metier="climatisation">Climatisation</button><button type="button" data-metier="epoxy">Époxy</button><button type="button" data-metier="cloture">Clôture</button></div>
+    <p class="aide-maison">Touchez un service pour voir ce que fait notre représentant.</p>
+    <div class="scene">
+      <div class="maison" id="maison" role="img" aria-label="Un représentant visite un client et ressort avec une vente, puis une maison en 3D se construit étape par étape : charpente, toiture, isolation de l’entretoit, portes et fenêtres, maçonnerie, revêtement, peinture extérieure, climatisation, plancher en époxy et clôture."></div>
+      <svg class="traits" id="traits" aria-hidden="true"></svg>
+      <div class="services" id="services"><button type="button" data-metier="toiture" aria-expanded="false" aria-controls="service-texte">Toiture</button><button type="button" data-metier="entretoit" aria-expanded="false" aria-controls="service-texte">Isolation d’entretoit</button><button type="button" data-metier="fenetres" aria-expanded="false" aria-controls="service-texte">Portes et fenêtres</button><button type="button" data-metier="maconnerie" aria-expanded="false" aria-controls="service-texte">Maçonnerie</button><button type="button" data-metier="revetement" aria-expanded="false" aria-controls="service-texte">Revêtement</button><button type="button" data-metier="peinture" aria-expanded="false" aria-controls="service-texte">Peinture extérieure</button><button type="button" data-metier="climatisation" aria-expanded="false" aria-controls="service-texte">Climatisation</button><button type="button" data-metier="epoxy" aria-expanded="false" aria-controls="service-texte">Époxy</button><button type="button" data-metier="cloture" aria-expanded="false" aria-controls="service-texte">Clôture</button></div>
+    </div>
+    <div class="autres" id="autres"><p>On vend aussi pour ces domaines</p><div><button type="button" data-metier="excavation" aria-expanded="false" aria-controls="service-texte">Excavation</button><button type="button" data-metier="pavage" aria-expanded="false" aria-controls="service-texte">Pavage</button><button type="button" data-metier="paysager" aria-expanded="false" aria-controls="service-texte">Aménagement paysager</button><button type="button" data-metier="gouttieres" aria-expanded="false" aria-controls="service-texte">Gouttières</button><button type="button" data-metier="plomberie" aria-expanded="false" aria-controls="service-texte">Plomberie</button><button type="button" data-metier="electricite" aria-expanded="false" aria-controls="service-texte">Électricité</button><button type="button" data-metier="cuisine" aria-expanded="false" aria-controls="service-texte">Cuisine et salle de bain</button></div></div>
+    <div class="service-texte" id="service-texte" hidden>
+      <div aria-live="polite">
+        <div data-service="toiture" hidden><h3>Toiture</h3><p>Le représentant regarde l’état du toit avec le propriétaire, présente vos matériaux et vos garanties, puis prépare la soumission.</p></div>
+        <div data-service="entretoit" hidden><h3>Isolation d’entretoit</h3><p>Le représentant parle au client de son confort et de l’isolant déjà en place, explique ce que vous proposez d’ajouter, puis prépare la soumission.</p></div>
+        <div data-service="fenetres" hidden><h3>Portes et fenêtres</h3><p>Le représentant fait le tour des ouvertures avec le client, présente vos modèles et vos options, puis prépare la soumission.</p></div>
+        <div data-service="maconnerie" hidden><h3>Maçonnerie</h3><p>Joints, briques ou cheminée : le représentant note ce qui est à refaire, explique vos travaux au client, puis prépare la soumission.</p></div>
+        <div data-service="revetement" hidden><h3>Revêtement</h3><p>Le représentant aide le client à choisir parmi vos matériaux et vos couleurs, puis prépare la soumission.</p></div>
+        <div data-service="peinture" hidden><h3>Peinture extérieure</h3><p>Le représentant regarde les surfaces à peindre au pistolet, parle des couleurs et de la préparation, puis prépare la soumission.</p></div>
+        <div data-service="climatisation" hidden><h3>Climatisation</h3><p>Le représentant demande quelles pièces sont trop chaudes ou trop froides, présente vos appareils, puis prépare la soumission.</p></div>
+        <div data-service="epoxy" hidden><h3>Époxy</h3><p>Garage ou sous-sol : le représentant regarde le plancher, montre vos finis et explique la préparation, puis prépare la soumission.</p></div>
+        <div data-service="cloture" hidden><h3>Clôture</h3><p>Le représentant fait le tour du terrain avec le client, présente vos modèles, puis prépare la soumission.</p></div>
+        <div data-service="excavation" hidden><h3>Excavation</h3><p>Le représentant rencontre le client sur le terrain, note les accès et les travaux voulus, puis prépare la soumission selon vos prix.</p></div>
+        <div data-service="pavage" hidden><h3>Pavage</h3><p>Le représentant mesure l’entrée avec le client, présente vos matériaux et vos finis, puis prépare la soumission.</p></div>
+        <div data-service="paysager" hidden><h3>Aménagement paysager</h3><p>Le représentant parcourt le terrain avec le client, écoute son projet et son budget, puis prépare la soumission.</p></div>
+        <div data-service="gouttieres" hidden><h3>Gouttières</h3><p>Le représentant fait le tour de la maison avec le client, présente vos couleurs et vos options, puis prépare la soumission.</p></div>
+        <div data-service="plomberie" hidden><h3>Plomberie</h3><p>Le représentant fait préciser les travaux et l’échéance, prend des photos pour votre équipe, puis prépare la soumission selon vos prix.</p></div>
+        <div data-service="electricite" hidden><h3>Électricité</h3><p>Le représentant fait la liste des besoins du client, prend des photos pour votre équipe, puis prépare la soumission selon vos prix.</p></div>
+        <div data-service="cuisine" hidden><h3>Cuisine et salle de bain</h3><p>Le représentant fait raconter le projet, prend les mesures et les photos, présente vos matériaux, puis prépare la soumission.</p></div>
+        <p class="ensuite">Ensuite, il relance le client à votre nom, jusqu’à un oui ou un non.</p>
+      </div>
+      <a class="bouton" href="#contact" data-sujet="representants">En parler à l’appel</a>
+      <button type="button" class="service-fermer" id="service-fermer" aria-label="Fermer la description">×</button>
+    </div>
   </div></div>
 </div>
 
@@ -134,7 +161,7 @@
       <figure class="semaine"><div class="releve-tete"><b>La semaine de votre représentant</b><span>Exemple</span></div>
         <ul>
           <li><b>Lun</b><span>10 h, toiture à Laval</span><span>14 h, fenêtres à Blainville</span></li>
-          <li><b>Mar</b><span>9 h, isolation à Repentigny</span><span class="relance">3 relances</span></li>
+          <li><b>Mar</b><span>9 h, entretoit à Repentigny</span><span class="relance">3 relances</span></li>
           <li><b>Mer</b><span>13 h, toiture à Terrebonne</span><span class="signee">Vente signée</span></li>
           <li><b>Jeu</b><span>9 h, revêtement à Mascouche</span><span>18 h, toiture à Laval</span></li>
           <li><b>Ven</b><span class="relance">4 relances</span><span class="signee">Vente signée</span></li>
@@ -173,6 +200,7 @@
         <div class="ligne"><div>Encadrement</div><div>Vos soirs et vos fins de semaine.</div><div>Nous le dirigeons.</div></div>
         <div class="ligne"><div>Coût</div><div>Salaire ou avances, avant la première vente.</div><div>Commission sur les ventes et frais de gestion mensuels.</div></div>
       </div>
+      <p class="note"><a href="#g-vendeur">Lire la comparaison complète</a></p>
     </section>
 
     <section class="cote-a-cote haut">
@@ -227,19 +255,17 @@
 
     <section class="temoin"><blockquote>« Depuis plus de 3 ans, Olivier et son équipe sont des partenaires incontournables pour notre entreprise de toiture plate. Grâce à leur professionnalisme et leur disponibilité, notre chiffre d’affaires a littéralement explosé. »</blockquote><cite>M. Côté, toiture</cite></section>
 
-    <section class="reponses">
+    <section>
       <h2>Ce qu’on nous demande le plus</h2>
-      <dl>
-        <dt>Combien ça coûte ?</dt><dd>Une commission sur les ventes et des frais de gestion mensuels. On vous donne les montants à l’appel et ils sont inscrits dans l’entente.</dd>
-        <dt>Quand est-ce que ça commence ?</dt><dd>La première visite chez un client a lieu dans les 14 jours, sinon votre premier mois de frais de gestion est gratuit. Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter. Pendant ce temps, le représentant apprend vos produits.</dd>
-        <dt>Combien d’entreprises prenez-vous ?</dt><dd>Jusqu’à 3 nouvelles en 2027 pour la représentation sur la route. Cette limite ne touche pas la formation ni le CRM.</dd>
-        <dt>Suis-je engagé pour longtemps ?</dt><dd>L’entente n’a pas de durée fixe. Vous pouvez y mettre fin avec un préavis écrit de 30 jours. Elle précise aussi les commissions qui restent dues après.</dd>
-        <dt>Le représentant est-il mon employé ?</dt><dd>Non. Il fait partie de l’équipe Korpo Solutions, mais il se présente au nom de votre entreprise.</dd>
-        <dt>Garantissez-vous un nombre de ventes ?</dt><dd>Non. On garantit la date de départ, pas les ventes. On vous montre ce qu’on a fait ailleurs et on vous dit ce qui semble réaliste chez vous.</dd>
-        <dt>De quoi avez-vous besoin pour commencer ?</dt><dd>Vos services, vos prix, vos garanties et le territoire que vous voulez couvrir.</dd>
-        <dt>Et si j’ai déjà trop de travail ?</dt><dd>Dites-le à l’appel. On ajuste le nombre de rencontres à ce que vous pouvez livrer.</dd>
-        <dt>Quels métiers servez-vous ?</dt><dd>La toiture, les portes et fenêtres, l’isolation, la maçonnerie, le revêtement, la peinture extérieure, la climatisation, l’époxy et les clôtures.</dd>
-      </dl>
+      <details><summary>Combien ça coûte ?</summary><p>Une commission sur les ventes et des frais de gestion mensuels. On vous donne les montants à l’appel et ils sont inscrits dans l’entente.</p></details>
+      <details><summary>Quand est-ce que ça commence ?</summary><p>La première visite chez un client a lieu dans les 14 jours, sinon votre premier mois de frais de gestion est gratuit. Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter. Pendant ce temps, le représentant apprend vos produits.</p></details>
+      <details><summary>Combien d’entreprises prenez-vous ?</summary><p>Jusqu’à 3 nouvelles en 2027 pour la représentation sur la route. Cette limite ne touche pas la formation ni le CRM.</p></details>
+      <details><summary>Suis-je engagé pour longtemps ?</summary><p>L’entente n’a pas de durée fixe. Vous pouvez y mettre fin avec un préavis écrit de 30 jours. Elle précise aussi les commissions qui restent dues après.</p></details>
+      <details><summary>Le représentant est-il mon employé ?</summary><p>Non. Il fait partie de l’équipe Korpo Solutions, mais il se présente au nom de votre entreprise.</p></details>
+      <details><summary>Garantissez-vous un nombre de ventes ?</summary><p>Non. On garantit la date de départ, pas les ventes. On vous montre ce qu’on a fait ailleurs et on vous dit ce qui semble réaliste chez vous.</p></details>
+      <details><summary>De quoi avez-vous besoin pour commencer ?</summary><p>Vos services, vos prix, vos garanties et le territoire que vous voulez couvrir.</p></details>
+      <details><summary>Et si j’ai déjà trop de travail ?</summary><p>Dites-le à l’appel. On ajuste le nombre de rencontres à ce que vous pouvez livrer.</p></details>
+      <details><summary>Quels métiers servez-vous ?</summary><p>La toiture, les portes et fenêtres, l’isolation d’entretoit, la maçonnerie, le revêtement, la peinture extérieure, la climatisation, l’époxy, les clôtures, l’excavation, le pavage, l’aménagement paysager, les gouttières, la plomberie, l’électricité, les cuisines et les salles de bain. Votre domaine n’est pas là ? Parlez-nous-en à l’appel.</p></details>
     </section>
   </div>
 </div>
@@ -273,7 +299,7 @@
       </div>
       <p class="note">C’est une estimation, pas une promesse.</p>
     </section>
-    <section>
+    <section id="trousses">
       <h2>Trois trousses gratuites</h2>
       <p class="sous">Deux pages chacune, à imprimer et à garder dans le camion. Laissez vos coordonnées et téléchargez-les tout de suite.</p>
       <div class="trousses" id="trousses">
@@ -291,6 +317,122 @@
       </dl>
       <p class="note">Le prix dépend du nombre de personnes et du format. On vous le donne à l’appel.</p>
     </section>
+    <section id="guides">
+      <h2>Guides gratuits</h2>
+      <div class="guides">
+        <a href="#g-relances"><b>Relancer une soumission sans déranger</b><span>Un calendrier et trois messages à copier.</span></a>
+        <a href="#g-cher"><b>« C’est trop cher » : quoi répondre</b><span>Les bonnes questions, avant de parler de rabais.</span></a>
+        <a href="#g-vendeur"><b>Embaucher un vendeur ou prendre un représentant ?</b><span>La comparaison et les questions à poser.</span></a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="page" id="g-relances">
+  <div class="large etroit texte article">
+    <h1>Relancer une soumission sans déranger le client</h1>
+    <p class="intro">Une soumission sans prochaine relance est souvent une vente oubliée. Voici un calendrier simple et trois messages à copier.</p>
+    <h2>Quand relancer</h2>
+    <table>
+      <tr><th>Moment</th><th>Moyen</th><th>But</th></tr>
+      <tr><td>Jour 0</td><td>Courriel</td><td>Envoyer la soumission et dire quand vous rappelez</td></tr>
+      <tr><td>Jour 2</td><td>Appel</td><td>Confirmer la réception et répondre aux questions</td></tr>
+      <tr><td>Jour 7</td><td>Texto</td><td>Demander où en est la décision</td></tr>
+      <tr><td>Jour 14</td><td>Appel</td><td>Trouver ce qui bloque</td></tr>
+      <tr><td>Jour 30</td><td>Courriel</td><td>Fermer le dossier ou convenir d’une date</td></tr>
+    </table>
+    <p>Arrêtez dès que le client dit oui ou non. Un non clair vaut mieux qu’une soumission qui traîne : vous savez où mettre votre temps.</p>
+    <h2>Pourquoi le client ne se sent pas harcelé</h2>
+    <p>Une relance dérange quand elle surprend. Si vous dites « Je vous appelle jeudi pour répondre à vos questions » en envoyant la soumission, votre appel est attendu. Chaque message doit aussi avoir une raison : une réponse, une précision, une date.</p>
+    <p>Évitez « Je voulais juste savoir si vous aviez pris une décision ». Demandez plutôt ce qui manque au client pour décider.</p>
+    <h2>Les messages à copier</h2>
+    <h3>Courriel, jour 0</h3>
+    <blockquote>Bonjour [prénom], voici votre soumission pour [travaux]. Je vous appelle [jour] pour répondre à vos questions. [Votre nom], [entreprise]</blockquote>
+    <h3>Texto, jour 7</h3>
+    <blockquote>Bonjour [prénom], c’est [votre nom] de [entreprise]. Avez-vous pu regarder la soumission pour [travaux] ? Une question de votre côté ?</blockquote>
+    <h3>Courriel, jour 30</h3>
+    <blockquote>Bonjour [prénom], je fais le ménage de mes soumissions ouvertes. Souhaitez-vous toujours faire [travaux] ? Si ce n’est pas le moment, dites-moi quand revenir vers vous.</blockquote>
+    <h2>Par où commencer cette semaine</h2>
+    <ol>
+      <li>Faites la liste de vos soumissions des 30 derniers jours sans réponse.</li>
+      <li>Inscrivez une date de relance à côté de chacune.</li>
+      <li>Bloquez une heure le lundi pour les appels de la semaine.</li>
+    </ol>
+    <p>Une feuille suffit pour commencer. Notre <a href="#crm">CRM pour la construction</a> garde aussi vos soumissions et vos relances au même endroit.</p>
+    <div class="actions"><a class="bouton" href="#formation" data-ancre="trousses">Débloquer la trousse à imprimer</a></div>
+    <p>À lire aussi : <a href="#g-cher">« C’est trop cher » : quoi répondre au client</a></p>
+  </div>
+</div>
+
+<div class="page" id="g-cher">
+  <div class="large etroit texte article">
+    <h1>« C’est trop cher » : quoi répondre au client</h1>
+    <p class="intro">Baisser le prix tout de suite dit au client qu’il était trop haut. Voici quoi répondre avant de parler de rabais.</p>
+    <h2>La réponse courte</h2>
+    <blockquote>« Je comprends. Regardons ce qui est inclus. » Puis demandez : « Vous comparez avec quoi ? »</blockquote>
+    <p>Ensuite, laissez parler le client. Sa réponse vous dit quel est le vrai problème.</p>
+    <h2>Ce que « trop cher » peut vouloir dire</h2>
+    <table>
+      <tr><th>Le client pense</th><th>Ce que vous faites</th></tr>
+      <tr><td>« J’ai un prix plus bas ailleurs. »</td><td>Comparez les deux soumissions ligne par ligne : matériaux, quantités, garantie, ramassage.</td></tr>
+      <tr><td>« Je n’avais pas prévu ce montant. »</td><td>Demandez le montant prévu, puis regardez ce qui peut être fait maintenant ou plus tard.</td></tr>
+      <tr><td>« Je ne vois pas la différence. »</td><td>Montrez des photos de travaux semblables et expliquez ce que votre prix évite.</td></tr>
+      <tr><td>« Je ne suis pas certain de vous. »</td><td>Parlez de votre licence RBQ, de vos assurances et de clients que vous avez servis.</td></tr>
+    </table>
+    <h2>Si vous devez baisser le prix</h2>
+    <p>Changez aussi quelque chose dans les travaux : un matériau, une étape, une option. Un rabais sans raison fait douter du premier prix et sort directement de votre marge.</p>
+    <p>Exemple : sur un chantier de 10 000 $ avec 25 % de marge, un rabais de 1 000 $ fait passer votre marge de 2 500 $ à 1 500 $. Vous perdez 40 % de votre profit pour un rabais de 10 %.</p>
+    <h2>Les autres objections fréquentes</h2>
+    <table>
+      <tr><th>Le client dit</th><th>Vous répondez</th><th>Puis demandez</th></tr>
+      <tr><td>« Je vais y penser. »</td><td>« C’est normal pour un projet comme celui-là. »</td><td>« Qu’est-ce qui vous fait hésiter ? »</td></tr>
+      <tr><td>« J’attends d’autres soumissions. »</td><td>« Bonne idée. Comparez les mêmes travaux et les mêmes matériaux. »</td><td>« Quand pouvons-nous les regarder ensemble ? »</td></tr>
+      <tr><td>« Ce n’est pas le bon moment. »</td><td>« Parfait, je ne veux pas vous presser. »</td><td>« À quel moment voulez-vous faire les travaux ? »</td></tr>
+      <tr><td>« Je dois en parler à la maison. »</td><td>« Bien sûr. »</td><td>« Pouvons-nous nous revoir ensemble ? »</td></tr>
+    </table>
+    <h2>Le mieux : en parler avant la soumission</h2>
+    <p>Pendant la visite, demandez quel montant est prévu et qui prend la décision. Vous évitez de préparer une soumission qui n’a aucune chance.</p>
+    <div class="actions"><a class="bouton" href="#formation">Voir la formation en vente</a></div>
+    <p>À lire aussi : <a href="#g-relances">Relancer une soumission sans déranger le client</a></p>
+  </div>
+</div>
+
+<div class="page" id="g-vendeur">
+  <div class="large etroit texte article">
+    <h1>Embaucher un vendeur ou prendre un représentant externe ?</h1>
+    <p class="intro">Vous n’avez plus le temps de faire vos soumissions. Voici comment choisir entre un employé, un représentant externe et une formation.</p>
+    <h2>D’abord, vérifiez trois choses</h2>
+    <ol>
+      <li><b>Avez-vous assez de demandes ?</b> Un vendeur sans client à visiter coûte cher. Comptez vos demandes des trois derniers mois.</li>
+      <li><b>Pouvez-vous livrer plus de chantiers ?</b> Si votre calendrier est plein, vendre plus ne fait qu’allonger l’attente.</li>
+      <li><b>Vos prix sont-ils clairs ?</b> Quelqu’un d’autre que vous doit pouvoir calculer une soumission.</li>
+    </ol>
+    <h2>La comparaison</h2>
+    <table>
+      <tr><th></th><th>Embaucher un vendeur</th><th>Représentant externe</th></tr>
+      <tr><td>Recrutement</td><td>Vous affichez, rencontrez et choisissez.</td><td>La firme fournit la personne.</td></tr>
+      <tr><td>Formation</td><td>À vous de la monter.</td><td>La base est faite ; il reste vos produits et vos prix.</td></tr>
+      <tr><td>Encadrement</td><td>À vous.</td><td>À la firme, avec un suivi pour vous.</td></tr>
+      <tr><td>Coût</td><td>Salaire ou avances, même sans vente.</td><td>Souvent une commission et des frais mensuels.</td></tr>
+      <tr><td>Contrôle</td><td>Plus grand : c’est votre employé.</td><td>Moins direct : tout doit être écrit dans l’entente.</td></tr>
+      <tr><td>Si ça ne marche pas</td><td>Fin d’emploi, puis nouveau recrutement.</td><td>Préavis prévu à l’entente.</td></tr>
+    </table>
+    <h2>Embaucher est un meilleur choix si</h2>
+    <ul><li>vous avez assez de visites pour occuper quelqu’un à temps plein ;</li><li>vous avez le temps de le former et de le diriger ;</li><li>vous voulez bâtir votre propre équipe de vente.</li></ul>
+    <h2>Un représentant externe est un meilleur choix si</h2>
+    <ul><li>vous voulez commencer vite, sans recruter ;</li><li>personne chez vous ne peut encadrer un vendeur ;</li><li>vous voulez que le coût suive les ventes.</li></ul>
+    <h2>Les questions à poser avant de signer</h2>
+    <ul>
+      <li>Sur quel montant la commission est-elle calculée, et quand est-elle due ?</li>
+      <li>Que devient la commission si le client annule ?</li>
+      <li>Au nom de quelle entreprise le représentant se présente-t-il ?</li>
+      <li>Qui garde la liste des clients à la fin de l’entente ?</li>
+      <li>Quel est le préavis pour arrêter ?</li>
+    </ul>
+    <h2>Chez Korpo</h2>
+    <p>C’est le deuxième modèle que nous offrons, donc nous ne sommes pas neutres. Notre représentant se présente à votre nom, l’entente n’a pas de durée fixe et le préavis est de 30 jours.</p>
+    <div class="actions"><a class="bouton" href="#representants">Voir comment ça fonctionne</a></div>
+    <p>À lire aussi : <a href="#g-cher">« C’est trop cher » : quoi répondre au client</a></p>
   </div>
 </div>
 
@@ -392,7 +534,7 @@
         <table><tr><th>Client</th><th>Travaux</th><th>Dépôt</th><th>Montant</th></tr>
         <tr><td>Julie Exemple</td><td>Toiture</td><td><em>Reçu</em></td><td>12 900 $</td></tr>
         <tr><td>Marc Exemple</td><td>Fenêtres</td><td><em>Reçu</em></td><td>8 400 $</td></tr>
-        <tr><td>Sophie Exemple</td><td>Isolation</td><td><em class="attend">À venir</em></td><td>5 650 $</td></tr>
+        <tr><td>Sophie Exemple</td><td>Entretoit</td><td><em class="attend">À venir</em></td><td>5 650 $</td></tr>
         <tr class="total"><td colspan="3">Total du mois</td><td>26 950 $</td></tr></table>
         <figcaption>Données inventées</figcaption></figure>
     </section>
@@ -407,7 +549,7 @@
   <div class="large cote-a-cote haut">
     <div>
     <h1>Une équipe de vente pour la construction</h1>
-    <p class="intro">Korpo Solutions travaille avec des entreprises de toiture, de portes et fenêtres, de climatisation, d’isolation, de revêtement et de rénovation.</p>
+    <p class="intro">Korpo Solutions travaille avec des entreprises de toiture, de portes et fenêtres, de climatisation, d’isolation d’entretoit, de revêtement et de rénovation.</p>
     <p>Beaucoup d’entrepreneurs font leurs soumissions le soir, après leur journée de chantier. Les suivis attendent et des ventes se perdent. Notre travail, c’est de les conclure à leur place, ou de leur montrer comment faire.</p>
     <blockquote>« Chez Korpo Solutions, nous croyons en la puissance de la formation. »</blockquote>
     <cite>Olivier Kropodra, fondateur</cite>
@@ -471,9 +613,9 @@
   <div class="actions"><a class="bouton" href="#contact">Réserver mon appel</a><a href="tel:5147186809">ou appelez au 514-718-6809</a></div>
 </div></aside>
 <footer><div class="large">
-  <p>© Korpo Solutions · <a href="confidentialite.html">Politique de confidentialité</a></p>
+  <p>© Korpo Solutions · <a href="#accueil">Accueil</a> · <a href="#formation" data-ancre="guides">Guides de vente</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton contour" href="tel:5147186809">Appeler</a><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=15"></script>
+<script src="site.js?v=16"></script>
 </body>
 </html>
