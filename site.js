@@ -151,7 +151,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=21').then(function (m) {
+    import('./maison.js?v=22').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
       // Une touche ouvre la description du service, une deuxième la referme
       function choisir(metier) {
@@ -172,7 +172,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=21').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=22').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });
@@ -208,8 +208,8 @@ if (document.documentElement.classList.contains('intro')) (function () {
 })();
 // En défilant, les blocs sous l'écran apparaissent un à un. Rien n'est caché si le visiteur préfère moins de mouvement
 if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) (function () {
-  var grilles = '.gains,.avis,.services,.seul,.trousses,.cartes-prix,.inclus,.prix,.lignes', blocs = [];
-  document.querySelectorAll('main section,main .tarifs').forEach(function (s) {
+  var grilles = '.trois-prix,.gains,.avis,.services,.seul,.trousses,.cartes-prix,.inclus,.prix,.lignes', blocs = [];
+  document.querySelectorAll('main section,main .tarifs,main .trois-prix').forEach(function (s) {
     if (s.closest('.suite,dialog')) return;
     [].forEach.call(s.children, function (b) {
       if (b.matches('dialog,.suite,[hidden]')) return;

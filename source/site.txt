@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/crm-tableau.jpg">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 <header><div class="large">
@@ -514,7 +514,7 @@
         <div><span>26 à 50 employés</span><strong>599 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 6 589 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
         <div><span>Plus de 50 employés</span><strong><small>Prix sur demande</small></strong><a class="lien" href="#contact" data-sujet="crm">Écrivez-nous</a></div>
       </div>
-      <p class="note"><a href="#prix">Voir les prix par mois et par année, et ce qui est inclus</a></p>
+      <p class="note"><a href="#prix" data-ancre="prix-crm">Voir les prix par mois et par année, et ce qui est inclus</a></p>
     </section>
     <section>
       <h2>Avant de commencer</h2>
@@ -530,9 +530,25 @@
 <div class="page" id="prix">
   <div class="large">
     <div class="tete-crm">
-      <h1>Les prix du CRM</h1>
-      <p class="intro">Un seul choix à faire : la taille de votre équipe. Toutes les fonctions sont dans chaque forfait.</p>
+      <h1>Nos prix</h1>
+      <p class="intro">Trois services, à prendre seuls ou ensemble. Voici comment chacun se paie.</p>
     </div>
+    <div class="trois-prix">
+      <article><h2>Représentant sur la route</h2><p class="montant"><strong>Commission</strong> sur les ventes, plus des frais de gestion mensuels</p>
+        <ul><li>Il appelle vos demandes et visite vos clients à votre nom</li><li>Il prépare les soumissions et fait les relances</li><li>Aucune durée fixe : préavis écrit de 30 jours</li><li>Première visite en 14 jours, sinon votre premier mois de frais de gestion est gratuit</li></ul>
+        <p class="note">Les montants sont donnés à l’appel et inscrits dans l’entente. <a href="#representants">Voir les conditions</a></p>
+        <a class="bouton" href="#contact" data-sujet="representants">Demander mon prix</a></article>
+      <article><h2>Formation en vente</h2><p class="montant"><strong>Sur mesure</strong> selon le nombre de personnes et le format</p>
+        <ul><li>Avec votre équipe, un à un ou pour toute l’entreprise</li><li>La visite, le prix, les objections et les relances</li><li>Avec vos produits et vos vraies soumissions</li></ul>
+        <p class="note">Le montant est donné à l’appel. <a href="#formation">Voir la formation</a></p>
+        <a class="bouton" href="#contact" data-sujet="formation">Demander mon prix</a></article>
+      <article><h2>CRM pour la construction</h2><p class="montant"><strong>Dès 149 $</strong> par mois, selon la taille de votre équipe</p>
+        <ul><li>Toutes les fonctions dans chaque forfait</li><li>Par mois sans engagement, ou 11 mois payés pour 12</li><li>14 jours gratuits, sans carte</li></ul>
+        <p class="note">Plus taxes. <a href="#crm">Voir le CRM</a></p>
+        <a class="bouton" href="#prix" data-ancre="prix-crm">Voir les forfaits</a></article>
+    </div>
+    <section id="prix-crm"><h2>Les forfaits du CRM</h2>
+    <p class="sous">Un seul choix à faire : la taille de votre équipe.</p></section>
     <div class="tarifs">
       <fieldset class="rythme"><legend>Comment voulez-vous payer ?</legend>
         <label><input type="radio" name="rythme" value="mois" checked><span>Par mois<small>Sans engagement</small></span></label>
@@ -559,7 +575,7 @@
       <p class="note">Prix en dollars canadiens, plus taxes. Votre propre accès et vos sous-traitants ne comptent pas comme des employés. Plus de 50 employés ? <a href="#contact" data-sujet="crm">Écrivez-nous pour un prix</a>.</p>
     </div>
     <section>
-      <h2>Dans chaque forfait</h2>
+      <h2>Dans chaque forfait du CRM</h2>
       <ul class="inclus">
         <li><b>Clients</b>Vos demandes, vos relances et l’historique de chaque client.</li>
         <li><b>Soumissions</b>Votre client signe en ligne, sur son téléphone ou devant vous.</li>
@@ -573,12 +589,12 @@
     </section>
     <section>
       <div class="mise-en-place">
-        <div><h2>On peut tout installer pour vous</h2><p>On importe vos clients, on inscrit vos services et vos prix, puis on montre le CRM à votre équipe. C’est facultatif : un guide vous aide aussi à commencer seul.</p></div>
+        <div><h2>On peut installer le CRM pour vous</h2><p>On importe vos clients, on inscrit vos services et vos prix, puis on montre le CRM à votre équipe. C’est facultatif : un guide vous aide aussi à commencer seul.</p></div>
         <div><p class="montant"><strong>495 $</strong> une seule fois, plus taxes</p><a class="bouton noir" href="#contact" data-sujet="crm">Demander la mise en place</a></div>
       </div>
     </section>
     <section class="reponses">
-      <h2>Avant de choisir</h2>
+      <h2>Questions sur le CRM</h2>
       <h3>Comment fonctionne l’essai gratuit ?</h3><p>Vous essayez toutes les fonctions pendant 14 jours, sans donner de carte. Si vous ne vous abonnez pas, rien n’est facturé.</p>
       <h3>Et si j’embauche ?</h3><p>Le CRM vous avertit quand votre équipe dépasse votre forfait. Rien n’est bloqué ni facturé de plus sans votre accord.</p>
       <h3>Est-ce que je peux arrêter ?</h3><p>Par mois, vous arrêtez quand vous voulez et gardez votre accès jusqu’à la fin du mois payé. Par année, la partie restante n’est pas remboursée.</p>
@@ -707,6 +723,6 @@
   <p>© Korpo Solutions · <a href="#accueil">Accueil</a> · <a href="#formation" data-ancre="guides">Guides de vente</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=21"></script>
+<script src="site.js?v=22"></script>
 </body>
 </html>
