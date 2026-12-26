@@ -270,3 +270,9 @@ section.mot{display:grid;grid-template-columns:minmax(0,.8fr) 1fr;gap:0 56px;ali
 .ecart b{display:block;font-size:38px;line-height:1.1;letter-spacing:-.02em;color:var(--texte)}.ecart span{color:var(--doux)}
 @media(max-width:480px){.barre span{font-size:10.5px;letter-spacing:-.02em}.barre.montre:first-child:not(:focus):not(:hover) b{opacity:0}}
 .prix .annee-prix{display:block;font-size:15px}
+/* La suite d'un guide, fermée jusqu'aux coordonnées */
+.suite:focus{outline:0}.suite.fermee{position:relative;max-height:210px;overflow:hidden;user-select:none}.suite.fermee>*{filter:blur(5px)}.suite.fermee::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.1),#fff 92%)}
+.cadenas{border:1px solid var(--trait);border-top:4px solid var(--or);border-radius:6px;padding:26px 26px 22px;margin:0 0 30px}.article .cadenas h2{margin-top:0}.cadenas .bouton{margin-top:8px}.cadenas .note{margin:14px 0 0;font-size:16px;color:var(--doux)}
+@media(max-width:480px){.cadenas{padding:22px 18px 18px}.cadenas .bouton{width:100%}}
+@media print{.suite.fermee{display:none}}
+.article th,.article td{overflow-wrap:break-word}

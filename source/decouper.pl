@@ -30,23 +30,23 @@ for my $n (sort keys %p) {
   $tete =~ s{<a href="#$n">}{<a href="#$n" class="actif" aria-current="page">};
   # Ce que Google lit : l'entreprise, le service ou le guide, le fil d'Ariane et les questions déjà affichées sur la page
   my $j = sub { my $x = shift; $x =~ s/<[^>]+>//g; $x =~ s/&nbsp;/ /g; $x =~ s/&amp;/&/g; $x =~ s/([\\"])/\\$1/g; $x =~ s/\s+/ /g; $x };
-  my $korpo = qq({"\@type":"ProfessionalService","\@id":"${site}#korpo","name":"Korpo Solutions","legalName":"Korpo Solutions inc.","url":"$site","logo":"${site}img/logo.png","image":"${site}img/olivier.jpg","founder":{"\@type":"Person","name":"Olivier Kropodra"},"areaServed":{"\@type":"AdministrativeArea","name":"Québec"}) . ($n eq 'contact' ? ',"telephone":"+1-514-718-6809"' : '') . '}';
+  my $korpo = qq({"\@type":"ProfessionalService","\@id":"${site}#korpo","name":"Korpo Solutions","legalName":"Korpo Solutions inc.","url":"$site","logo":"${site}img/logo.png","image":"${site}img/olivier.jpg","founder":{"\@type":"Person","name":"Olivier Kropodra"},"areaServed":{"\@type":"AdministrativeArea","name":"Québec"}) . ($n eq 'contact' ? ',"email":"info@korposolutions.com"' : '') . '}';
   my @g = ($korpo); my $adresse = "$site$fichier"; (my $court = $titre) =~ s/ · Korpo Solutions$//;
   if ($n ne 'accueil') { my $parent = $n =~ /^g-/ ? qq({"\@type":"ListItem","position":2,"name":"Formation","item":"${site}formation.html"},) : ''; push @g, qq({"\@type":"BreadcrumbList","itemListElement":[{"\@type":"ListItem","position":1,"name":"Accueil","item":"$site"},${parent}{"\@type":"ListItem","position":) . ($parent ? 3 : 2) . ',"name":"' . $j->($court) . qq(","item":"$adresse"}]}); }
   push @g, qq({"\@type":"Service","name":") . $j->($court) . '","description":"' . $j->($desc) . qq(","url":"$adresse","areaServed":"Québec","provider":{"\@id":"${site}#korpo"}}) if $n eq 'representants' || $n eq 'formation';
   push @g, qq({"\@type":"SoftwareApplication","name":"CRM Korpo","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":") . $j->($desc) . qq(","url":"$adresse","offers":{"\@type":"AggregateOffer","priceCurrency":"CAD","lowPrice":"149","highPrice":"349","offerCount":"3"}}) if $n eq 'crm';
-  push @g, qq({"\@type":"Article","headline":") . $j->($court) . '","description":"' . $j->($desc) . qq(","inLanguage":"fr-CA","datePublished":"2026-12-26","image":"${site}img/$image","mainEntityOfPage":"$adresse","author":{"\@id":"${site}#korpo"},"publisher":{"\@id":"${site}#korpo"}}) if $n =~ /^g-/;
+  push @g, qq({"\@type":"Article","headline":") . $j->($court) . '","description":"' . $j->($desc) . qq(","inLanguage":"fr-CA","datePublished":"2026-12-26","image":"${site}img/$image","mainEntityOfPage":"$adresse","isAccessibleForFree":false,"hasPart":{"\@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".suite"},"author":{"\@id":"${site}#korpo"},"publisher":{"\@id":"${site}#korpo"}}) if $n =~ /^g-/;
   if ($n eq 'representants' || $n eq 'crm') { my @q; while ($corps =~ m{<details><summary>(.*?)</summary>(.*?)</details>}gs) { push @q, '{"@type":"Question","name":"' . $j->($1) . '","acceptedAnswer":{"@type":"Answer","text":"' . $j->($2) . '"}}'; } push @g, '{"@type":"FAQPage","mainEntity":[' . join(',', @q) . ']}' if @q; }
   my $graphe = join ',', @g; $tete =~ s{</head>}{<script type="application/ld+json">{"\@context":"https://schema.org","\@graph":[$graphe]}</script>\n</head>};
   # La fenêtre des trousses et le bandeau d'appel seulement où ils servent
-  $fin =~ s{<dialog.*?</dialog>\n}{}s unless $corps =~ /data-trousse=/;
+  $fin =~ s{<dialog.*?</dialog>\n}{}s unless $corps =~ /data-(?:trousse|suite)=/;
   if ($n eq 'contact') { $fin =~ s{<aside class="appel".*?</aside>\n}{}s; $fin =~ s{<div class="barre-appel".*?</div>\n}{}s; }
   else {
     my $cle = $fin =~ /<aside.*?data-pour="$n".*?<\/aside>/s ? $n : 'general';
     $fin =~ s{(<aside.*?</aside>)}{ my $a = $1; $a =~ s{<span data-pour="$cle"(?: hidden)?>(.*?)</span>}{$1}; $a =~ s{<span data-pour=.*?</span>}{}g; $a }se;
   }
-  # Demandé par Olivier : aucun numéro de téléphone sur la page d'accueil
-  if ($n eq 'accueil') { s{<a [^>]*href="tel:[^>]*>.*?</a>}{}g for $corps, $fin; die "numéro encore sur l'accueil" if "$tete$corps$fin" =~ /718.?6809/; }
+  # Demandé par la direction : aucun numéro de téléphone sur le site
+  die "numéro sur $n" if "$tete$corps$fin" =~ /href="tel:/;
   my $page = $tete . $corps . $fin;
   my $lien = sub { my ($avantH, $cible, $reste) = @_;
     my $s = $reste =~ s/ data-sujet="([^"]*)"// ? $1 : ($sujet{$n} ? $n : ''); my $ancre = $reste =~ s/ data-ancre="([^"]*)"// ? "#$1" : '';

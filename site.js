@@ -56,15 +56,15 @@ formulaire.addEventListener('submit', function (e) {
       if (r.ok) form.reset();
       retour.textContent = r.ok ? 'Merci ! Votre demande est reçue. On vous rappelle au ' + numero + '.' : r.message;
     })
-    .catch(function () { retour.textContent = page === 'accueil' ? 'La demande n’a pas pu partir. Réessayez dans quelques minutes.' : 'La demande n’a pas pu partir. Réessayez, ou appelez-nous au 514-718-6809.'; })
+    .catch(function () { retour.textContent = 'La demande n’a pas pu partir. Réessayez, ou écrivez-nous à info@korposolutions.com.'; })
     .then(function () { envoi = bouton.disabled = false; });
 });
 })();
-// Débloquer une trousse : les coordonnées d'abord, le téléchargement ensuite. Une seule fois ouvre les trois.
+// Débloquer une trousse ou la suite d'un guide : les coordonnées d'abord. Une seule fois ouvre tout.
 if (document.getElementById('debloquer')) (function () {
   var TROUSSES = { suivi: ['Le suivi des soumissions', 'le-suivi-des-soumissions'], visite: ['De la visite au dépôt', 'de-la-visite-au-depot'], route: ['Des ventes sur la route', 'des-ventes-sur-la-route'] };
   var fenetre = document.getElementById('debloquer'), form = document.getElementById('trousse-form'), prete = document.getElementById('trousse-prete');
-  var retour = document.getElementById('trousse-retour'), voulue = 'suivi', enCours = false;
+  var retour = document.getElementById('trousse-retour'), voulue = 'suivi', guide = null, enCours = false;
   function lien(cle, texte, classe) {
     var a = document.createElement('a');
     a.href = 'trousses/' + TROUSSES[cle][1] + '.pdf'; a.download = 'Korpo - ' + TROUSSES[cle][0] + '.pdf'; a.className = classe; a.textContent = texte;
@@ -80,11 +80,19 @@ if (document.getElementById('debloquer')) (function () {
         b.replaceWith(lien(cle, 'Télécharger', b.className));
       });
     });
+    document.querySelectorAll('.suite').forEach(function (s) { s.classList.remove('fermee'); s.inert = false; });
+    document.querySelectorAll('[data-pour-suite]').forEach(function (c) { c.hidden = true; });
     form.hidden = true; prete.hidden = false;
+  }
+  function preparer(titre, aide) {
+    document.getElementById('debloquer-titre').textContent = document.getElementById('debloquer-bouton').textContent = titre;
+    document.getElementById('trousse-nom').textContent = aide; retour.textContent = ''; fenetre.showModal();
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-trousse]');
-    if (b) { voulue = b.dataset.trousse; document.getElementById('trousse-nom').textContent = '« ' + TROUSSES[voulue][0] + ' », gratuite. Le téléchargement est immédiat.'; retour.textContent = ''; fenetre.showModal(); }
+    if (b) { voulue = b.dataset.trousse; guide = null; preparer('Débloquer ma trousse', '« ' + TROUSSES[voulue][0] + ' », gratuite. Le téléchargement est immédiat.'); }
+    var s = e.target.closest('[data-suite]');
+    if (s) { guide = document.querySelector('h1').textContent; preparer('Débloquer le reste et mes ventes', 'La suite s’ouvre tout de suite, sur cette page.'); }
     if (e.target === fenetre || e.target.closest('[data-fermer]')) fenetre.close();
   });
   form.addEventListener('submit', function (e) {
@@ -92,9 +100,9 @@ if (document.getElementById('debloquer')) (function () {
     if (enCours) return;
     var bouton = form.querySelector('[type="submit"]');
     enCours = bouton.disabled = true; retour.textContent = 'Un instant…';
-    demander(form.elements, 'trousse', 'Trousse débloquée : ' + TROUSSES[voulue][0] + '.')
-      .then(function (r) { if (r.ok) { form.reset(); ouvrirTout(); prete.focus(); memoire.garder('trousses', true); } else retour.textContent = r.message; })
-      .catch(function () { retour.textContent = page === 'accueil' ? 'La demande n’a pas pu partir. Réessayez dans quelques minutes.' : 'La demande n’a pas pu partir. Réessayez, ou appelez-nous au 514-718-6809.'; })
+    demander(form.elements, 'trousse', guide ? 'Guide débloqué : ' + guide + '.' : 'Trousse débloquée : ' + TROUSSES[voulue][0] + '.')
+      .then(function (r) { if (r.ok) { form.reset(); ouvrirTout(); memoire.garder('trousses', true); if (guide) { fenetre.close(); document.querySelector('.suite').focus(); } else prete.focus(); } else retour.textContent = r.message; })
+      .catch(function () { retour.textContent = 'La demande n’a pas pu partir. Réessayez, ou écrivez-nous à info@korposolutions.com.'; })
       .then(function () { enCours = bouton.disabled = false; });
   });
   if (memoire.lire('trousses')) ouvrirTout();
@@ -143,7 +151,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=18').then(function (m) {
+    import('./maison.js?v=19').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
       // Une touche ouvre la description du service, une deuxième la referme
       function choisir(metier) {
@@ -164,7 +172,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=18').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=19').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });
