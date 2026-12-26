@@ -269,3 +269,4 @@ section.mot{display:grid;grid-template-columns:minmax(0,.8fr) 1fr;gap:0 56px;ali
 .annee+.graphique{margin-top:24px}.annee{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:34px 0 0;font-size:24px}.annee b{font-size:clamp(64px,10vw,120px);line-height:1;letter-spacing:-.03em}
 .ecart b{display:block;font-size:38px;line-height:1.1;letter-spacing:-.02em;color:var(--texte)}.ecart span{color:var(--doux)}
 @media(max-width:480px){.barre span{font-size:10.5px;letter-spacing:-.02em}.barre.montre:first-child:not(:focus):not(:hover) b{opacity:0}}
+.prix .annee-prix{display:block;font-size:15px}

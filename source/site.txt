@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/crm-tableau.jpg">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <header><div class="large">
@@ -477,11 +477,11 @@
     </section>
     <section id="crm-prix">
       <h2>Le prix dépend de la taille de votre équipe</h2>
-      <p class="sous">Toutes les fonctions sont incluses, sans engagement. Les 14 premiers jours sont gratuits, sans carte. Ensuite, vous vous abonnez dans le CRM.</p>
+      <p class="sous">Toutes les fonctions sont incluses. Par mois, c’est sans engagement. Par année, vous payez 11 mois pour 12. Les 14 premiers jours sont gratuits, sans carte. Ensuite, vous vous abonnez dans le CRM.</p>
       <div class="prix">
-        <div><span>1 à 5 employés</span><strong>129 $ <small>par mois, plus taxes</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
-        <div><span>6 à 25 employés</span><strong>229 $ <small>par mois, plus taxes</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
-        <div><span>26 à 50 employés</span><strong>349 $ <small>par mois, plus taxes</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>1 à 5 employés</span><strong>149 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 1 639 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>6 à 25 employés</span><strong>229 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 2 519 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>26 à 50 employés</span><strong>349 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 3 839 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
         <div><span>Plus de 50 employés</span><strong><small>Prix sur demande</small></strong><a class="lien" href="#contact" data-sujet="crm">Écrivez-nous</a></div>
       </div>
     </section>
@@ -616,6 +616,6 @@
   <p>© Korpo Solutions · <a href="#accueil">Accueil</a> · <a href="#formation" data-ancre="guides">Guides de vente</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton contour" href="tel:5147186809">Appeler</a><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=17"></script>
+<script src="site.js?v=18"></script>
 </body>
 </html>
