@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://fdxqmmudhhofvtuxntqu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#1b1b1d">
+<title>Réserver un appel de 20 minutes · Korpo Solutions</title>
+<meta name="description" content="Trouvez où vous perdez des ventes, en 20 minutes au téléphone. Sans frais et sans engagement.">
+<link rel="canonical" href="https://korposolutions.com/contact.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_CA"><meta property="og:site_name" content="Korpo Solutions">
+<meta property="og:title" content="Réserver un appel de 20 minutes · Korpo Solutions"><meta property="og:description" content="Trouvez où vous perdez des ventes, en 20 minutes au téléphone. Sans frais et sans engagement."><meta property="og:url" content="https://korposolutions.com/contact.html"><meta property="og:image" content="https://korposolutions.com/img/olivier.jpg">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+<header><div class="large">
+  <a class="marque" href="./"><img src="img/logo.png" alt="">Korpo Solutions</a>
+  <nav id="nav">
+    <a href="representants.html">Représentants</a><a href="formation.html">Formation</a><a href="crm.html">CRM</a><a href="resultats.html">Résultats</a><a href="a-propos.html">À propos</a><a class="bouton" href="contact.html">Réserver un appel</a>
+  </nav>
+  <button type="button" class="menu" id="menu" aria-expanded="false">Menu</button>
+</div></header>
+<main>
+<div class="page ouverte" id="contact">
+  <div class="large cote-a-cote haut">
+    <div>
+      <h1><span data-pour="general">Trouvez où vous perdez des ventes, en 20 minutes</span><span data-pour="representants" hidden>Parlons de votre représentant</span><span data-pour="formation" hidden>Parlons de votre formation</span><span data-pour="crm" hidden>Parlons du CRM</span><span data-pour="rdv" hidden>Parlons de vos rendez-vous</span><span data-pour="calcul" hidden>Allons chercher ces ventes</span><span data-pour="plan" hidden>Remplissons votre plan de production</span></h1>
+      <p class="intro"><span data-pour="general">Un appel sans frais et sans engagement. Vous repartez avec trois réponses, même si on ne travaille pas ensemble.</span><span data-pour="representants" hidden>On regarde votre secteur, vos services et le nombre de clients que vous pouvez prendre.</span><span data-pour="formation" hidden>On regarde comment vous vendez aujourd’hui et ce que vous voulez améliorer.</span><span data-pour="crm" hidden>On vous montre comment suivre chaque demande, de l’appel jusqu’à la facture.</span><span data-pour="rdv" hidden>On regarde vos demandes, vos disponibilités et le nombre de rencontres que vous pouvez prendre.</span><span data-pour="calcul" hidden>On part de vos chiffres et on regarde ce qui est réaliste chez vous.</span><span data-pour="plan" hidden>On part de vos chiffres et on regarde combien de visites sont réalistes chez vous.</span></p>
+      <p class="mon-calcul" id="mon-calcul" hidden></p>
+      <ol class="suite courte">
+        <li><h3>Vous laissez vos coordonnées</h3><p>Moins d’une minute, et vous choisissez le moment de l’appel.</p></li>
+        <li><h3>On vous rappelle</h3><p>En une vingtaine de minutes, on répond à trois questions : où vos soumissions se perdent, combien de visites sont réalistes chez vous et ce que ça coûte.</p></li>
+        <li><h3>Vous décidez</h3><p>Si ça ne convient pas, on s’arrête là.</p></li>
+      </ol>
+      <p>Vous préférez appeler ? <a href="tel:5147186809">514-718-6809</a></p>
+      <blockquote class="preuve">« Grâce à leur professionnalisme et leur disponibilité, notre chiffre d’affaires a littéralement explosé. »</blockquote>
+      <cite>M. Côté, toiture</cite>
+    </div>
+    <form id="formulaire">
+      <label>Votre nom<input name="nom" maxlength="120" required autocomplete="name"></label>
+      <label>Entreprise<input name="entreprise" maxlength="120" required autocomplete="organization"></label>
+      <label>Ce qui vous intéresse<select name="interet" required><option value="">Choisir…</option><option value="representant">Représentant sur la route</option><option value="formation">Formation en vente</option><option value="crm">CRM</option><option value="rdv">Prise de rendez-vous</option></select></label>
+      <label>Téléphone<input name="telephone" maxlength="30" required type="tel" autocomplete="tel"></label>
+      <label>Courriel<input name="courriel" maxlength="160" required type="email" autocomplete="email"></label>
+      <fieldset class="moments"><legend>Meilleur moment pour vous joindre</legend><label><input type="radio" name="moment" value="Peu importe" checked><span>Peu importe</span></label><label><input type="radio" name="moment" value="Le matin"><span>Le matin</span></label><label><input type="radio" name="moment" value="Sur l’heure du dîner"><span>Au dîner</span></label><label><input type="radio" name="moment" value="En fin de journée"><span>En fin de journée</span></label></fieldset>
+      <label class="piege" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
+      <label class="consent"><input name="consentement" type="checkbox" required><span>J’accepte que Korpo Solutions utilise ces renseignements pour me rappeler. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></span></label>
+      <button class="bouton grand" type="submit">Réserver mon appel</button>
+      <p class="rassure">Sans frais et sans engagement. Nous ne vendons pas vos coordonnées.</p>
+      <p id="retour" role="status"></p>
+    </form>
+  </div>
+</div>
+</main>
+<footer><div class="large">
+  <p>© Korpo Solutions · <a href="confidentialite.html">Politique de confidentialité</a></p>
+</div></footer>
+<script src="site.js?v=15"></script>
+</body>
+</html>

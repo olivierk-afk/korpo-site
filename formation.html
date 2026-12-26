@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://fdxqmmudhhofvtuxntqu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#1b1b1d">
+<title>Formation en vente pour entrepreneurs en construction · Korpo Solutions</title>
+<meta name="description" content="Visite, prix, objections et relances : une formation en vente pour la construction. Calculez ce que vos soumissions perdues vous coûtent et débloquez une trousse gratuite.">
+<link rel="canonical" href="https://korposolutions.com/formation.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_CA"><meta property="og:site_name" content="Korpo Solutions">
+<meta property="og:title" content="Formation en vente pour entrepreneurs en construction · Korpo Solutions"><meta property="og:description" content="Visite, prix, objections et relances : une formation en vente pour la construction. Calculez ce que vos soumissions perdues vous coûtent et débloquez une trousse gratuite."><meta property="og:url" content="https://korposolutions.com/formation.html"><meta property="og:image" content="https://korposolutions.com/img/trousse-visite.jpg">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+<header><div class="large">
+  <a class="marque" href="./"><img src="img/logo.png" alt="">Korpo Solutions</a>
+  <nav id="nav">
+    <a href="representants.html">Représentants</a><a href="formation.html" class="actif" aria-current="page">Formation</a><a href="crm.html">CRM</a><a href="resultats.html">Résultats</a><a href="a-propos.html">À propos</a><a class="bouton" href="contact.html?sujet=formation">Réserver un appel</a>
+  </nav>
+  <button type="button" class="menu" id="menu" aria-expanded="false">Menu</button>
+</div></header>
+<main>
+<div class="page ouverte" id="formation">
+  <div class="large">
+    <div class="cote-a-cote haut">
+      <div>
+        <h1>Le client dit que c’est trop cher. Vous répondez quoi ?</h1>
+        <p class="intro">C’est ce qu’on travaille en formation : la visite, le prix, les objections et les relances. Touchez une phrase pour voir ce qu’on répondrait.</p>
+        <div class="actions"><a class="bouton" href="contact.html?sujet=formation">Parler de mes objections</a><button class="lien" type="button" data-voir="trousses">Voir les trousses gratuites</button></div>
+      </div>
+      <div class="objections">
+        <details open><summary>« C’est trop cher. »</summary><p>« Je comprends. Regardons ce qui est inclus. »</p><p class="ensuite">Puis demandez : « Vous comparez avec quoi ? »</p></details>
+        <details><summary>« Je vais y penser. »</summary><p>« C’est normal pour un projet comme celui-là. »</p><p class="ensuite">Puis demandez : « Qu’est-ce qui vous fait hésiter ? »</p></details>
+        <details><summary>« J’attends d’autres soumissions. »</summary><p>« Bonne idée. Comparez les mêmes travaux et les mêmes matériaux. »</p><p class="ensuite">Puis demandez : « Quand pouvons-nous les regarder ensemble ? »</p></details>
+        <details><summary>« Je dois en parler à la maison. »</summary><p>« Bien sûr. »</p><p class="ensuite">Puis demandez : « Pouvons-nous nous revoir ensemble ? »</p></details>
+      </div>
+    </div>
+    <section>
+      <h2>Ce que vos soumissions perdues vous coûtent</h2>
+      <p class="sous">Mettez vos chiffres. Ceux de départ sont un exemple.</p>
+      <div class="calcul" id="calcul">
+        <div class="calcul-champs">
+          <label><span>Soumissions perdues par mois <output>10</output></span><input type="range" name="perdues" min="1" max="60" value="10"></label>
+          <label><span>Montant moyen <output>8 000 $</output></span><input type="range" name="montant" min="1000" max="50000" step="500" value="8000"></label>
+          <label><span>Votre marge <output>25 %</output></span><input type="range" name="marge" min="5" max="60" value="25"></label>
+          <label><span>Part que vous pourriez récupérer <output>10 %</output></span><input type="range" name="part" min="1" max="50" value="10"></label>
+        </div>
+        <div class="calcul-total" aria-live="polite"><span>Marge à aller chercher</span><strong id="calcul-mois">2 000 $</strong><span>par mois</span><b id="calcul-an">24 000 $ par année</b><a class="bouton" href="contact.html?sujet=calcul">Aller chercher ces ventes</a></div>
+      </div>
+      <p class="note">C’est une estimation, pas une promesse.</p>
+    </section>
+    <section>
+      <h2>Trois trousses gratuites</h2>
+      <p class="sous">Deux pages chacune, à imprimer et à garder dans le camion. Laissez vos coordonnées et téléchargez-les tout de suite.</p>
+      <div class="trousses" id="trousses">
+        <div><div class="apercu"><img src="img/trousse-suivi.jpg" width="900" height="1165" loading="lazy" alt="Trousse Le suivi des soumissions : calendrier de relances du jour 0 au jour 30 et messages prêts à envoyer."><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div><h3>Le suivi des soumissions</h3><p>Le calendrier de relances, les messages prêts à envoyer et un tableau à remplir.</p><button class="bouton" type="button" data-trousse="suivi">Débloquer ma trousse</button></div>
+        <div><div class="apercu"><img src="img/trousse-visite.jpg" width="900" height="1165" loading="lazy" alt="Trousse De la visite au dépôt : aide-mémoire de la rencontre et réponses aux objections."><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div><h3>De la visite au dépôt</h3><p>L’aide-mémoire de la rencontre, les réponses aux objections et les textes de relance.</p><button class="bouton" type="button" data-trousse="visite">Débloquer ma trousse</button></div>
+        <div><div class="apercu"><img src="img/trousse-route.jpg" width="900" height="1165" loading="lazy" alt="Trousse Des ventes sur la route : liste de vérification de la visite et modèle de soumission claire."><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div><h3>Des ventes sur la route</h3><p>La liste de vérification, le modèle de soumission claire et le coût des ventes perdues.</p><button class="bouton" type="button" data-trousse="route">Débloquer ma trousse</button></div>
+      </div>
+    </section>
+    <section>
+      <h2>Trois façons de le faire</h2>
+      <dl class="lignes">
+        <dt>Avec votre équipe</dt><dd>Tout le monde apprend la même méthode, avec vos produits, vos prix et vos vraies soumissions.</dd>
+        <dt>Un à un</dt><dd>Un vendeur ou un propriétaire. On regarde ses rencontres, ce qui bloque et quoi changer.</dd>
+        <dt>Pour l’entreprise</dt><dd>On regarde comment vous vendez aujourd’hui, puis on structure votre processus de vente.</dd>
+      </dl>
+      <p class="note">Le prix dépend du nombre de personnes et du format. On vous le donne à l’appel.</p>
+    </section>
+  </div>
+</div>
+</main>
+<dialog id="debloquer" aria-labelledby="debloquer-titre">
+  <button type="button" class="fermer" data-fermer aria-label="Fermer">×</button>
+  <form id="trousse-form">
+    <div><h2 id="debloquer-titre">Débloquer ma trousse</h2><p class="aide" id="trousse-nom"></p></div>
+    <label>Votre nom<input name="nom" maxlength="120" required autocomplete="name"></label>
+    <label>Entreprise<input name="entreprise" maxlength="120" required autocomplete="organization"></label>
+    <label>Courriel<input name="courriel" maxlength="160" required type="email" autocomplete="email"></label>
+    <label>Téléphone<input name="telephone" maxlength="30" required type="tel" autocomplete="tel"></label>
+    <label class="piege" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
+    <label class="consent"><input name="consentement" type="checkbox" required><span>J’accepte que Korpo Solutions utilise ces renseignements pour me contacter. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></span></label>
+    <button class="bouton" type="submit">Débloquer ma trousse</button>
+    <p class="aide" id="trousse-retour" role="status"></p>
+  </form>
+  <div id="trousse-prete" hidden tabindex="-1">
+    <h2>C’est débloqué !</h2><p class="aide">Votre trousse est prête. Les deux autres sont à vous aussi.</p>
+    <div id="trousse-liens"></div>
+  </div>
+</dialog>
+<aside class="appel" id="appel"><div class="large">
+  <div><h2>On regarde vos soumissions ensemble ?</h2>
+  <p>Une vingtaine de minutes au téléphone, sans frais et sans engagement.</p></div>
+  <div class="actions"><a class="bouton" href="contact.html?sujet=formation">Réserver mon appel</a><a href="tel:5147186809">ou appelez au 514-718-6809</a></div>
+</div></aside>
+<footer><div class="large">
+  <p>© Korpo Solutions · <a href="confidentialite.html">Politique de confidentialité</a></p>
+</div></footer>
+<div class="barre-appel" id="barre-appel" hidden><a class="bouton contour" href="tel:5147186809">Appeler</a><a class="bouton" href="contact.html?sujet=formation">Réserver un appel</a></div>
+<script src="site.js?v=15"></script>
+</body>
+</html>

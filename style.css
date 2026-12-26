@@ -242,3 +242,7 @@ section.mot{display:grid;grid-template-columns:minmax(0,.8fr) 1fr;gap:0 56px;ali
   .avis{gap:12px}.avis figure,.avis figure:first-child{padding:20px}.avis blockquote,.avis figure:first-child blockquote{font-size:17px}.avis figcaption{padding-top:12px}
   .gains strong{font-size:23px}.gains p{font-size:16px}.offre .bouton{padding:16px 10px}.seul .bouton{padding:13px 14px;font-size:16px;white-space:nowrap}.seul{gap:12px;margin-top:20px}.seul p{margin-bottom:14px;font-size:17px}}
 .reperes{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;margin-top:26px;padding-top:20px;border-top:2px solid var(--noir)}.reperes div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.reperes dt,.reperes dd{padding:0;border:0}.reperes dt{font-weight:400;font-size:16px;line-height:1.35}.reperes dd{color:inherit;font-size:clamp(25px,2.6vw,32px);line-height:1.2;font-weight:700;white-space:nowrap}
+.offre>.garantie{grid-column:1/-1;padding:28px 44px}.garantie{background:var(--noir);color:#fff}.garantie strong{display:block;color:var(--or);font-size:clamp(22px,2.5vw,30px);line-height:1.2;text-wrap:balance}.garantie p{color:#d2d0ca;font-size:16px;margin-top:8px}
+.garantie.seule{border-radius:8px;padding:34px 40px}
+@media(max-width:920px){.offre>.garantie,.garantie.seule{padding:24px 22px}}
+#calcul{scroll-margin-top:240px}

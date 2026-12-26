@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /trousses/
+Disallow: /source/
 Sitemap: https://korposolutions.com/sitemap.xml
