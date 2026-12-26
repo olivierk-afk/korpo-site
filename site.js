@@ -151,7 +151,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=19').then(function (m) {
+    import('./maison.js?v=20').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
       // Une touche ouvre la description du service, une deuxième la referme
       function choisir(metier) {
@@ -172,7 +172,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=19').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=20').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });
@@ -181,4 +181,28 @@ if (document.getElementById('film')) (function () {
     racine.scrollIntoView({ behavior: 'smooth', block: 'center' }); lire();
   });
   new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); charger(); } }, { rootMargin: '300px' }).observe(racine);
+})();
+// L'intro du téléphone : tout suit le défilement, dans les deux sens. Décidée par intro.js avant l'affichage
+if (document.documentElement.classList.contains('intro')) (function () {
+  var racine = document.documentElement, zone = document.getElementById('intro-logo'), dessin = document.querySelector('#intro-scene>svg'), cercle = dessin.querySelector('circle'), bas = document.querySelector('.intro-bas');
+  var lettres = [].slice.call(document.querySelectorAll('.intro-mot b')), poutres = [].slice.call(dessin.querySelectorAll('polygon')), image = document.querySelector('.marque img'), attente = 0;
+  function borner(x) { return Math.min(1, Math.max(0, x)); }
+  function doux(x) { return x * x * (3 - 2 * x); }
+  // Chaque poutre part de la hauteur du mot, éparpillée d'un bord à l'autre
+  var departs = poutres.map(function (p, i) { var a = i * 2.4; return { x: Math.cos(a) * 120, y: Math.sin(a) * 105 - 20, r: (i % 2 ? 1 : -1) * (70 + i * 13) }; });
+  function placer() {
+    attente = 0;
+    var h = innerHeight, l = innerWidth, s = Math.max(0, scrollY) / (zone.offsetHeight / 1.85), vol = doux(borner((s - 0.86) / 0.56));
+    racine.classList.toggle('intro-finie', s >= 1.42);
+    if (s >= 1.42) { try { sessionStorage.setItem('intro', '1'); } catch (e) {} return; }
+    bas.style.opacity = 1 - borner(s / 0.14); bas.style.visibility = s > 0.14 ? 'hidden' : '';
+    lettres.forEach(function (b, i) { var x = borner((s - 0.03 - i * 0.02) / 0.4), y = doux(x), d = i - 2; b.style.transform = 'translate(' + d * -14 * y + 'vw,' + (Math.sin(x * Math.PI) * -9 + y * (6 + (i % 2) * 5)) + 'vh) rotate(' + (i % 2 ? 1 : -1) * 120 * y + 'deg) scale(' + (1 - 0.65 * y) + ')'; b.style.opacity = 1 - borner((x - 0.5) / 0.5); });
+    poutres.forEach(function (p, i) { var x = borner((s - 0.12 - i * 0.026) / 0.34), k = 1 - doux(x), o = departs[i]; p.style.opacity = borner(x / 0.3); p.style.transform = 'translate(' + o.x * k + 'px,' + o.y * k + 'px) rotate(' + o.r * k + 'deg)'; });
+    cercle.style.opacity = borner((s - 0.7) / 0.14);
+    var grand = Math.min(l * 0.86, 360), but = image.getBoundingClientRect(), taille = grand + (but.width - grand) * vol, x0 = (l - grand) / 2, y0 = h * 0.44 - grand / 2;
+    dessin.style.transform = 'translate(' + (x0 + (but.left - x0) * vol) + 'px,' + (y0 + (but.top - y0) * vol) + 'px) scale(' + taille / 240 + ')';
+  }
+  function demander() { if (!attente) attente = requestAnimationFrame(placer); }
+  addEventListener('scroll', demander, { passive: true }); addEventListener('resize', demander); placer();
+  document.getElementById('intro-passer').addEventListener('click', function () { scrollTo({ top: zone.offsetHeight - 68, behavior: 'smooth' }); });
 })();
