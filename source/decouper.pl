@@ -8,7 +8,10 @@ my %p = (
   representants => ['representants.html', 'Représentant des ventes en construction, sans l’embaucher · Korpo Solutions', 'Un représentant appelle vos demandes, visite vos clients, prépare les soumissions et fait les relances, au nom de votre entreprise de construction ou de rénovation.', 'olivier.jpg'],
   formation => ['formation.html', 'Formation en vente pour entrepreneurs en construction · Korpo Solutions', 'Visite, prix, objections et relances : une formation en vente pour la construction. Calculez ce que vos soumissions perdues vous coûtent et débloquez une trousse gratuite.', 'trousse-visite.jpg'],
   crm => ['crm.html', 'CRM pour entrepreneurs en construction · Korpo Solutions', 'Clients, soumissions, équipes, heures, chantiers et factures au même endroit. Un CRM en français fait pour la construction, avec 14 jours d’essai gratuits.', 'crm-tableau.jpg'],
-  prix => ['prix.html', 'Prix : représentant, formation et CRM en construction · Korpo Solutions', 'Comment se paient nos trois services pour entrepreneurs en construction : représentant à commission, formation sur mesure et CRM de 149 $ à 599 $ par mois.', 'crm-tableau.jpg'],
+  prix => ['prix.html', 'Prix : représentant, formation et CRM en construction · Korpo Solutions', 'Choisissez le service dont vous voulez voir le prix : représentant sur la route, formation en vente ou CRM pour la construction.', 'olivier.jpg'],
+  'p-representant' => ['prix-representant.html', 'Prix d’un représentant des ventes en construction · Korpo Solutions', 'À partir de 8 % des ventes et 395 $ de frais de gestion par mois, sans salaire à payer. Voyez ce qui est compris et la garantie de départ en 14 jours.', 'olivier.jpg'],
+  'p-formation' => ['prix-formation.html', 'Prix de la formation en vente pour la construction · Korpo Solutions', 'Formation en vente pour la construction : 495 $ un à un, 1 995 $ avec votre équipe, ou un programme sur mesure pour l’entreprise.', 'trousse-visite.jpg'],
+  'p-crm' => ['prix-crm.html', 'Prix du CRM pour entrepreneurs en construction · Korpo Solutions', 'Le CRM Korpo coûte de 149 $ à 599 $ par mois selon la taille de votre équipe, toutes les fonctions incluses. Par mois ou par année. 14 jours gratuits, sans carte.', 'crm-tableau.jpg'],
   resultats => ['resultats.html', 'Résultats de vente en construction et témoignages · Korpo Solutions', 'Plus de 25 M$ de ventes conclues en 5 ans, dont 6,2 M$ en 2026, et les témoignages de nos clients.', 'olivier.jpg'],
   apropos => ['a-propos.html', 'À propos de Korpo Solutions et de son fondateur', 'Korpo Solutions s’occupe de la vente pour des entreprises de construction et de rénovation. Voyez qui est derrière l’équipe.', 'olivier.jpg'],
   contact => ['contact.html', 'Réserver un appel de 20 minutes · Korpo Solutions', 'Trouvez où vous perdez des ventes, en 20 minutes au téléphone. Sans frais et sans engagement.', 'olivier.jpg'],
@@ -16,7 +19,7 @@ my %p = (
   'g-cher' => ['client-trop-cher.html', '« C’est trop cher » : quoi répondre au client · Korpo Solutions', 'Quoi répondre à un client qui trouve votre soumission trop chère, et aux quatre autres objections fréquentes en construction.', 'trousse-visite.jpg'],
   'g-vendeur' => ['embaucher-un-vendeur.html', 'Embaucher un vendeur ou un représentant externe ? · Korpo Solutions', 'Coût, formation, encadrement et contrôle : comment choisir entre un vendeur employé et un représentant externe en construction.', 'olivier.jpg'],
 );
-my %sujet = map { $_ => 1 } qw(representants formation crm);
+my %sujet = (map({ $_ => $_ } qw(representants formation crm)), 'p-representant' => 'representants', 'p-formation' => 'formation', 'p-crm' => 'crm');
 my ($avant, $milieu, $apres) = $h =~ m{^(.*?<main>\n)(.*?)(</main>.*)$}s or die 'main';
 for my $n (sort keys %p) {
   my ($fichier, $titre, $desc, $image) = @{ $p{$n} };
@@ -28,14 +31,15 @@ for my $n (sort keys %p) {
   $tete =~ s{(og:title" content=")[^"]*}{$1$titre}; $tete =~ s{(og:description" content=")[^"]*}{$1$desc};
   $tete =~ s{(rel="canonical" href=")[^"]*}{$1$site$fichier}; $tete =~ s{(og:url" content=")[^"]*}{$1$site$fichier};
   $tete =~ s{(og:image" content=")[^"]*}{$1${site}img/$image};
-  $tete =~ s{<a href="#$n">}{<a href="#$n" class="actif" aria-current="page">};
+  my $menu = $n =~ /^p-/ ? 'prix' : $n;
+  $tete =~ s{<a href="#$menu">}{<a href="#$menu" class="actif"${\($menu eq $n ? ' aria-current="page"' : '')}>};
   # Ce que Google lit : l'entreprise, le service ou le guide, le fil d'Ariane et les questions déjà affichées sur la page
   my $j = sub { my $x = shift; $x =~ s/<[^>]+>//g; $x =~ s/&nbsp;/ /g; $x =~ s/&amp;/&/g; $x =~ s/([\\"])/\\$1/g; $x =~ s/\s+/ /g; $x };
   my $korpo = qq({"\@type":"ProfessionalService","\@id":"${site}#korpo","name":"Korpo Solutions","legalName":"Korpo Solutions inc.","url":"$site","logo":"${site}img/logo.png","image":"${site}img/olivier.jpg","founder":{"\@type":"Person","name":"Olivier Kropodra"},"areaServed":{"\@type":"AdministrativeArea","name":"Québec"}) . ($n eq 'contact' ? ',"email":"info@korposolutions.com"' : '') . '}';
   my @g = ($korpo); my $adresse = "$site$fichier"; (my $court = $titre) =~ s/ · Korpo Solutions$//;
-  if ($n ne 'accueil') { my $parent = $n =~ /^g-/ ? qq({"\@type":"ListItem","position":2,"name":"Formation","item":"${site}formation.html"},) : ''; push @g, qq({"\@type":"BreadcrumbList","itemListElement":[{"\@type":"ListItem","position":1,"name":"Accueil","item":"$site"},${parent}{"\@type":"ListItem","position":) . ($parent ? 3 : 2) . ',"name":"' . $j->($court) . qq(","item":"$adresse"}]}); }
+  if ($n ne 'accueil') { my $parent = $n =~ /^([gp])-/ ? qq({"\@type":"ListItem","position":2,"name":") . ($1 eq 'g' ? qq(Formation","item":"${site}formation.html"},) : qq(Prix","item":"${site}prix.html"},)) : ''; push @g, qq({"\@type":"BreadcrumbList","itemListElement":[{"\@type":"ListItem","position":1,"name":"Accueil","item":"$site"},${parent}{"\@type":"ListItem","position":) . ($parent ? 3 : 2) . ',"name":"' . $j->($court) . qq(","item":"$adresse"}]}); }
   push @g, qq({"\@type":"Service","name":") . $j->($court) . '","description":"' . $j->($desc) . qq(","url":"$adresse","areaServed":"Québec","provider":{"\@id":"${site}#korpo"}}) if $n eq 'representants' || $n eq 'formation';
-  push @g, qq({"\@type":"SoftwareApplication","name":"CRM Korpo","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":") . $j->($desc) . qq(","url":"$adresse","offers":{"\@type":"AggregateOffer","priceCurrency":"CAD","lowPrice":"149","highPrice":"599","offerCount":"4"}}) if $n eq 'crm' || $n eq 'prix';
+  push @g, qq({"\@type":"SoftwareApplication","name":"CRM Korpo","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":") . $j->($desc) . qq(","url":"$adresse","offers":{"\@type":"AggregateOffer","priceCurrency":"CAD","lowPrice":"149","highPrice":"599","offerCount":"4"}}) if $n eq 'crm' || $n eq 'p-crm';
   push @g, qq({"\@type":"Article","headline":") . $j->($court) . '","description":"' . $j->($desc) . qq(","inLanguage":"fr-CA","datePublished":"2026-12-26","image":"${site}img/$image","mainEntityOfPage":"$adresse","isAccessibleForFree":false,"hasPart":{"\@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".suite"},"author":{"\@id":"${site}#korpo"},"publisher":{"\@id":"${site}#korpo"}}) if $n =~ /^g-/;
   if ($n eq 'representants' || $n eq 'crm') { my @q; while ($corps =~ m{<details><summary>(.*?)</summary>(.*?)</details>}gs) { push @q, '{"@type":"Question","name":"' . $j->($1) . '","acceptedAnswer":{"@type":"Answer","text":"' . $j->($2) . '"}}'; } push @g, '{"@type":"FAQPage","mainEntity":[' . join(',', @q) . ']}' if @q; }
   my $graphe = join ',', @g; $tete =~ s{</head>}{<script type="application/ld+json">{"\@context":"https://schema.org","\@graph":[$graphe]}</script>\n</head>};
@@ -43,15 +47,15 @@ for my $n (sort keys %p) {
   $fin =~ s{<dialog.*?</dialog>\n}{}s unless $corps =~ /data-(?:trousse|suite)=/;
   if ($n eq 'contact') { $fin =~ s{<aside class="appel".*?</aside>\n}{}s; $fin =~ s{<div class="barre-appel".*?</div>\n}{}s; }
   else {
-    my $cle = $fin =~ /<aside.*?data-pour="$n".*?<\/aside>/s ? $n : 'general';
+    my $voulu = $sujet{$n} || $n; my $cle = $fin =~ /<aside.*?data-pour="$voulu".*?<\/aside>/s ? $voulu : 'general';
     $fin =~ s{(<aside.*?</aside>)}{ my $a = $1; $a =~ s{<span data-pour="$cle"(?: hidden)?>(.*?)</span>}{$1}; $a =~ s{<span data-pour=.*?</span>}{}g; $a }se;
   }
   # Demandé par la direction : aucun numéro de téléphone sur le site
   die "numéro sur $n" if "$tete$corps$fin" =~ /href="tel:/;
-  $tete =~ s{(<link rel="stylesheet")}{<script src="intro.js?v=22"></script>\n$1} if $n eq 'accueil';
+  $tete =~ s{(<link rel="stylesheet")}{<script src="intro.js?v=23"></script>\n$1} if $n eq 'accueil';
   my $page = $tete . $corps . $fin;
   my $lien = sub { my ($avantH, $cible, $reste) = @_;
-    my $s = $reste =~ s/ data-sujet="([^"]*)"// ? $1 : ($sujet{$n} ? $n : ''); my $ancre = $reste =~ s/ data-ancre="([^"]*)"// ? "#$1" : '';
+    my $s = $reste =~ s/ data-sujet="([^"]*)"// ? $1 : ($sujet{$n} || ''); my $ancre = $reste =~ s/ data-ancre="([^"]*)"// ? "#$1" : '';
     my $u = $cible eq 'accueil' ? './' : $p{$cible}[0]; $u .= "?sujet=$s" if $cible eq 'contact' && $s;
     "<a${avantH} href=\"$u$ancre\"$reste>" };
   my $noms = join '|', map { quotemeta } keys %p;

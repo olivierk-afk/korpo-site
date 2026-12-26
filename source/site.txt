@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/crm-tableau.jpg">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <header><div class="large">
@@ -78,7 +78,7 @@
             <li>La signature et la demande de dépôt</li>
             <li>Un relevé de toutes vos ventes</li>
           </ul>
-          <p class="prix-offre"><b>Le prix :</b> une commission sur les ventes et des frais de gestion mensuels.</p>
+          <p class="prix-offre"><b>Le prix :</b> à partir de 8 % des ventes et 395 $ de frais de gestion par mois. <a href="#p-representant">Voir le prix</a></p>
         </div>
         <div class="garantie"><strong>Première visite en 14 jours, sinon votre premier mois de frais de gestion est gratuit.</strong><p>Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter.</p></div>
       </div>
@@ -202,7 +202,7 @@
         <div class="ligne"><div>Recrutement</div><div>Vous affichez, rencontrez et choisissez.</div><div>Nous fournissons le représentant.</div></div>
         <div class="ligne"><div>Formation</div><div>À vous de la monter.</div><div>Le représentant arrive formé.</div></div>
         <div class="ligne"><div>Encadrement</div><div>Vos soirs et vos fins de semaine.</div><div>Nous le dirigeons.</div></div>
-        <div class="ligne"><div>Coût</div><div>Salaire ou avances, avant la première vente.</div><div>Commission sur les ventes et frais de gestion mensuels.</div></div>
+        <div class="ligne"><div>Coût</div><div>Salaire ou avances, avant la première vente.</div><div>Dès 8 % des ventes et 395 $ de frais de gestion par mois.</div></div>
       </div>
       <p class="note"><a href="#g-vendeur">Lire la comparaison complète</a></p>
     </section>
@@ -261,7 +261,7 @@
 
     <section>
       <h2>Ce qu’on nous demande le plus</h2>
-      <details><summary>Combien ça coûte ?</summary><p>Une commission sur les ventes et des frais de gestion mensuels. On vous donne les montants à l’appel et ils sont inscrits dans l’entente.</p></details>
+      <details><summary>Combien ça coûte ?</summary><p>À partir de 8 % des ventes conclues, plus 395 $ de frais de gestion par mois, avant taxes. On vous donne votre pourcentage exact à l’appel et il est inscrit dans l’entente. <a href="#p-representant">Voir ce qui est compris</a>.</p></details>
       <details><summary>Quand est-ce que ça commence ?</summary><p>La première visite chez un client a lieu dans les 14 jours, sinon votre premier mois de frais de gestion est gratuit. Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter. Pendant ce temps, le représentant apprend vos produits.</p></details>
       <details><summary>Combien d’entreprises prenez-vous ?</summary><p>Jusqu’à 3 nouvelles en 2027 pour la représentation sur la route. Cette limite ne touche pas la formation ni le CRM.</p></details>
       <details><summary>Suis-je engagé pour longtemps ?</summary><p>L’entente n’a pas de durée fixe. Vous pouvez y mettre fin avec un préavis écrit de 30 jours. Elle précise aussi les commissions qui restent dues après.</p></details>
@@ -319,7 +319,7 @@
         <dt>Un à un</dt><dd>Un vendeur ou un propriétaire. On regarde ses rencontres, ce qui bloque et quoi changer.</dd>
         <dt>Pour l’entreprise</dt><dd>On regarde comment vous vendez aujourd’hui, puis on structure votre processus de vente.</dd>
       </dl>
-      <p class="note">Le prix dépend du nombre de personnes et du format. On vous le donne à l’appel.</p>
+      <p class="note">Un à un : 495 $. Avec votre équipe : 1 995 $. Pour l’entreprise : sur mesure. Plus taxes. <a href="#p-formation">Voir les prix</a></p>
     </section>
     <section id="guides">
       <h2>Guides gratuits</h2>
@@ -514,7 +514,7 @@
         <div><span>26 à 50 employés</span><strong>599 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 6 589 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
         <div><span>Plus de 50 employés</span><strong><small>Prix sur demande</small></strong><a class="lien" href="#contact" data-sujet="crm">Écrivez-nous</a></div>
       </div>
-      <p class="note"><a href="#prix" data-ancre="prix-crm">Voir les prix par mois et par année, et ce qui est inclus</a></p>
+      <p class="note"><a href="#p-crm">Voir les prix par mois et par année, et ce qui est inclus</a></p>
     </section>
     <section>
       <h2>Avant de commencer</h2>
@@ -530,25 +530,87 @@
 <div class="page" id="prix">
   <div class="large">
     <div class="tete-crm">
-      <h1>Nos prix</h1>
-      <p class="intro">Trois services, à prendre seuls ou ensemble. Voici comment chacun se paie.</p>
+      <h1>Quel prix <span class="d-un-bloc">voulez-vous</span> voir ?</h1>
+      <p class="intro">Trois services, à prendre seuls ou ensemble. Choisissez-en un.</p>
     </div>
     <div class="trois-prix">
-      <article><h2>Représentant sur la route</h2><p class="montant"><strong>Commission</strong> sur les ventes, plus des frais de gestion mensuels</p>
-        <ul><li>Il appelle vos demandes et visite vos clients à votre nom</li><li>Il prépare les soumissions et fait les relances</li><li>Aucune durée fixe : préavis écrit de 30 jours</li><li>Première visite en 14 jours, sinon votre premier mois de frais de gestion est gratuit</li></ul>
-        <p class="note">Les montants sont donnés à l’appel et inscrits dans l’entente. <a href="#representants">Voir les conditions</a></p>
-        <a class="bouton" href="#contact" data-sujet="representants">Demander mon prix</a></article>
-      <article><h2>Formation en vente</h2><p class="montant"><strong>Sur mesure</strong> selon le nombre de personnes et le format</p>
-        <ul><li>Avec votre équipe, un à un ou pour toute l’entreprise</li><li>La visite, le prix, les objections et les relances</li><li>Avec vos produits et vos vraies soumissions</li></ul>
-        <p class="note">Le montant est donné à l’appel. <a href="#formation">Voir la formation</a></p>
-        <a class="bouton" href="#contact" data-sujet="formation">Demander mon prix</a></article>
-      <article><h2>CRM pour la construction</h2><p class="montant"><strong>Dès 149 $</strong> par mois, selon la taille de votre équipe</p>
-        <ul><li>Toutes les fonctions dans chaque forfait</li><li>Par mois sans engagement, ou 11 mois payés pour 12</li><li>14 jours gratuits, sans carte</li></ul>
-        <p class="note">Plus taxes. <a href="#crm">Voir le CRM</a></p>
-        <a class="bouton" href="#prix" data-ancre="prix-crm">Voir les forfaits</a></article>
+      <a class="carte-prix" href="#p-representant"><h2>Représentant sur la route</h2><p>Il visite vos clients et vend à votre nom.</p><strong>Dès 8 % des ventes, plus 395 $ par mois</strong><span class="bouton">Voir le prix</span></a>
+      <a class="carte-prix" href="#p-formation"><h2>Formation en vente</h2><p>Votre équipe apprend à conclure plus de soumissions.</p><strong>Dès 495 $</strong><span class="bouton">Voir le prix</span></a>
+      <a class="carte-prix" href="#p-crm"><h2>CRM pour la construction</h2><p>Vos clients, vos chantiers et vos factures au même endroit.</p><strong>Dès 149 $ par mois</strong><span class="bouton">Voir le prix</span></a>
     </div>
-    <section id="prix-crm"><h2>Les forfaits du CRM</h2>
-    <p class="sous">Un seul choix à faire : la taille de votre équipe.</p></section>
+  </div>
+</div>
+
+<div class="page" id="p-representant">
+  <div class="large">
+    <div class="onglets-prix" role="navigation" aria-label="Prix par service"><a class="ici" href="#p-representant" aria-current="page">Représentant</a><a href="#p-formation">Formation</a><a href="#p-crm">CRM</a></div>
+    <div class="tete-crm">
+      <h1>Le prix d’un représentant</h1>
+      <p class="intro">Vous ne payez pas de salaire. Le prix a deux parties.</p>
+    </div>
+    <div class="deux-prix">
+      <article><h2>Commission</h2><p class="montant"><small>À partir de</small><strong>8 %</strong> des ventes conclues</p><p>À 8 %, une vente de 10 000 $ vous coûte 800 $ de commission.</p></article>
+      <article><h2>Frais de gestion</h2><p class="montant"><strong>395 $</strong> par mois, plus taxes</p><p>Ils se paient chaque mois, tant que l’entente est en cours.</p></article>
+    </div>
+    <div class="demande-prix"><p>Votre pourcentage exact dépend de votre secteur, de vos services et du nombre de clients que vous pouvez prendre. On vous le donne à l’appel, puis il est inscrit dans l’entente.</p><a class="bouton" href="#contact" data-sujet="representants">Demander mon prix</a></div>
+    <section>
+      <h2>Ce qui est compris</h2>
+      <ul class="inclus">
+        <li><b>Vos demandes</b>On appelle vos clients et on fixe les visites.</li>
+        <li><b>La visite</b>Le représentant rencontre le client et évalue ses besoins.</li>
+        <li><b>La soumission</b>Il la prépare et la présente, selon vos prix.</li>
+        <li><b>Les relances</b>Il répond aux objections et fait le suivi.</li>
+        <li><b>La signature</b>Il fait signer le client et demande le dépôt.</li>
+        <li><b>L’encadrement</b>On forme et on dirige le représentant.</li>
+      </ul>
+    </section>
+    <section><div class="garantie seule"><strong>Première visite en 14 jours, sinon votre premier mois de frais de gestion est gratuit.</strong><p>Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter. Un report demandé par vous ou par votre client ne compte pas.</p></div></section>
+    <section class="reponses">
+      <h2>Avant de choisir</h2>
+      <h3>Est-ce que je paie un salaire ?</h3><p>Non. Vous payez une commission sur les ventes et des frais de gestion mensuels.</p>
+      <h3>Suis-je engagé pour longtemps ?</h3><p>L’entente n’a pas de durée fixe. Vous pouvez y mettre fin avec un préavis écrit de 30 jours. Elle précise aussi les commissions qui restent dues après.</p>
+      <h3>Qui décide des prix de vente ?</h3><p>Vous. Vous gardez vos prix, vos marges et le choix des travaux. <a href="#representants">Voir le service au complet</a>.</p>
+    </section>
+  </div>
+</div>
+
+<div class="page" id="p-formation">
+  <div class="large">
+    <div class="onglets-prix" role="navigation" aria-label="Prix par service"><a href="#p-representant">Représentant</a><a class="ici" href="#p-formation" aria-current="page">Formation</a><a href="#p-crm">CRM</a></div>
+    <div class="tete-crm">
+      <h1>Le prix de la formation</h1>
+      <p class="intro">Trois formats, selon qui doit apprendre.</p>
+    </div>
+    <div class="trois-prix">
+      <article><h2>Un à un</h2><p class="montant"><strong>495 $</strong> plus taxes</p><p>Un vendeur ou un propriétaire. On regarde ses rencontres, ce qui bloque et quoi changer.</p><a class="bouton" href="#contact" data-sujet="formation">Réserver ma formation</a></article>
+      <article><h2>Avec votre équipe</h2><p class="montant"><strong>1 995 $</strong> plus taxes</p><p>Tout le monde apprend la même méthode, avec vos produits, vos prix et vos vraies soumissions.</p><a class="bouton" href="#contact" data-sujet="formation">Réserver ma formation</a></article>
+      <article><h2>Pour l’entreprise</h2><p class="montant"><strong>Sur mesure</strong> selon le travail à faire</p><p>On regarde comment vous vendez aujourd’hui, puis on structure votre processus de vente.</p><a class="bouton" href="#contact" data-sujet="formation">Demander mon prix</a></article>
+    </div>
+    <section>
+      <h2>Ce qu’on travaille</h2>
+      <ul class="inclus">
+        <li><b>La visite</b>Quoi demander et quoi regarder chez le client.</li>
+        <li><b>Le prix</b>Comment le présenter sans le baisser tout de suite.</li>
+        <li><b>Les objections</b>« C’est trop cher », « Je vais y penser » et les autres.</li>
+        <li><b>Les relances</b>Quand rappeler et quoi écrire.</li>
+      </ul>
+      <p class="note"><a href="#formation">Voir la formation au complet</a></p>
+    </section>
+    <section class="reponses">
+      <h2>Avant de choisir</h2>
+      <h3>Est-ce que je peux voir du contenu avant ?</h3><p>Oui. <a href="#formation" data-ancre="guides">Trois guides et trois trousses</a> sont gratuits.</p>
+      <h3>Est-ce que le CRM est compris ?</h3><p>Non. Il se loue seul. <a href="#p-crm">Voir le prix du CRM</a>.</p>
+    </section>
+  </div>
+</div>
+
+<div class="page" id="p-crm">
+  <div class="large">
+    <div class="onglets-prix" role="navigation" aria-label="Prix par service"><a href="#p-representant">Représentant</a><a href="#p-formation">Formation</a><a class="ici" href="#p-crm" aria-current="page">CRM</a></div>
+    <div class="tete-crm">
+      <h1>Le prix du CRM</h1>
+      <p class="intro">Un seul choix à faire : la taille de votre équipe. Toutes les fonctions sont dans chaque forfait.</p>
+    </div>
     <div class="tarifs">
       <fieldset class="rythme"><legend>Comment voulez-vous payer ?</legend>
         <label><input type="radio" name="rythme" value="mois" checked><span>Par mois<small>Sans engagement</small></span></label>
@@ -575,7 +637,7 @@
       <p class="note">Prix en dollars canadiens, plus taxes. Votre propre accès et vos sous-traitants ne comptent pas comme des employés. Plus de 50 employés ? <a href="#contact" data-sujet="crm">Écrivez-nous pour un prix</a>.</p>
     </div>
     <section>
-      <h2>Dans chaque forfait du CRM</h2>
+      <h2>Dans chaque forfait</h2>
       <ul class="inclus">
         <li><b>Clients</b>Vos demandes, vos relances et l’historique de chaque client.</li>
         <li><b>Soumissions</b>Votre client signe en ligne, sur son téléphone ou devant vous.</li>
@@ -594,11 +656,11 @@
       </div>
     </section>
     <section class="reponses">
-      <h2>Questions sur le CRM</h2>
+      <h2>Avant de choisir</h2>
       <h3>Comment fonctionne l’essai gratuit ?</h3><p>Vous essayez toutes les fonctions pendant 14 jours, sans donner de carte. Si vous ne vous abonnez pas, rien n’est facturé.</p>
       <h3>Et si j’embauche ?</h3><p>Le CRM vous avertit quand votre équipe dépasse votre forfait. Rien n’est bloqué ni facturé de plus sans votre accord.</p>
       <h3>Est-ce que je peux arrêter ?</h3><p>Par mois, vous arrêtez quand vous voulez et gardez votre accès jusqu’à la fin du mois payé. Par année, la partie restante n’est pas remboursée.</p>
-      <h3>Est-ce que la représentation est comprise ?</h3><p>Non. Le CRM se loue seul. Pour un représentant qui vend à votre nom, voyez <a href="#representants">notre service sur la route</a>.</p>
+      <h3>Est-ce que la représentation est comprise ?</h3><p>Non. Le CRM se loue seul. Pour un représentant qui vend à votre nom, voyez <a href="#p-representant">le prix d’un représentant</a>.</p>
     </section>
   </div>
 </div>
@@ -723,6 +785,6 @@
   <p>© Korpo Solutions · <a href="#accueil">Accueil</a> · <a href="#formation" data-ancre="guides">Guides de vente</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=22"></script>
+<script src="site.js?v=23"></script>
 </body>
 </html>
