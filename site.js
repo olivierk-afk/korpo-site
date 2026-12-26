@@ -1,8 +1,8 @@
 'use strict';
 var nav = document.getElementById('nav'), menu = document.getElementById('menu');
 // Le service d'où vient le visiteur ajuste les phrases et le formulaire
-var sujet = 'general';
-var choix = { representants: 'representant', formation: 'formation', crm: 'crm', rdv: 'rdv' };
+var sujet = 'general', monCalcul = null;
+var choix = { representants: 'representant', formation: 'formation', crm: 'crm', rdv: 'rdv', calcul: 'representant' };
 function ecrire(zone, cle) {
   zone.querySelectorAll('[data-pour]').forEach(function (e) { e.hidden = e.dataset.pour !== cle; });
 }
@@ -13,12 +13,24 @@ function afficher() {
   nav.querySelectorAll('a:not(.bouton)').forEach(function (a) { a.classList.toggle('actif', a.hash === '#' + nom); });
   var appel = document.getElementById('appel');
   appel.hidden = nom === 'contact';
-  ecrire(appel, nom === 'formation' || nom === 'crm' ? nom : 'general');
+  ecrire(appel, appel.querySelector('[data-pour="' + nom + '"]') ? nom : 'general');
   nav.classList.remove('ouvert'); menu.setAttribute('aria-expanded', 'false');
   ecrire(document.getElementById('contact'), sujet);
+  var rappel = document.getElementById('mon-calcul'); rappel.hidden = sujet !== 'calcul' || !monCalcul;
+  if (!rappel.hidden) rappel.textContent = monCalcul.phrase;
+  barreAppel();
   if (nom === 'contact') document.querySelector('#formulaire select').value = choix[sujet] || '';
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
+// Sur téléphone : « Appeler » et « Réserver » restent au bas de l'écran, sauf quand un bouton semblable est déjà visible
+var barre = document.getElementById('barre-appel');
+function barreAppel() {
+  var page = document.querySelector('.page.ouverte');
+  var dejaLa = [document.getElementById('premier'), document.getElementById('appel')].some(function (x) { var r = x.getBoundingClientRect(); return r.height > 0 && r.bottom > 68 && r.top < innerHeight - 30; });
+  barre.hidden = !page || page.id === 'contact' || dejaLa || window.scrollY < 260 || nav.classList.contains('ouvert');
+}
+window.addEventListener('scroll', barreAppel, { passive: true });
+window.addEventListener('resize', barreAppel);
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href^="#"]');
   if (!a) return;
@@ -32,7 +44,7 @@ document.addEventListener('click', function (e) {
 });
 // Le bouton « Retour » du téléphone ramène à la page précédente du site
 window.addEventListener('popstate', afficher);
-menu.addEventListener('click', function () { menu.setAttribute('aria-expanded', String(nav.classList.toggle('ouvert'))); });
+menu.addEventListener('click', function () { menu.setAttribute('aria-expanded', String(nav.classList.toggle('ouvert'))); barreAppel(); });
 // La demande arrive dans le Pipeline du portail. La clé est publique : elle permet seulement d'envoyer une demande.
 var DEMANDE = { url: 'https://fdxqmmudhhofvtuxntqu.supabase.co/rest/v1/rpc/korpo_demande_site', cle: 'sb_publishable_3O9kZKQw37CbTWvqM__9Rw_EneiNPpo' };
 var ouvertLe = Date.now(), envoi = false;
@@ -48,10 +60,11 @@ document.getElementById('formulaire').addEventListener('submit', function (e) {
   var form = e.target, retour = document.getElementById('retour'), bouton = form.querySelector('[type="submit"]'), v = form.elements;
   envoi = bouton.disabled = true;
   retour.textContent = 'Envoi en cours…';
-  demander(v, v.interet.value, '')
+  var numero = v.telephone.value, message = 'Meilleur moment : ' + v.moment.value + '.' + (sujet === 'calcul' && monCalcul ? '\n' + monCalcul.note : '');
+  demander(v, v.interet.value, message)
     .then(function (r) {
       if (r.ok) form.reset();
-      retour.textContent = r.ok ? 'Merci ! Votre demande est reçue. Nous vous rappelons bientôt.' : r.message;
+      retour.textContent = r.ok ? 'Merci ! Votre demande est reçue. On vous rappelle au ' + numero + '.' : r.message;
     })
     .catch(function () { retour.textContent = 'La demande n’a pas pu partir. Réessayez, ou appelez-nous au 514-718-6809.'; })
     .then(function () { envoi = bouton.disabled = false; });
@@ -71,9 +84,10 @@ document.getElementById('formulaire').addEventListener('submit', function (e) {
     liens.replaceChildren(lien(voulue, 'Télécharger « ' + TROUSSES[voulue][0] + ' »', 'bouton'));
     Object.keys(TROUSSES).forEach(function (cle) {
       if (cle !== voulue) liens.append(lien(cle, TROUSSES[cle][0], 'bouton vide2'));
-      var b = document.querySelector('[data-trousse="' + cle + '"]');
-      b.parentNode.classList.add('ouverte-trousse');
-      b.replaceWith(lien(cle, 'Télécharger', 'bouton'));
+      document.querySelectorAll('[data-trousse="' + cle + '"]').forEach(function (b) {
+        b.parentNode.classList.add('ouverte-trousse');
+        b.replaceWith(lien(cle, 'Télécharger', b.className));
+      });
     });
     form.hidden = true; prete.hidden = false; prete.focus();
   }
@@ -106,6 +120,8 @@ document.getElementById('formulaire').addEventListener('submit', function (e) {
     });
     var mois = v.perdues * v.montant * v.marge / 100 * v.part / 100;
     document.getElementById('calcul-mois').textContent = argent(mois);
+    monCalcul = { phrase: 'Votre calcul : ' + argent(mois) + ' de marge par mois à aller chercher. C’est une estimation.',
+      note: 'Calcul fait sur le site : ' + v.perdues + ' soumissions perdues par mois à ' + argent(v.montant) + ', marge de ' + v.marge + ' %, ' + v.part + ' % récupérable = ' + argent(mois) + ' par mois.' };
     document.getElementById('calcul-an').textContent = argent(mois * 12) + ' par année';
   }
   zone.addEventListener('input', calculer);
@@ -120,7 +136,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=8').then(function (m) {
+    import('./maison.js?v=9').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, surEtape: function (s) {
         metiers.querySelectorAll('button').forEach(function (b) { b.classList.toggle('ici', !!s && s.metier === b.dataset.metier); });
       } });

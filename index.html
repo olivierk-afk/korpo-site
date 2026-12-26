@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/crm-tableau.jpg">
 <link rel="icon" href="img/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header><div class="large">
@@ -30,7 +30,8 @@
     <div class="ouverture-texte">
       <h1>On s’occupe de votre département des ventes pour remplir votre plan de production.</h1>
       <p class="intro">De la prise de rendez-vous à la signature de la soumission, nous représentons votre compagnie et faisons tout pour que chaque prospect devienne un client.</p>
-      <div class="actions"><a class="bouton" href="#contact">Réserver un appel</a><a class="lien-clair" href="tel:5147186809">ou appelez au 514-718-6809</a></div>
+      <div class="actions" id="premier"><a class="bouton grand" href="#contact">Réserver mon appel de 20 minutes</a><a class="lien-clair" href="tel:5147186809">ou appelez au 514-718-6809</a></div>
+      <p class="rassure">Sans frais et sans engagement. On regarde vos soumissions et votre secteur ensemble.</p>
     </div>
     <dl class="faits">
       <div><dt>de ventes conclues en 5 ans</dt><dd>25 M$+</dd></div>
@@ -48,6 +49,7 @@
         <div><strong>Nº 1 des ventes</strong><p>Chez un troisième, notre représentant est le meilleur vendeur de la compagnie.</p></div>
       </div>
       <p class="note">Les résultats varient selon vos prix, votre secteur et ce que vous pouvez livrer. <a href="#resultats">Voir tous les résultats</a></p>
+      <div class="invite"><div><h3>Et chez vous, ça représente combien ?</h3><p>Déplacez quatre curseurs et voyez ce que vos soumissions perdues vous coûtent par mois.</p></div><a class="bouton noir" href="#formation" data-voir="calcul">Calculer mes ventes perdues</a></div>
     </section>
     <section>
       <h2>Ce qu’on peut faire pour vous</h2>
@@ -75,6 +77,7 @@
         <div class="ligne"><div>Encadrement</div><div>Vos soirs et vos fins de semaine.</div><div>Nous le dirigeons.</div></div>
         <div class="ligne"><div>Coût</div><div>Salaire ou avances, avant la première vente.</div><div>Commission sur les ventes et frais de gestion mensuels.</div></div>
       </div>
+      <div class="actions"><a class="bouton" href="#contact" data-sujet="representants">Voir si un représentant est possible chez vous</a><a class="lien" href="#representants">Voir comment ça marche</a></div>
     </section>
     <section class="mot">
       <figure class="portrait"><img src="img/olivier.jpg" width="828" height="900" loading="lazy" alt="Olivier Kropodra, fondateur de Korpo Solutions"></figure>
@@ -87,6 +90,10 @@
         </blockquote>
         <p class="signe"><b>Olivier Kropodra</b>Fondateur, Korpo Solutions</p>
       </div>
+    </section>
+    <section class="cadeau">
+      <img src="img/trousse-suivi.jpg" width="900" height="1165" loading="lazy" alt="Première page de la trousse Le suivi des soumissions.">
+      <div><h2>Pas prêt à en parler ? Commencez par vos relances.</h2><p>La trousse gratuite « Le suivi des soumissions » vous dit quand relancer, du jour 0 au jour 30, avec les messages déjà écrits.</p><div class="actions"><button class="bouton noir" type="button" data-trousse="suivi">Débloquer ma trousse</button></div></div>
     </section>
   </div>
   <div class="bande-maison" id="chantier"><div class="large">
@@ -102,7 +109,8 @@
       <div class="colle">
         <h1>Un vendeur chez vos clients, sans l’embaucher</h1>
         <p class="intro">Pour la toiture, les portes et fenêtres, le revêtement, l’isolation, la climatisation et la rénovation.</p>
-        <div class="actions"><a class="bouton" href="#contact">Réserver un appel</a></div>
+        <div class="actions"><a class="bouton grand" href="#contact">Réserver mon appel de 20 minutes</a></div>
+        <p class="rassure">Sans frais et sans engagement.</p>
       </div>
       <ol class="suite">
         <li><h3>On se parle</h3><p>Vos services, votre secteur et le nombre de clients que vous pouvez prendre.</p></li>
@@ -130,7 +138,7 @@
       <div>
         <h1>Le client dit que c’est trop cher. Vous répondez quoi ?</h1>
         <p class="intro">C’est ce qu’on travaille en formation : la visite, le prix, les objections et les relances. Touchez une phrase pour voir ce qu’on répondrait.</p>
-        <div class="actions"><a class="bouton" href="#contact" data-sujet="formation">Parler de formation</a><button class="lien" type="button" data-voir="trousses">Voir les trousses gratuites</button></div>
+        <div class="actions"><a class="bouton" href="#contact" data-sujet="formation">Parler de mes objections</a><button class="lien" type="button" data-voir="trousses">Voir les trousses gratuites</button></div>
       </div>
       <div class="objections">
         <details open><summary>« C’est trop cher. »</summary><p>« Je comprends. Regardons ce qui est inclus. »</p><p class="ensuite">Puis demandez : « Vous comparez avec quoi ? »</p></details>
@@ -149,7 +157,7 @@
           <label><span>Votre marge <output>25 %</output></span><input type="range" name="marge" min="5" max="60" value="25"></label>
           <label><span>Part que vous pourriez récupérer <output>10 %</output></span><input type="range" name="part" min="1" max="50" value="10"></label>
         </div>
-        <div class="calcul-total" aria-live="polite"><span>Marge à aller chercher</span><strong id="calcul-mois">2 000 $</strong><span>par mois</span><b id="calcul-an">24 000 $ par année</b></div>
+        <div class="calcul-total" aria-live="polite"><span>Marge à aller chercher</span><strong id="calcul-mois">2 000 $</strong><span>par mois</span><b id="calcul-an">24 000 $ par année</b><a class="bouton" href="#contact" data-sujet="calcul">Aller chercher ces ventes</a></div>
       </div>
       <p class="note">C’est une estimation, pas une promesse.</p>
     </section>
@@ -179,7 +187,7 @@
     <div class="tete-crm">
       <h1>Sachez si un chantier est payant avant de le commencer</h1>
       <p class="intro">Un CRM fait pour la construction : clients, soumissions, équipes, heures et factures au même endroit. Il s’utilise sur un téléphone.</p>
-      <div class="actions"><a class="bouton" href="https://crm.korposolutions.com/tests/voir.html?visite" target="_blank" rel="noopener">Voir la démonstration</a><a class="lien" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Créer un compte gratuitement</a></div>
+      <div class="actions"><a class="bouton" href="https://crm.korposolutions.com/tests/voir.html?visite" target="_blank" rel="noopener">Voir la démonstration</a><a class="lien" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits, sans carte</a></div>
     </div>
     <picture><source media="(max-width:700px)" srcset="img/crm-telephone.jpg" width="980" height="1600"><img class="capture" src="img/crm-tableau.jpg" width="1600" height="1009" alt="Tableau de bord du CRM : clients à suivre, soumissions en attente, chantiers en cours et montant à recevoir, avec des données inventées."></picture>
     <p class="note">Toutes les images montrent des données inventées.</p>
@@ -258,9 +266,9 @@
       <h2>Le prix dépend de la taille de votre équipe</h2>
       <p class="sous">Toutes les fonctions sont incluses, sans engagement. Les 14 premiers jours sont gratuits, sans carte. Ensuite, vous vous abonnez dans le CRM.</p>
       <div class="prix">
-        <div><span>1 à 5 employés</span><strong>129 $ <small>par mois, plus taxes</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Choisir ce forfait</a></div>
-        <div><span>6 à 25 employés</span><strong>229 $ <small>par mois, plus taxes</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Choisir ce forfait</a></div>
-        <div><span>26 à 50 employés</span><strong>349 $ <small>par mois, plus taxes</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Choisir ce forfait</a></div>
+        <div><span>1 à 5 employés</span><strong>129 $ <small>par mois, plus taxes</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>6 à 25 employés</span><strong>229 $ <small>par mois, plus taxes</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>26 à 50 employés</span><strong>349 $ <small>par mois, plus taxes</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
         <div><span>Plus de 50 employés</span><strong><small>Prix sur demande</small></strong><a class="lien" href="#contact" data-sujet="crm">Écrivez-nous</a></div>
       </div>
     </section>
@@ -340,9 +348,17 @@
 <div class="page" id="contact">
   <div class="large cote-a-cote haut">
     <div>
-      <h1><span data-pour="general">Réserver un appel</span><span data-pour="representants" hidden>Parlons de votre représentant</span><span data-pour="formation" hidden>Parlons de votre formation</span><span data-pour="crm" hidden>Parlons du CRM</span><span data-pour="rdv" hidden>Parlons de vos rendez-vous</span></h1>
-      <p class="intro"><span data-pour="general">Une vingtaine de minutes, sans engagement. On regarde vos soumissions, votre secteur et ce que vous pouvez prendre de plus.</span><span data-pour="representants" hidden>On regarde votre secteur, vos services et le nombre de clients que vous pouvez prendre.</span><span data-pour="formation" hidden>On regarde comment vous vendez aujourd’hui et ce que vous voulez améliorer.</span><span data-pour="crm" hidden>On vous montre comment suivre chaque demande, de l’appel jusqu’à la facture.</span><span data-pour="rdv" hidden>On regarde vos demandes, vos disponibilités et le nombre de rencontres que vous pouvez prendre.</span></p>
-      <p>Vous préférez appeler ? <a href="tel:5147186809">514-718-6809</a></p>
+      <h1><span data-pour="general">Réserver un appel</span><span data-pour="representants" hidden>Parlons de votre représentant</span><span data-pour="formation" hidden>Parlons de votre formation</span><span data-pour="crm" hidden>Parlons du CRM</span><span data-pour="rdv" hidden>Parlons de vos rendez-vous</span><span data-pour="calcul" hidden>Allons chercher ces ventes</span></h1>
+      <p class="intro"><span data-pour="general">Une vingtaine de minutes, sans engagement. On regarde vos soumissions, votre secteur et ce que vous pouvez prendre de plus.</span><span data-pour="representants" hidden>On regarde votre secteur, vos services et le nombre de clients que vous pouvez prendre.</span><span data-pour="formation" hidden>On regarde comment vous vendez aujourd’hui et ce que vous voulez améliorer.</span><span data-pour="crm" hidden>On vous montre comment suivre chaque demande, de l’appel jusqu’à la facture.</span><span data-pour="rdv" hidden>On regarde vos demandes, vos disponibilités et le nombre de rencontres que vous pouvez prendre.</span><span data-pour="calcul" hidden>On part de vos chiffres et on regarde ce qui est réaliste chez vous.</span></p>
+      <p class="mon-calcul" id="mon-calcul" hidden></p>
+      <ol class="suite courte">
+        <li><h3>Vous laissez vos coordonnées</h3><p>Moins d’une minute, et vous choisissez le moment de l’appel.</p></li>
+        <li><h3>On vous rappelle</h3><p>Une vingtaine de minutes sur vos soumissions, votre secteur et vos services.</p></li>
+        <li><h3>Vous décidez</h3><p>On vous donne les prix. Si ça ne convient pas, on s’arrête là.</p></li>
+      </ol>
+      <p>Vous préférez appeler ? <a href="tel:5147186809">514-718-6809</a></p>
+      <blockquote class="preuve">« Grâce à leur professionnalisme et leur disponibilité, notre chiffre d’affaires a littéralement explosé. »</blockquote>
+      <cite>M. Côté, toiture</cite>
     </div>
     <form id="formulaire">
       <label>Votre nom<input name="nom" maxlength="120" required autocomplete="name"></label>
@@ -350,9 +366,11 @@
       <label>Ce qui vous intéresse<select name="interet" required><option value="">Choisir…</option><option value="representant">Représentant sur la route</option><option value="formation">Formation en vente</option><option value="crm">CRM</option><option value="rdv">Prise de rendez-vous</option></select></label>
       <label>Téléphone<input name="telephone" maxlength="30" required type="tel" autocomplete="tel"></label>
       <label>Courriel<input name="courriel" maxlength="160" required type="email" autocomplete="email"></label>
+      <fieldset class="moments"><legend>Meilleur moment pour vous joindre</legend><label><input type="radio" name="moment" value="Peu importe" checked><span>Peu importe</span></label><label><input type="radio" name="moment" value="Le matin"><span>Le matin</span></label><label><input type="radio" name="moment" value="Sur l’heure du dîner"><span>Au dîner</span></label><label><input type="radio" name="moment" value="En fin de journée"><span>En fin de journée</span></label></fieldset>
       <label class="piege" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
       <label class="consent"><input name="consentement" type="checkbox" required><span>J’accepte que Korpo Solutions utilise ces renseignements pour me rappeler. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></span></label>
-      <button class="bouton" type="submit">Envoyer ma demande</button>
+      <button class="bouton grand" type="submit">Réserver mon appel</button>
+      <p class="rassure">Sans frais et sans engagement. Nous ne vendons pas vos coordonnées.</p>
       <p id="retour" role="status"></p>
     </form>
   </div>
@@ -377,13 +395,14 @@
   </div>
 </dialog>
 <aside class="appel" id="appel"><div class="large">
-  <div><h2><span data-pour="general">Prêt à remplir votre plan de production ?</span><span data-pour="formation" hidden>On regarde vos soumissions ensemble ?</span><span data-pour="crm" hidden>Des questions sur le CRM ?</span></h2>
-  <p>Une vingtaine de minutes au téléphone, sans engagement.</p></div>
-  <div class="actions"><a class="bouton" href="#contact">Réserver un appel</a><a href="tel:5147186809">ou appelez au 514-718-6809</a></div>
+  <div><h2><span data-pour="general">Prêt à remplir votre plan de production ?</span><span data-pour="representants" hidden>Combien de clients pouvez-vous prendre de plus ?</span><span data-pour="resultats" hidden>On regarde ce qui est possible chez vous ?</span><span data-pour="formation" hidden>On regarde vos soumissions ensemble ?</span><span data-pour="crm" hidden>Des questions sur le CRM ?</span></h2>
+  <p>Une vingtaine de minutes au téléphone, sans frais et sans engagement.</p></div>
+  <div class="actions"><a class="bouton" href="#contact">Réserver mon appel</a><a href="tel:5147186809">ou appelez au 514-718-6809</a></div>
 </div></aside>
 <footer><div class="large">
   <p>© Korpo Solutions · <a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
-<script src="site.js?v=8"></script>
+<div class="barre-appel" id="barre-appel" hidden><a class="bouton contour" href="tel:5147186809">Appeler</a><a class="bouton" href="#contact">Réserver un appel</a></div>
+<script src="site.js?v=9"></script>
 </body>
 </html>

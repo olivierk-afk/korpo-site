@@ -55,7 +55,7 @@ details{border-bottom:1px solid var(--trait);padding:16px 0}summary{font-weight:
 .trousses{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.trousses>div{display:flex;flex-direction:column;align-items:flex-start}.trousses h3{margin-bottom:4px}.trousses p{color:var(--doux);margin-bottom:18px}.trousses .bouton{margin-top:auto}
 .apercu{position:relative;width:100%;margin-bottom:16px}.apercu img{display:block;width:100%;border:1px solid var(--trait);border-radius:4px}.verrou{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--noir);color:#fff}.ouverte-trousse .verrou{display:none}
 .tete-crm{max-width:820px;margin-bottom:38px}.capture{display:block;width:100%;border:1px solid var(--trait);border-radius:8px}
-.prix{border-top:1px solid var(--texte)}.prix>div{display:grid;grid-template-columns:1fr 1.4fr 180px;gap:12px 24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--trait);min-height:82px}.prix span{font-weight:600}.prix>div>:last-child{justify-self:end}.prix strong{font-size:30px;font-weight:700}.prix small{font-size:16px;font-weight:400;color:var(--doux)}
+.prix{border-top:1px solid var(--texte)}.prix>div{display:grid;grid-template-columns:1fr 1.4fr 236px;gap:12px 24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--trait);min-height:82px}.prix span{font-weight:600}.prix>div>:last-child{justify-self:end}.prix strong{font-size:30px;font-weight:700}.prix small{font-size:16px;font-weight:400;color:var(--doux)}
 .tete-resultats{max-width:860px;margin-bottom:20px}
 .graphique{display:flex;align-items:stretch;gap:clamp(5px,1.4vw,18px);height:360px;padding-top:34px}
 .barre{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.barre i{display:block;flex:none;height:calc((100% - 62px) * var(--v));width:100%;max-width:48px;background:#3a3a3e;border-radius:3px 3px 0 0;min-height:3px}.barre b{font-size:16px;font-weight:600;white-space:nowrap;margin-bottom:7px;opacity:0}.barre span{align-self:stretch;text-align:center;border-top:1px solid var(--texte);padding-top:8px;color:var(--doux);font-size:15px}
@@ -183,3 +183,25 @@ section.mot{display:grid;grid-template-columns:minmax(0,.8fr) 1fr;gap:0 56px;ali
 .mot h2{margin-bottom:18px}.mot blockquote{margin:0;padding:0;border:0;font-size:20px;line-height:1.55;font-weight:400}.mot blockquote p+p{margin-top:14px}
 .mot .signe{margin-top:24px;color:#d2d0ca}.mot .signe b{display:block;color:var(--or);font-size:20px}
 @media(max-width:920px){#accueil .ouverture{padding-top:44px}section.mot{grid-template-columns:1fr;margin-top:60px;padding:28px 22px 0}.mot .portrait{order:2}.mot>div{padding-bottom:22px}.mot blockquote{font-size:18px}}
+/* appels à l'action */
+.bouton.grand{padding:17px 26px;font-size:18px}.bouton.noir{background:var(--noir);color:#fff}.bouton.noir:hover{background:#38383c}
+.rassure{font-size:15px;color:var(--doux);margin-top:12px}.ouverture .rassure{color:#bdbbb5}form .rassure{margin:-4px 0 0;text-align:center}
+.invite{display:flex;justify-content:space-between;align-items:center;gap:18px 40px;margin-top:34px;padding:26px 30px;border-radius:8px;background:var(--gris)}.invite h3{font-size:22px}.invite p{color:var(--doux);margin-top:4px}.invite .bouton{flex:none}
+.calcul-total .bouton{margin-top:20px}.prix .bouton{white-space:nowrap}
+section.cadeau{display:grid;grid-template-columns:210px 1fr;gap:0 48px;align-items:center}.cadeau img{display:block;width:100%;height:auto;border:1px solid var(--trait);border-radius:4px}.cadeau p{color:var(--doux);font-size:19px;max-width:34em}
+.suite.courte{margin-top:28px}.suite.courte+p{margin-top:22px}
+.mon-calcul{margin-top:18px;padding:14px 18px;border-radius:6px;background:#fff1c4;font-weight:500}
+.preuve{margin-top:30px}
+.moments{border:0;display:flex;flex-wrap:wrap;gap:8px}.moments legend{font-size:16px;font-weight:500;margin-bottom:6px}
+#formulaire .moments label{display:block;position:relative;font-weight:400;cursor:pointer}#formulaire .moments input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.moments span{display:block;padding:10px 14px;border:1px solid #8d8b85;border-radius:6px}.moments input:checked+span{background:var(--noir);border-color:var(--noir);color:#fff}.moments input:focus-visible+span{outline:3px solid #2f6fde;outline-offset:2px}
+.barre-appel{display:none}
+@media(max-width:920px){
+  .barre-appel:not([hidden]){display:grid;grid-template-columns:auto 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--noir);padding:10px 16px calc(10px + env(safe-area-inset-bottom));animation:monte .2s}
+  .barre-appel .bouton{padding:13px 18px;font-size:17px}.barre-appel .contour{background:none;color:#fff;border:1px solid #77767d}
+  .invite{flex-direction:column;align-items:flex-start;padding:22px}section.cadeau{grid-template-columns:104px 1fr;gap:0 20px;align-items:start}.cadeau p{font-size:17px}
+}
+@media(max-width:480px){.actions .grand{width:100%}}
+/* contact sur téléphone : le formulaire juste après le titre, les explications ensuite */
+@media(max-width:920px){#contact .cote-a-cote{display:flex;flex-direction:column;gap:0}#contact .cote-a-cote>div{display:contents}#formulaire{margin-top:24px}#contact .suite,#contact .suite~*{order:2}#contact .suite{margin-top:40px}}
+@media(max-width:480px){.cadeau .bouton{padding:14px 15px}}
