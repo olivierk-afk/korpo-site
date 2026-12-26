@@ -52,7 +52,7 @@ for my $n (sort keys %p) {
   }
   # Demandé par la direction : aucun numéro de téléphone sur le site
   die "numéro sur $n" if "$tete$corps$fin" =~ /href="tel:/;
-  $tete =~ s{(<link rel="stylesheet")}{<script src="intro.js?v=23"></script>\n$1} if $n eq 'accueil';
+  $tete =~ s{(<link rel="stylesheet")}{<script src="intro.js?v=24"></script>\n$1} if $n eq 'accueil';
   my $page = $tete . $corps . $fin;
   my $lien = sub { my ($avantH, $cible, $reste) = @_;
     my $s = $reste =~ s/ data-sujet="([^"]*)"// ? $1 : ($sujet{$n} || ''); my $ancre = $reste =~ s/ data-ancre="([^"]*)"// ? "#$1" : '';
@@ -62,5 +62,14 @@ for my $n (sort keys %p) {
   $page =~ s{<a((?: class="[^"]*")?) href="#($noms)"([^>]*)>}{$lien->($1, $2, $3)}ge;
   die "lien oublié dans $n" if $page =~ /href="#(?:$noms)"/;
   open my $o, '>:raw:utf8', $fichier || 'index.html' or die $!; print $o $page; close $o;
+}
+# Le même bas de page sur les deux pages écrites à la main
+my ($pied) = $apres =~ m{(<footer>.*?</footer>)}s or die 'pied';
+for my $f (['confidentialite.html', ''], ['404.html', '/']) {
+  my ($nom, $racine) = @$f; (my $x = $pied) =~ s{href="#([\w-]+)"(?: data-ancre="(\w+)")?}{ 'href="' . ($1 eq 'accueil' ? ($racine || './') : $racine . $p{$1}[0]) . ($2 ? "#$2" : '') . '"' }ge;
+  $x =~ s{(src|href)="(img/|confidentialite)}{$1="$racine$2}g;
+  open my $i, '<:raw:utf8', $nom or die $nom; my $page = do { local $/; <$i> }; close $i;
+  $page =~ s{<footer>.*?</footer>}{$x}s or die $nom;
+  open my $s, '>:raw:utf8', $nom or die $nom; print $s $page; close $s;
 }
 open my $o, '>:raw:utf8', 'sitemap.xml'; print $o qq{<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">} . join('', map { "<url><loc>$site$_</loc><lastmod>2026-12-26</lastmod></url>" } '', (sort grep { $_ } map { $_->[0] } values %p), 'confidentialite.html') . "</urlset>\n"; close $o;

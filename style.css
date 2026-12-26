@@ -79,7 +79,13 @@ dialog{margin:auto;width:min(460px,calc(100% - 28px));max-height:calc(100dvh - 2
 dialog h2{font-size:26px;margin:0 44px 4px 0}dialog .aide{color:var(--doux);font-size:16px}dialog .aide:empty{display:none}
 .fermer{position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:6px;background:var(--gris);color:var(--texte);font:400 26px/1 Outfit,system-ui,sans-serif;cursor:pointer}
 #trousse-liens{display:grid;gap:10px;margin-top:18px}#trousse-prete:focus{outline:0}
-main{padding-bottom:104px}footer{background:var(--noir);color:#d2d0ca;padding:40px 0;font-size:16px}footer .large{display:grid;gap:10px}
+main{padding-bottom:104px}footer{background:var(--gris);color:var(--texte);padding:56px 0 28px;font-size:16px;line-height:1.4}
+.pied{display:grid;grid-template-columns:1.7fr 1fr 1.2fr 1fr;gap:36px 40px}.pied-korpo p{color:var(--doux);max-width:19em;margin:14px 0 10px}
+footer .marque{display:inline-flex;align-items:center;gap:10px;color:var(--texte);font-size:20px;font-weight:700;text-decoration:none}footer .marque img{width:36px;height:36px}
+footer nav{display:flex!important;flex-direction:column;align-items:flex-start;gap:0;position:static;padding:0;background:none}footer nav b{font-size:16px;margin-bottom:6px}
+footer nav a:not(.bouton){color:var(--doux);font-size:16px;font-weight:400;text-decoration:none;padding:6px 0;border:0}footer nav a:not(.bouton):hover{color:var(--texte);text-decoration:underline;text-underline-offset:3px}
+.pied-courriel{display:inline-block;padding:6px 0;font-weight:600;text-underline-offset:3px}
+.pied-fin{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:40px;padding-top:20px;border-top:1px solid var(--trait);color:var(--doux);font-size:15px}.pied-fin a{color:inherit}
 .texte h1{margin-top:52px}.texte h2{font-size:21px;margin:30px 0 4px}.texte p{color:var(--doux)}
 #contact .intro+p{margin-top:22px}
 @media(max-width:920px){
@@ -143,7 +149,7 @@ section.mot{display:grid;grid-template-columns:minmax(0,.8fr) 1fr;gap:0 56px;ali
 .moments span{display:block;padding:10px 14px;border:1px solid #8d8b85;border-radius:6px}.moments input:checked+span{background:var(--noir);border-color:var(--noir);color:#fff}.moments input:focus-visible+span{outline:3px solid #2f6fde;outline-offset:2px}
 .barre-appel{display:none}
 @media(max-width:920px){
-  .barre-appel:not([hidden]){display:grid;grid-template-columns:auto 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--noir);padding:10px 16px calc(10px + env(safe-area-inset-bottom));animation:monte .2s}
+  .barre-appel:not([hidden]){display:grid;grid-template-columns:auto 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:8;background:#fff;border-top:1px solid var(--trait);padding:10px 16px calc(10px + env(safe-area-inset-bottom));animation:monte .2s}
   .barre-appel .bouton{padding:13px 18px;font-size:17px}.barre-appel .contour{background:none;color:#fff;border:1px solid #77767d}.barre-appel .bouton:only-child{grid-column:1/-1;text-align:center}
 }
 @media(max-width:480px){.actions .grand{width:100%}}
@@ -312,3 +318,4 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 @media(max-width:920px){.trois-prix,.deux-prix{grid-template-columns:1fr;gap:14px}.carte-prix,.trois-prix article,.deux-prix article{padding:22px 20px}.demande-prix{flex-direction:column;align-items:stretch;text-align:left}.demande-prix .bouton{text-align:center}.onglets-prix{display:flex;margin-top:20px}.onglets-prix a{flex:1;text-align:center;padding:11px 4px;font-size:16px}.onglets-prix+.tete-crm{padding-top:22px}}
 .d-un-bloc{white-space:nowrap}
 .deux-prix .montant,.trois-prix .montant{margin:0 0 16px;font-size:16px}.deux-prix .montant small{margin:0 0 2px}.trois-prix article .montant strong{font-size:38px}.trois-prix article .bouton{margin-top:auto;text-align:center}.trois-prix article p:not(.montant){margin-bottom:22px}.deux-prix article{justify-content:space-between}.deux-prix h2{font-size:23px}
+@media(max-width:920px){footer{padding:44px 0 104px}.pied{grid-template-columns:1fr 1fr;gap:30px 24px}.pied-korpo{grid-column:1/-1}footer nav a:not(.bouton){padding:8px 0}}
