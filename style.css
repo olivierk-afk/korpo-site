@@ -332,3 +332,8 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 #en-ligne .garantie .lien{color:#fff}#en-ligne main ul,#en-ligne details ul{margin-bottom:12px}#en-ligne details li{padding:4px 0}
 #en-ligne details ul{padding-left:24px}
 .retour-formation{margin-bottom:14px}
+/* Aperçu vidéo verrouillé, en attendant les vraies vidéos */
+.video-floue{position:relative;max-width:760px;aspect-ratio:16/9;margin:18px 0 34px;border-radius:10px;overflow:hidden;background:#1b1b1d}
+.scene-floue{position:absolute;inset:-30px;filter:blur(18px);background:linear-gradient(160deg,#4a474d,#1b1b1d 70%)}.scene-floue i{position:absolute;display:block;border-radius:50%}
+.scene-floue i:nth-child(1){width:22%;aspect-ratio:1;left:39%;top:18%;background:#caa489}.scene-floue i:nth-child(2){width:44%;height:55%;left:28%;top:53%;background:#2d2c33;border-radius:45% 45% 0 0}.scene-floue i:nth-child(3){width:30%;height:42%;right:6%;top:14%;background:var(--or);border-radius:12px;opacity:.75}
+.video-floue .verrou{top:50%}
