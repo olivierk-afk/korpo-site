@@ -91,6 +91,17 @@ formulaire.addEventListener('submit', function (e) {
     .then(function () { envoi = bouton.disabled = false; });
 });
 })();
+// Formation en ligne : le seul moment où l'on parle à quelqu'un, à la demande du visiteur
+if (document.getElementById('rappel-form')) document.getElementById('rappel-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (envoi) return;
+  var form = e.target, retour = document.getElementById('rappel-retour'), bouton = form.querySelector('[type="submit"]');
+  envoi = bouton.disabled = true; retour.textContent = 'Envoi en cours…';
+  demander(form.elements, 'formation', 'Formation en ligne : veut être rappelé.')
+    .then(function (r) { if (r.ok) { noter('demande-envoyee'); form.reset(); } retour.textContent = r.ok ? 'Merci ! Votre demande est reçue.' : r.message; })
+    .catch(function () { retour.textContent = 'La demande n’a pas pu partir. Réessayez, ou écrivez-nous à info@korposolutions.com.'; })
+    .then(function () { envoi = bouton.disabled = false; });
+});
 // Débloquer une trousse ou la suite d'un guide : les coordonnées d'abord. Une seule fois ouvre tout.
 if (document.getElementById('debloquer')) (function () {
   var TROUSSES = { suivi: ['Le suivi des soumissions', 'le-suivi-des-soumissions'], visite: ['De la visite au dépôt', 'de-la-visite-au-depot'], route: ['Des ventes sur la route', 'des-ventes-sur-la-route'] };
@@ -182,7 +193,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=36').then(function (m) {
+    import('./maison.js?v=37').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
       // Une touche ouvre la description du service, une deuxième la referme
       function choisir(metier) {
@@ -203,7 +214,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=36').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=37').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });
