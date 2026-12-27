@@ -46,8 +46,7 @@ for my $n (sort keys %p) {
   my $graphe = join ',', @g; $tete =~ s{</head>}{<script type="application/ld+json">{"\@context":"https://schema.org","\@graph":[$graphe]}</script>\n</head>};
   # La fenêtre des trousses et le bandeau d'appel seulement où ils servent
   $fin =~ s{<dialog.*?</dialog>\n}{}s unless $corps =~ /data-(?:trousse|suite)=/;
-  # La formation en ligne se vend seule : aucune invitation à réserver un appel
-  if ($n eq 'en-ligne') { $tete =~ s{<a class="bouton" href="#contact">Réserver un appel</a>}{}; }
+  # La formation en ligne se vend seule : pas de bandeau d’appel dans la page, seulement le bouton du menu
   if ($n eq 'contact' || $n eq 'en-ligne') { $fin =~ s{<aside class="appel".*?</aside>\n}{}s; $fin =~ s{<div class="barre-appel".*?</div>\n}{}s; }
   else {
     my $voulu = $sujet{$n} || $n; my $cle = $fin =~ /<aside.*?data-pour="$voulu".*?<\/aside>/s ? $voulu : 'general';
