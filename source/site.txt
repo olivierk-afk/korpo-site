@@ -278,6 +278,7 @@
   <div class="large">
     <div class="form-tete">
       <div>
+        <p class="retour-formation"><a class="lien" href="#en-ligne">Aller à la formation en ligne →</a></p>
         <h1>Arrêtez de baisser vos prix pour signer</h1>
         <p class="intro">La formation en vente des entrepreneurs en construction. En personne ou en ligne, avec vos vraies soumissions.</p>
         <div class="actions"><a class="bouton grand" href="#contact" data-sujet="formation">Réserver ma formation</a><a class="lien" href="#p-formation">Voir les prix</a></div>
