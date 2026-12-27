@@ -505,14 +505,14 @@
       </dl>
     </section>
     <section id="crm-prix">
-      <h2>Le prix dépend de la taille de votre équipe</h2>
-      <p class="sous">Toutes les fonctions sont incluses. Par mois, c’est sans engagement. Par année, vous payez 11 mois pour 12. Les 14 premiers jours sont gratuits, sans carte. Ensuite, vous vous abonnez dans le CRM.</p>
+      <h2>Le prix dépend du nombre d’utilisateurs</h2>
+      <p class="sous">Toutes les fonctions sont incluses. Par mois, c’est sans engagement. Par année, vous payez 11 mois pour 12. Les 14 premiers jours sont gratuits, sans carte. Ensuite, vous vous abonnez dans le CRM. Seuls les accès bureau et vendeur comptent : le vôtre ne compte pas, et les employés de chantier sont gratuits et illimités. L’essai gratuit permet jusqu’à 25 utilisateurs.</p>
       <div class="prix">
-        <div><span>1 à 3 employés</span><strong>149 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 1 639 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
-        <div><span>4 à 10 employés</span><strong>249 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 2 739 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
-        <div><span>11 à 25 employés</span><strong>399 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 4 389 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
-        <div><span>26 à 50 employés</span><strong>599 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 6 589 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
-        <div><span>Plus de 50 employés</span><strong><small>Prix sur demande</small></strong><a class="lien" href="#contact" data-sujet="crm">Écrivez-nous</a></div>
+        <div><span>1 à 2 utilisateurs</span><strong>149 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 1 639 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>3 à 5 utilisateurs</span><strong>249 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 2 739 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>6 à 10 utilisateurs</span><strong>399 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 4 389 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>11 à 25 utilisateurs</span><strong>599 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 6 589 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>Plus de 25 utilisateurs</span><strong><small>Prix sur demande</small></strong><a class="lien" href="#contact" data-sujet="crm">Écrivez-nous</a></div>
       </div>
       <p class="note"><a href="#p-crm">Voir les prix par mois et par année, et ce qui est inclus</a></p>
     </section>
@@ -610,7 +610,7 @@
     <div class="onglets-prix" role="navigation" aria-label="Prix par service"><a href="#p-representant">Représentant</a><a href="#p-formation">Formation</a><a class="ici" href="#p-crm" aria-current="page">CRM</a></div>
     <div class="tete-crm">
       <h1>Le prix du CRM</h1>
-      <p class="intro">Un seul choix à faire : la taille de votre équipe. Toutes les fonctions sont dans chaque forfait.</p>
+      <p class="intro">Un seul choix à faire : le nombre d’utilisateurs. Toutes les fonctions sont dans chaque forfait.</p>
     </div>
     <div class="tarifs">
       <fieldset class="rythme"><legend>Comment voulez-vous payer ?</legend>
@@ -618,24 +618,24 @@
         <label><input type="radio" name="rythme" value="an"><span>Par année<small>11 mois payés pour 12</small></span></label>
       </fieldset>
       <div class="cartes-prix">
-        <article><h2>1 à 3 employés</h2>
+        <article><h2>1 à 2 utilisateurs</h2>
           <p class="montant par-mois"><strong>149 $</strong> par mois</p>
           <p class="montant par-an"><strong>1 639 $</strong> par année<small>Soit 136,58 $ par mois. Vous économisez 149 $.</small></p>
           <a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer gratuitement</a></article>
-        <article><h2>4 à 10 employés</h2>
+        <article><h2>3 à 5 utilisateurs</h2>
           <p class="montant par-mois"><strong>249 $</strong> par mois</p>
           <p class="montant par-an"><strong>2 739 $</strong> par année<small>Soit 228,25 $ par mois. Vous économisez 249 $.</small></p>
           <a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer gratuitement</a></article>
-        <article><h2>11 à 25 employés</h2>
+        <article><h2>6 à 10 utilisateurs</h2>
           <p class="montant par-mois"><strong>399 $</strong> par mois</p>
           <p class="montant par-an"><strong>4 389 $</strong> par année<small>Soit 365,75 $ par mois. Vous économisez 399 $.</small></p>
           <a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer gratuitement</a></article>
-        <article><h2>26 à 50 employés</h2>
+        <article><h2>11 à 25 utilisateurs</h2>
           <p class="montant par-mois"><strong>599 $</strong> par mois</p>
           <p class="montant par-an"><strong>6 589 $</strong> par année<small>Soit 549,08 $ par mois. Vous économisez 599 $.</small></p>
           <a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer gratuitement</a></article>
       </div>
-      <p class="note">Prix en dollars canadiens, plus taxes. Votre propre accès et vos sous-traitants ne comptent pas comme des employés. Plus de 50 employés ? <a href="#contact" data-sujet="crm">Écrivez-nous pour un prix</a>.</p>
+      <p class="note">Prix en dollars canadiens, plus taxes. Les utilisateurs sont les accès bureau et vendeur ; le vôtre ne compte pas. Les employés de chantier sont gratuits et illimités. Plus de 25 utilisateurs ? <a href="#contact" data-sujet="crm">Écrivez-nous pour un prix</a>.</p>
     </div>
     <section>
       <h2>Dans chaque forfait</h2>
@@ -658,8 +658,8 @@
     </section>
     <section class="reponses">
       <h2>Avant de choisir</h2>
-      <h3>Comment fonctionne l’essai gratuit ?</h3><p>Vous essayez toutes les fonctions pendant 14 jours, sans donner de carte. Si vous ne vous abonnez pas, rien n’est facturé.</p>
-      <h3>Et si j’embauche ?</h3><p>Le CRM vous avertit quand votre équipe dépasse votre forfait. Rien n’est bloqué ni facturé de plus sans votre accord.</p>
+      <h3>Comment fonctionne l’essai gratuit ?</h3><p>Vous essayez toutes les fonctions pendant 14 jours, jusqu’à 25 utilisateurs, sans donner de carte. Si vous ne vous abonnez pas, rien n’est facturé.</p>
+      <h3>Et si mon équipe grandit ?</h3><p>Les employés de chantier sont gratuits, peu importe leur nombre. Le CRM vous avertit quand vos accès bureau et vendeur dépassent votre forfait. Rien n’est bloqué ni facturé de plus sans votre accord.</p>
       <h3>Est-ce que je peux arrêter ?</h3><p>Par mois, vous arrêtez quand vous voulez et gardez votre accès jusqu’à la fin du mois payé. Par année, la partie restante n’est pas remboursée.</p>
       <h3>Est-ce que la représentation est comprise ?</h3><p>Non. Le CRM se loue seul. Pour un représentant qui vend à votre nom, voyez <a href="#p-representant">le prix d’un représentant</a>.</p>
     </section>
