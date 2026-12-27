@@ -799,9 +799,20 @@
     </section>
     <section>
       <h2>Notre CRM, on ne l’a pas imaginé dans un bureau</h2>
-      <p>On n’est pas des gens qui ont bâti un logiciel puis cherché à qui le vendre. Des CRM, on en utilise depuis des années, un ou plusieurs, tous les jours.</p>
-      <p>On a vu ce qui manquait. Au lieu de continuer à faire avec, on a créé le nôtre. <b>Et c’est celui qu’on utilise chaque jour.</b></p>
-      <p><a class="lien" href="#crm">Voir Korpo CRM</a></p>
+      <p>On n’est pas des gens qui ont bâti un logiciel puis cherché à qui le vendre. Des CRM, on en utilise depuis des années, un ou plusieurs, tous les jours. Pour noter les demandes, préparer les soumissions, ne pas oublier les relances et savoir où en est chaque client.</p>
+      <p>À force de les utiliser, on a vu ce qui manquait. Dans la construction, une vente ne s’arrête pas à la signature : il reste un dépôt à encaisser, une équipe à placer au calendrier, des heures à compter, des extras à faire approuver, une facture à envoyer et un profit à vérifier.</p>
+      <p>Au lieu de continuer à faire avec, on a créé le nôtre. <b>Et c’est celui qu’on utilise chaque jour.</b> Quand quelque chose nous ralentit, on le vit nous aussi.</p>
+      <ul class="inclus">
+        <li><b>De la demande à la signature</b>Vos clients, vos relances et vos soumissions, que le client signe en ligne ou devant vous.</li>
+        <li><b>Le chantier au complet</b>Qui travaille où et quand, avec la météo et les congés de la construction.</li>
+        <li><b>Les vraies heures</b>L’équipe pointe de son téléphone, même sans réseau.</li>
+        <li><b>L’argent</b>Dépôts, extras signés, retenue et factures suivis jusqu’au paiement.</li>
+        <li><b>Le profit, chantier par chantier</b>Calculé avec le vrai salaire et les vraies heures.</li>
+        <li><b>Simple à démarrer</b>En français, avec un guide étape par étape et l’importation de votre liste de clients.</li>
+      </ul>
+      <img class="capture" src="img/crm-tableau.jpg" width="1600" height="1009" loading="lazy" style="margin-top:26px" alt="Tableau de bord du CRM Korpo, avec des données inventées.">
+      <p class="note">Image avec des données inventées.</p>
+      <p><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a> <a class="lien" href="#crm">Voir Korpo CRM</a></p>
     </section>
     <section>
       <h2>Ce que nos clients disent</h2>
