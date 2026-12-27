@@ -25,14 +25,24 @@ document.addEventListener('click', function (e) {
   var voir = e.target.closest('[data-voir]');
   if (voir) document.getElementById(voir.dataset.voir).closest('section').scrollIntoView({ behavior: 'smooth' });
 });
-// Mesure des visites (Umami), sans témoins. Inactive tant que l'identifiant du site est vide.
-var MESURE = '';
-function noter(nom) { if (window.umami) window.umami.track(nom); }
-if (MESURE && /(^|\.)korposolutions\.com$/.test(location.hostname)) (function () {
-  var s = document.createElement('script');
-  s.defer = true; s.src = 'https://cloud.umami.is/script.js'; s.dataset.websiteId = MESURE; s.dataset.doNotTrack = 'true';
-  document.head.appendChild(s);
+// Statistiques du site, gardées au Canada dans la base du CRM. Aucun témoin, aucun identifiant de visiteur.
+var MESURE = { url: 'https://omdpayumodhxqgnwltpx.supabase.co/rest/v1/rpc/noter_visite_site', cle: 'sb_publishable_9TEJ-OAs37EqNIJAdF5o9w_aavDGy8V' };
+var MESURER = /(^|\.)korposolutions\.com$/.test(location.hostname) && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl;
+// D'où vient la visite : gardé le temps de l'onglet, pour que les clics des pages suivantes gardent la même source
+var PROVENANCE = (function () {
+  var h = '';
+  try { h = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
+  if (h && !/(^|\.)korposolutions\.com$/.test(h)) h = /(^|\.)google\./.test(h) ? 'google' : /(^|\.)(facebook\.com|fb\.me)$/.test(h) ? 'facebook' : h;
+  else h = '';
+  try { h = h || sessionStorage.getItem('provenance') || 'direct'; sessionStorage.setItem('provenance', h); } catch (e) {}
+  return h || 'direct';
 })();
+function noter(evenement) {
+  if (!MESURER) return;
+  fetch(MESURE.url, { method: 'POST', keepalive: true, headers: { apikey: MESURE.cle, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_page: location.pathname.toLowerCase(), p_evenement: evenement, p_provenance: PROVENANCE }) }).catch(function () {});
+}
+noter('visite');
 // Les clics qui comptent : seulement le nom du bouton, jamais ce que le visiteur écrit
 var CLICS = [['a[href*="inscription.html"]', 'essai-crm'], ['a[href*="voir.html?visite"]', 'demo-crm'], ['a[href^="contact.html"]', 'vers-contact'], ['.film-grand', 'video-crm'], ['[data-trousse]', 'trousse-ouverte'], ['a[href^="mailto:"]', 'courriel']];
 document.addEventListener('click', function (e) {
@@ -165,7 +175,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=28').then(function (m) {
+    import('./maison.js?v=29').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
       // Une touche ouvre la description du service, une deuxième la referme
       function choisir(metier) {
@@ -186,7 +196,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=28').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=29').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });
