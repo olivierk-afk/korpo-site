@@ -159,11 +159,12 @@ if (document.getElementById('calcul')) (function () {
       v[c.name] = Number(c.value);
       c.parentNode.querySelector('output').textContent = c.name === 'montant' ? argent(v.montant) : c.value + (c.name === 'perdues' ? '' : ' %');
     });
-    var mois = v.perdues * v.montant * v.marge / 100 * v.part / 100;
+    var mois = v.perdues * v.montant, marge = mois * v.marge / 100;
     document.getElementById('calcul-mois').textContent = argent(mois);
-    memoire.garder('calcul', { phrase: 'Votre calcul : ' + argent(mois) + ' de marge par mois à aller chercher. C’est une estimation.',
-      note: 'Calcul fait sur le site : ' + v.perdues + ' soumissions perdues par mois à ' + argent(v.montant) + ', marge de ' + v.marge + ' %, ' + v.part + ' % récupérable = ' + argent(mois) + ' par mois.' });
-    document.getElementById('calcul-an').textContent = argent(mois * 12) + ' par année';
+    document.getElementById('calcul-marge').textContent = 'en ventes, dont ' + argent(marge) + ' de marge';
+    memoire.garder('calcul', { phrase: 'Votre calcul : ' + argent(mois) + ' de ventes perdues par mois. C’est une estimation.',
+      note: 'Calcul fait sur le site : ' + v.perdues + ' soumissions perdues par mois à ' + argent(v.montant) + ', marge de ' + v.marge + ' % = ' + argent(mois) + ' de ventes et ' + argent(marge) + ' de marge perdues par mois.' });
+    document.getElementById('calcul-an').textContent = argent(mois * 12) + ' de ventes par année';
   }
   zone.addEventListener('input', calculer);
   calculer();
@@ -193,7 +194,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=45').then(function (m) {
+    import('./maison.js?v=46').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
       // Une touche ouvre la description du service, une deuxième la referme
       function choisir(metier) {
@@ -214,7 +215,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=45').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=46').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });
