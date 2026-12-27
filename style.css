@@ -321,5 +321,3 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 @media(max-width:920px){footer{padding:44px 0 104px}.pied{grid-template-columns:1fr 1fr;gap:30px 24px}.pied-korpo{grid-column:1/-1}footer nav a:not(.bouton){padding:8px 0}}
 /* Graphique des 90 jours : texte lisible au téléphone */
 @media(max-width:920px){.graphique[aria-label^="Ventes"] .barre span,.graphique[aria-label^="Ventes"] .barre b{font-size:13px}}
-/* Résultats : quatre trimestres, lisibles partout */
-.annee+.graphique .barre i{max-width:110px}.annee+.graphique .barre span{font-size:15px}.annee+.graphique .barre b{font-size:16px}.annee+.graphique .barre.montre b{opacity:1!important}
