@@ -508,11 +508,11 @@
       <h2>Le prix dépend du nombre d’utilisateurs</h2>
       <p class="sous">Toutes les fonctions sont incluses. Par mois, c’est sans engagement. Par année, vous payez 11 mois pour 12. Les 14 premiers jours sont gratuits, sans carte. Ensuite, vous vous abonnez dans le CRM. Seuls les accès bureau et vendeur comptent : le vôtre ne compte pas, et les employés de chantier sont gratuits et illimités. L’essai gratuit permet jusqu’à 25 utilisateurs.</p>
       <div class="prix">
-        <div><span>1 à 2 utilisateurs</span><strong>149 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 1 639 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
-        <div><span>3 à 5 utilisateurs</span><strong>249 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 2 739 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
-        <div><span>6 à 10 utilisateurs</span><strong>399 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 4 389 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
-        <div><span>11 à 25 utilisateurs</span><strong>599 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 6 589 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
-        <div><span>Plus de 25 utilisateurs</span><strong><small>Prix sur demande</small></strong><a class="lien" href="#contact" data-sujet="crm">Écrivez-nous</a></div>
+        <div><span>1 à 3 utilisateurs</span><strong>149 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 1 639 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>4 à 10 utilisateurs</span><strong>249 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 2 739 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>11 à 25 utilisateurs</span><strong>399 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 4 389 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>26 à 50 utilisateurs</span><strong>599 $ <small>par mois, plus taxes</small><small class="annee-prix">ou 6 589 $ par année</small></strong><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a></div>
+        <div><span>Plus de 50 utilisateurs</span><strong><small>Prix sur demande</small></strong><a class="lien" href="#contact" data-sujet="crm">Écrivez-nous</a></div>
       </div>
       <p class="note"><a href="#p-crm">Voir les prix par mois et par année, et ce qui est inclus</a></p>
     </section>
@@ -618,24 +618,24 @@
         <label><input type="radio" name="rythme" value="an"><span>Par année<small>11 mois payés pour 12</small></span></label>
       </fieldset>
       <div class="cartes-prix">
-        <article><h2>1 à 2 utilisateurs</h2>
+        <article><h2>1 à 3 utilisateurs</h2>
           <p class="montant par-mois"><strong>149 $</strong> par mois</p>
           <p class="montant par-an"><strong>1 639 $</strong> par année<small>Soit 136,58 $ par mois. Vous économisez 149 $.</small></p>
           <a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer gratuitement</a></article>
-        <article><h2>3 à 5 utilisateurs</h2>
+        <article><h2>4 à 10 utilisateurs</h2>
           <p class="montant par-mois"><strong>249 $</strong> par mois</p>
           <p class="montant par-an"><strong>2 739 $</strong> par année<small>Soit 228,25 $ par mois. Vous économisez 249 $.</small></p>
           <a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer gratuitement</a></article>
-        <article><h2>6 à 10 utilisateurs</h2>
+        <article><h2>11 à 25 utilisateurs</h2>
           <p class="montant par-mois"><strong>399 $</strong> par mois</p>
           <p class="montant par-an"><strong>4 389 $</strong> par année<small>Soit 365,75 $ par mois. Vous économisez 399 $.</small></p>
           <a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer gratuitement</a></article>
-        <article><h2>11 à 25 utilisateurs</h2>
+        <article><h2>26 à 50 utilisateurs</h2>
           <p class="montant par-mois"><strong>599 $</strong> par mois</p>
           <p class="montant par-an"><strong>6 589 $</strong> par année<small>Soit 549,08 $ par mois. Vous économisez 599 $.</small></p>
           <a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer gratuitement</a></article>
       </div>
-      <p class="note">Prix en dollars canadiens, plus taxes. Les utilisateurs sont les accès bureau et vendeur ; le vôtre ne compte pas. Les employés de chantier sont gratuits et illimités. Plus de 25 utilisateurs ? <a href="#contact" data-sujet="crm">Écrivez-nous pour un prix</a>.</p>
+      <p class="note">Prix en dollars canadiens, plus taxes. Les utilisateurs sont les accès bureau et vendeur ; le vôtre ne compte pas. Les employés de chantier sont gratuits et illimités. Plus de 50 utilisateurs ? <a href="#contact" data-sujet="crm">Écrivez-nous pour un prix</a>.</p>
     </div>
     <section>
       <h2>Dans chaque forfait</h2>
