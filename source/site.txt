@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/partage.png">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
 <header><div class="large">
@@ -613,6 +613,16 @@
       <p class="intro">La formation en ligne pour les entrepreneurs en construction, en segments vidéo.</p>
       <div class="actions"><a class="bouton grand" href="#en-ligne" data-ancre="acheter">Acheter la formation</a><a class="lien" href="#en-ligne" data-ancre="rappel">J’aimerais qu’on me rappelle</a></div>
     </div>
+    <section>
+      <h2>Faite pour vous si</h2>
+      <ul class="inclus">
+        <li><b>Vous faites vos soumissions vous-même</b><p>Et vous n’avez jamais appris à vendre.</p></li>
+        <li><b>On vous demande souvent un rabais</b><p>Et vous finissez par baisser votre prix.</p></li>
+        <li><b>Vos soumissions restent sans réponse</b><p>Et vous ne savez pas quoi écrire.</p></li>
+        <li><b>Quelqu’un vend pour vous</b><p>Et vous voulez une méthode claire à lui montrer.</p></li>
+      </ul>
+    </section>
+
     <section class="f-bloc">
       <h2>Ce que vous allez apprendre</h2>
       <ul class="f-quatre">
@@ -623,6 +633,17 @@
       </ul>
     </section>
     <section>
+      <h2>Le programme : 12 segments</h2>
+      <p class="sous">Courts, pour en écouter un avant votre prochaine visite.</p>
+      <div>
+        <details><summary>La visite (3 segments)</summary><ul><li>Préparer la visite</li><li>Poser les bonnes questions</li><li>Observer et noter ce qui compte</li></ul></details>
+        <details><summary>Le prix (3 segments)</summary><ul><li>Quand parler d’argent</li><li>Présenter le prix</li><li>Tenir son prix sans rabais</li></ul></details>
+        <details><summary>Les objections (4 segments)</summary><ul><li>« C’est trop cher. »</li><li>« Je vais y penser. »</li><li>« J’attends d’autres soumissions. »</li><li>« Je dois en parler à la maison. »</li></ul></details>
+        <details><summary>La relance (2 segments)</summary><ul><li>Quand rappeler</li><li>Quoi écrire</li></ul></details>
+      </div>
+    </section>
+    <section><div class="garantie seule"><strong>Plus de 25 M$ de ventes conclues en 5 ans</strong><p>La méthode vient du terrain : des visites chez de vrais clients, de vraies soumissions et de vraies objections.</p><p style="margin-top:18px"><a class="lien" href="#resultats">Voir nos résultats</a></p></div></section>
+    <section>
       <h2>Comment ça fonctionne</h2>
       <ol class="f-etapes">
         <li><b>Vous payez</b><p>En ligne, sans appel à réserver.</p></li>
@@ -632,6 +653,12 @@
     </section>
     <section id="acheter"><div class="garantie seule"><strong>La formation en ligne : 495 $</strong><p>Une seule vente sauvée peut la rembourser.</p><p style="margin-top:18px"><button class="bouton grand" type="button" disabled>Acheter la formation, 495 $</button>
       <p class="rassure">Le paiement en ligne ouvre bientôt. Prix plus taxes.</p></p></div></section>
+    <section>
+      <h2>Vos questions</h2>
+      <details><summary>Est-ce que je dois réserver un appel ?</summary><p>Non. Vous pouvez demander un rappel si vous le souhaitez.</p></details>
+      <details><summary>Sous quelle forme est la formation ?</summary><p>En segments vidéo.</p></details>
+      <details><summary>Et si je préfère être accompagné en personne ?</summary><p>La formation un à un est à 995 $ et la formation avec votre équipe à 1 995 $, plus taxes. <a href="#p-formation">Voir les prix</a></p></details>
+    </section>
     <section id="rappel">
       <h2>Vous préférez parler à quelqu’un ?</h2>
       <details><summary>J’aimerais qu’on me rappelle</summary>
@@ -957,6 +984,6 @@
   <p class="pied-fin"><span>© Korpo Solutions</span><a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=37"></script>
+<script src="site.js?v=39"></script>
 </body>
 </html>

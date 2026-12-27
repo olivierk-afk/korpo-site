@@ -329,3 +329,5 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 .f-etapes{grid-template-columns:repeat(3,1fr);counter-reset:f}.f-etapes li{counter-increment:f;background:var(--or);border-radius:10px;padding:24px}.f-etapes li::before{content:counter(f);display:block;font-size:52px;font-weight:700;line-height:1;margin-bottom:12px}.f-etapes b{display:block;font-size:21px}.f-etapes p{margin-top:6px;font-size:17px;color:var(--noir)}
 @media(max-width:920px){.f-quatre{grid-template-columns:1fr 1fr}.f-etapes{grid-template-columns:1fr;gap:12px}.f-bloc{padding:28px 20px}}
 #rappel-form{max-width:520px;margin-top:18px}#rappel-retour:empty{display:none}#en-ligne button:disabled{opacity:.6;cursor:default}
+#en-ligne .garantie .lien{color:#fff}#en-ligne main ul,#en-ligne details ul{margin-bottom:12px}#en-ligne details li{padding:4px 0}
+#en-ligne details ul{padding-left:24px}
