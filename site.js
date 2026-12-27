@@ -25,6 +25,19 @@ document.addEventListener('click', function (e) {
   var voir = e.target.closest('[data-voir]');
   if (voir) document.getElementById(voir.dataset.voir).closest('section').scrollIntoView({ behavior: 'smooth' });
 });
+// Mesure des visites (Umami), sans témoins. Inactive tant que l'identifiant du site est vide.
+var MESURE = '';
+function noter(nom) { if (window.umami) window.umami.track(nom); }
+if (MESURE && /(^|\.)korposolutions\.com$/.test(location.hostname)) (function () {
+  var s = document.createElement('script');
+  s.defer = true; s.src = 'https://cloud.umami.is/script.js'; s.dataset.websiteId = MESURE; s.dataset.doNotTrack = 'true';
+  document.head.appendChild(s);
+})();
+// Les clics qui comptent : seulement le nom du bouton, jamais ce que le visiteur écrit
+var CLICS = [['a[href*="inscription.html"]', 'essai-crm'], ['a[href*="voir.html?visite"]', 'demo-crm'], ['a[href^="contact.html"]', 'vers-contact'], ['.film-grand', 'video-crm'], ['[data-trousse]', 'trousse-ouverte'], ['a[href^="mailto:"]', 'courriel']];
+document.addEventListener('click', function (e) {
+  CLICS.forEach(function (c) { if (e.target.closest(c[0])) noter(c[1]); });
+}, true);
 // La demande arrive dans le Pipeline du portail. La clé est publique : elle permet seulement d'envoyer une demande.
 var DEMANDE = { url: 'https://fdxqmmudhhofvtuxntqu.supabase.co/rest/v1/rpc/korpo_demande_site', cle: 'sb_publishable_3O9kZKQw37CbTWvqM__9Rw_EneiNPpo' };
 var ouvertLe = Date.now(), envoi = false;
@@ -53,6 +66,7 @@ formulaire.addEventListener('submit', function (e) {
   var numero = v.telephone.value, message = 'Meilleur moment : ' + v.moment.value + '.' + (calcul ? '\n' + calcul.note : '');
   demander(v, v.interet.value, message)
     .then(function (r) {
+      if (r.ok) noter('demande-envoyee');
       if (r.ok) form.reset();
       retour.textContent = r.ok ? 'Merci ! Votre demande est reçue. On vous rappelle au ' + numero + '.' : r.message;
     })
@@ -101,7 +115,7 @@ if (document.getElementById('debloquer')) (function () {
     var bouton = form.querySelector('[type="submit"]');
     enCours = bouton.disabled = true; retour.textContent = 'Un instant…';
     demander(form.elements, 'trousse', guide ? 'Guide débloqué : ' + guide + '.' : 'Trousse débloquée : ' + TROUSSES[voulue][0] + '.')
-      .then(function (r) { if (r.ok) { form.reset(); ouvrirTout(); memoire.garder('trousses', true); if (guide) { fenetre.close(); document.querySelector('.suite').focus(); } else prete.focus(); } else retour.textContent = r.message; })
+      .then(function (r) { if (r.ok) { noter('trousse-envoyee'); form.reset(); ouvrirTout(); memoire.garder('trousses', true); if (guide) { fenetre.close(); document.querySelector('.suite').focus(); } else prete.focus(); } else retour.textContent = r.message; })
       .catch(function () { retour.textContent = 'La demande n’a pas pu partir. Réessayez, ou écrivez-nous à info@korposolutions.com.'; })
       .then(function () { enCours = bouton.disabled = false; });
   });
@@ -151,7 +165,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=27').then(function (m) {
+    import('./maison.js?v=28').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
       // Une touche ouvre la description du service, une deuxième la referme
       function choisir(metier) {
@@ -172,7 +186,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=27').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=28').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });
