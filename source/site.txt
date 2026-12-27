@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/partage.png">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=42">
+<link rel="stylesheet" href="style.css?v=44">
 </head>
 <body>
 <header><div class="large">
@@ -615,7 +615,7 @@
       <p class="intro">La formation en ligne pour les entrepreneurs en construction, en segments vidéo.</p>
       <div class="actions"><a class="bouton grand" href="#en-ligne" data-ancre="acheter">Acheter la formation</a><a class="lien" href="#en-ligne" data-ancre="rappel">J’aimerais qu’on me rappelle</a></div>
     </div>
-    <div class="video-floue" role="img" aria-label="Aperçu flouté d’une vidéo de la formation, verrouillée"><img src="img/olivier.jpg" width="828" height="900" alt=""><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="commandes" aria-hidden="true"><i></i><b><u></u></b></span></div>
+    <div class="video-floue" role="img" aria-label="Aperçu flouté d’une vidéo de la formation, verrouillée"><img src="img/video-formation.jpg" width="960" height="540" alt=""><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="commandes" aria-hidden="true"><i></i><b><u></u></b></span></div>
 
     <section class="f-bloc">
       <h2>Quatre moments où la vente se perd</h2>
@@ -1005,6 +1005,6 @@
   <p class="pied-fin"><span>© Korpo Solutions</span><a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=42"></script>
+<script src="site.js?v=44"></script>
 </body>
 </html>
