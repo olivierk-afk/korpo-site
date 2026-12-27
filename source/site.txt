@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/partage.png">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=33">
 </head>
 <body>
 <header><div class="large">
@@ -280,7 +280,7 @@
       <div>
         <h1>Le client dit que c’est trop cher. Vous répondez quoi ?</h1>
         <p class="intro">C’est ce qu’on travaille en formation : la visite, le prix, les objections et les relances. Touchez une phrase pour voir ce qu’on répondrait.</p>
-        <div class="actions"><a class="bouton" href="#contact" data-sujet="formation">Parler de mes objections</a><button class="lien" type="button" data-voir="trousses">Voir les trousses gratuites</button></div>
+        <div class="actions"><a class="bouton" href="#contact" data-sujet="formation">Réserver ma formation</a><button class="lien" type="button" data-voir="trousses">Voir les trousses gratuites</button></div>
       </div>
       <div class="objections">
         <details open><summary>« C’est trop cher. »</summary><p>« Je comprends. Regardons ce qui est inclus. »</p><p class="ensuite">Puis demandez : « Vous comparez avec quoi ? »</p></details>
@@ -290,18 +290,30 @@
       </div>
     </div>
     <section>
-      <h2>En personne ou en ligne</h2>
-      <div class="deux-prix" style="margin-bottom:20px">
-        <article><h3>En personne</h3><p style="margin:8px 0 0">Des séances de 1 à 3 heures, avec vos produits et vos vraies soumissions.</p></article>
-        <article><h3>En ligne</h3><p style="margin:8px 0 0">La formation découpée en segments vidéo.</p></article>
-      </div>
-      <h3 style="margin:28px 0 14px">Trois formats, selon qui doit apprendre</h3>
+      <h2>Ce qu’on travaille</h2>
+      <ul class="inclus">
+        <li><b>La visite</b>Quoi demander et quoi regarder chez le client.</li>
+        <li><b>Le prix</b>Comment le présenter sans le baisser tout de suite.</li>
+        <li><b>Les objections</b>« C’est trop cher », « Je vais y penser » et les autres.</li>
+        <li><b>Les relances</b>Quand rappeler et quoi écrire.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Choisissez votre format</h2>
+      <p class="sous">En personne, en séances de 1 à 3 heures, ou en ligne, en segments vidéo.</p>
       <div class="trois-prix">
-        <article><h2 style="display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:19px">Un à un <span style="background:var(--or);border-radius:6px;padding:4px 10px;font-size:22px;white-space:nowrap">495 $</span></h2><p style="margin-top:8px">Un vendeur ou un propriétaire. On regarde ses rencontres, ce qui bloque et quoi changer.</p></article>
-        <article><h2 style="display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:19px">Avec votre équipe <span style="background:var(--or);border-radius:6px;padding:4px 10px;font-size:22px;white-space:nowrap">1 995 $</span></h2><p style="margin-top:8px">Tout le monde apprend la même méthode, avec vos produits, vos prix et vos vraies soumissions.</p></article>
-        <article><h2 style="display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:19px">Pour l’entreprise <span style="background:var(--or);border-radius:6px;padding:4px 10px;font-size:22px;white-space:nowrap">Sur mesure</span></h2><p style="margin-top:8px">On regarde comment vous vendez aujourd’hui, puis on structure votre processus de vente.</p></article>
+        <article><h2>Un à un</h2><p class="montant"><strong>495 $</strong> plus taxes</p><p>Un vendeur ou un propriétaire. On regarde ses rencontres, ce qui bloque et quoi changer.</p><a class="bouton" href="#contact" data-sujet="formation">Réserver ma formation</a></article>
+        <article><h2>Avec votre équipe</h2><p class="montant"><strong>1 995 $</strong> plus taxes</p><p>Tout le monde apprend la même méthode, avec vos produits, vos prix et vos vraies soumissions.</p><a class="bouton" href="#contact" data-sujet="formation">Réserver ma formation</a></article>
+        <article><h2>Pour l’entreprise</h2><p class="montant"><strong>Sur mesure</strong> selon le travail à faire</p><p>On regarde comment vous vendez aujourd’hui, puis on structure votre processus de vente.</p><a class="bouton" href="#contact" data-sujet="formation">Demander mon prix</a></article>
       </div>
-      <p class="note">Prix plus taxes. <a href="#p-formation">Voir les prix</a></p>
+    </section>
+    <section>
+      <h2>Comment ça se passe</h2>
+      <ol class="suite courte">
+        <li><h3>Vous réservez un appel</h3><p>Une vingtaine de minutes, sans frais, pour voir comment vous vendez aujourd’hui.</p></li>
+        <li><h3>On choisit le format</h3><p>Un à un, avec votre équipe ou pour l’entreprise, en personne ou en ligne.</p></li>
+        <li><h3>Vous apprenez la méthode</h3><p>La visite, le prix, les objections et les relances.</p></li>
+      </ol>
     </section>
     <section>
       <h2>Ce que vos soumissions perdues vous coûtent</h2>
@@ -317,7 +329,7 @@
       </div>
       <p class="note">C’est une estimation, pas une promesse.</p>
     </section>
-    <section id="trousses">
+    <section id="trousses" class="petites">
       <h2>Trousses et guides gratuits</h2>
       <p class="sous">Trois trousses à imprimer et trois guides à lire. Laissez vos coordonnées une seule fois pour tout ouvrir.</p>
       <div class="trousses">
@@ -905,6 +917,6 @@
   <p class="pied-fin"><span>© Korpo Solutions</span><a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=32"></script>
+<script src="site.js?v=33"></script>
 </body>
 </html>
