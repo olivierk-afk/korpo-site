@@ -324,3 +324,10 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 /* Formation : les trousses gratuites passent après l'offre, en plus petit */
 .petites .apercu{max-width:190px}
 @media(max-width:920px){.petites .apercu{display:none}.petites .trousses{gap:30px}}
+/* Page Formation */
+.f-photo{max-width:420px;justify-self:center;border:0;background:var(--or);border-radius:10px}
+.f-bloc{background:var(--noir);color:#fff;border-radius:10px;padding:40px}.f-bloc h2{color:#fff;margin-top:0}
+.f-quatre,.f-etapes{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:20px}
+.f-quatre{grid-template-columns:repeat(4,1fr)}.f-quatre li{border-top:4px solid var(--or);padding-top:16px}.f-quatre b{display:block;font-size:22px;color:var(--or)}.f-quatre p{color:#d2d0ca;margin-top:8px;font-size:17px}
+.f-etapes{grid-template-columns:repeat(3,1fr);counter-reset:f}.f-etapes li{counter-increment:f;background:var(--or);border-radius:10px;padding:24px}.f-etapes li::before{content:counter(f);display:block;font-size:52px;font-weight:700;line-height:1;margin-bottom:12px}.f-etapes b{display:block;font-size:21px}.f-etapes p{margin-top:6px;font-size:17px;color:var(--noir)}
+@media(max-width:920px){.f-quatre{grid-template-columns:1fr 1fr}.f-etapes{grid-template-columns:1fr;gap:12px}.f-bloc{padding:28px 20px}.f-photo{max-width:300px}}
