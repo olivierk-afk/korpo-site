@@ -568,7 +568,7 @@
     <section><div class="garantie seule"><strong>Première visite en 14 jours, sinon votre premier mois de frais de gestion est gratuit.</strong><p>Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter. Un report demandé par vous ou par votre client ne compte pas.</p></div></section>
     <section class="cote-a-cote">
       <img class="capture" src="img/olivier.jpg" width="828" height="900" loading="lazy" alt="Olivier Kropodra, fondateur de Korpo Solutions">
-      <div><h2>Plus de 25 M$ de ventes conclues dans les 5 dernières années</h2><p>Chaque vente a une date, un client et un montant. Nos partenaires reçoivent le relevé des leurs.</p><p style="margin-top:22px"><a class="bouton" href="#contact" data-sujet="representants">Demander mon prix</a> <a class="lien" href="#resultats">Voir nos résultats</a></p></div>
+      <div><h2>Plus de 25 M$ de ventes conclues dans les 5 dernières années</h2><p>Chaque vente a une date, un client et un montant. Nos partenaires reçoivent le relevé des leurs.</p><p class="actions" style="margin-top:22px"><a class="bouton" href="#contact" data-sujet="representants">Demander mon prix</a> <a class="lien" href="#resultats">Voir nos résultats</a></p></div>
     </section>
     <section>
       <h2>Ce que nos clients disent</h2>
@@ -608,7 +608,7 @@
         <li><b>Les relances</b>Quand rappeler et quoi écrire.</li>
       </ul>
     </section>
-    <section><div class="garantie seule"><strong>Arrêtez de baisser votre prix pour conclure</strong><p>La formation part de ce qui se passe vraiment chez le client : la visite, le prix, les objections et les relances.</p><p style="margin-top:18px"><a class="bouton" href="#contact" data-sujet="formation">Réserver ma formation</a> <a class="lien" href="#formation">Voir la formation au complet</a></p></div></section>
+    <section><div class="garantie seule"><strong>Arrêtez de baisser votre prix pour conclure</strong><p>La formation part de ce qui se passe vraiment chez le client : la visite, le prix, les objections et les relances.</p><p class="actions" style="margin-top:18px"><a class="bouton" href="#contact" data-sujet="formation">Réserver ma formation</a> <a class="lien" href="#formation">Voir la formation au complet</a></p></div></section>
     <section>
       <h2>Ce que nos clients disent</h2>
       <div class="avis">
@@ -691,7 +691,7 @@
     <section>
       <h2>Essayez-le avec vos propres chantiers</h2>
       <p class="sous">14 jours gratuits, sans carte. Vos données sont hébergées au Canada.</p>
-      <p><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a> <a class="lien" href="https://crm.korposolutions.com/tests/voir.html?visite" target="_blank" rel="noopener">Explorer la démonstration</a></p>
+      <p class="actions"><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a> <a class="lien" href="https://crm.korposolutions.com/tests/voir.html?visite" target="_blank" rel="noopener">Explorer la démonstration</a></p>
     </section>
     <section class="reponses">
       <h2>Avant de choisir</h2>
@@ -759,7 +759,7 @@
       <h1>On ne fait pas que parler de vente. On vend.</h1>
       <p class="intro">Korpo Solutions est une équipe de vente pour la construction. Nos représentants sont sur la route, chez vos clients, pour conclure vos ventes.</p>
       <p>Toiture, portes et fenêtres, climatisation, isolation d’entretoit, revêtement, rénovation : on connaît les soumissions faites le soir, les suivis qui attendent et les ventes qui se perdent. On est là pour aller les chercher.</p>
-      <p><a class="bouton" href="#contact">Réserver un appel</a> <a class="lien" href="#resultats">Voir nos résultats</a></p>
+      <p class="actions"><a class="bouton" href="#contact">Réserver un appel</a> <a class="lien" href="#resultats">Voir nos résultats</a></p>
       </div>
       <figure class="portrait cadre"><img src="img/olivier.jpg" width="828" height="900" loading="lazy" alt="Olivier Kropodra, fondateur de Korpo Solutions"></figure>
     </div>
@@ -808,7 +808,7 @@
       </ul>
       <img class="capture" src="img/crm-tableau.jpg" width="1600" height="1009" loading="lazy" style="margin-top:26px" alt="Tableau de bord du CRM Korpo, avec des données inventées.">
       <p class="note">Image avec des données inventées.</p>
-      <p><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a> <a class="lien" href="#crm">Voir Korpo CRM</a></p>
+      <p class="actions"><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a> <a class="lien" href="#crm">Voir Korpo CRM</a></p>
     </section>
     <section>
       <h2>Ce que nos clients disent</h2>
