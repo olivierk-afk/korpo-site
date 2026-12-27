@@ -566,6 +566,18 @@
       </ul>
     </section>
     <section><div class="garantie seule"><strong>Première visite en 14 jours, sinon votre premier mois de frais de gestion est gratuit.</strong><p>Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter. Un report demandé par vous ou par votre client ne compte pas.</p></div></section>
+    <section class="cote-a-cote">
+      <img class="capture" src="img/olivier.jpg" width="828" height="900" loading="lazy" alt="Olivier Kropodra, fondateur de Korpo Solutions">
+      <div><h2>Plus de 25 M$ de ventes conclues dans les 5 dernières années</h2><p>Chaque vente a une date, un client et un montant. Nos partenaires reçoivent le relevé des leurs.</p><p><a class="bouton" href="#contact" data-sujet="representants">Demander mon prix</a> <a class="lien" href="#resultats">Voir nos résultats</a></p></div>
+    </section>
+    <section>
+      <h2>Ce que nos clients disent</h2>
+      <div class="avis">
+        <figure><blockquote>« Depuis plus de 3 ans, Olivier et son équipe sont des partenaires incontournables pour notre entreprise de toiture plate. Grâce à leur professionnalisme et leur disponibilité, notre chiffre d’affaires a littéralement explosé. Olivier est le meilleur allié que nous pouvions espérer pour optimiser nos ventes dans ce secteur spécialisé. »</blockquote><figcaption><b>M. Côté</b>Toiture</figcaption></figure>
+        <figure><blockquote>« Grâce à son expérience de plus de 7 ans en vente, Olivier est un atout inestimable pour notre équipe. »</blockquote><figcaption><b>C. Tremblay</b>Automobile</figcaption></figure>
+        <figure><blockquote>« Grâce à leur aide, j’ai pu étendre mon entreprise à une vitesse impressionnante. »</blockquote><figcaption><b>T. Paquette</b>Marketing</figcaption></figure>
+      </div>
+    </section>
     <section class="reponses">
       <h2>Avant de choisir</h2>
       <details><summary>Est-ce que je paie un salaire ?</summary><p>Non. Vous payez une commission sur les ventes et des frais de gestion mensuels.</p></details>
@@ -596,6 +608,18 @@
         <li><b>Les relances</b>Quand rappeler et quoi écrire.</li>
       </ul>
       <p class="note"><a href="#formation">Voir la formation au complet</a></p>
+    </section>
+    <section class="cote-a-cote">
+      <img class="capture" src="img/olivier.jpg" width="828" height="900" loading="lazy" alt="Olivier Kropodra, fondateur de Korpo Solutions">
+      <div><h2>Plus de 25 M$ de ventes conclues dans les 5 dernières années</h2><p>La formation part de ce qui se passe vraiment chez le client : la visite, le prix, les objections et les relances.</p><p><a class="bouton" href="#contact" data-sujet="formation">Réserver ma formation</a> <a class="lien" href="#resultats">Voir nos résultats</a></p></div>
+    </section>
+    <section>
+      <h2>Ce que nos clients disent</h2>
+      <div class="avis">
+        <figure><blockquote>« Depuis plus de 3 ans, Olivier et son équipe sont des partenaires incontournables pour notre entreprise de toiture plate. Grâce à leur professionnalisme et leur disponibilité, notre chiffre d’affaires a littéralement explosé. Olivier est le meilleur allié que nous pouvions espérer pour optimiser nos ventes dans ce secteur spécialisé. »</blockquote><figcaption><b>M. Côté</b>Toiture</figcaption></figure>
+        <figure><blockquote>« Grâce à son expérience de plus de 7 ans en vente, Olivier est un atout inestimable pour notre équipe. »</blockquote><figcaption><b>C. Tremblay</b>Automobile</figcaption></figure>
+        <figure><blockquote>« Grâce à leur aide, j’ai pu étendre mon entreprise à une vitesse impressionnante. »</blockquote><figcaption><b>T. Paquette</b>Marketing</figcaption></figure>
+      </div>
     </section>
     <section class="reponses">
       <h2>Avant de choisir</h2>
@@ -655,6 +679,23 @@
         <div><h2>On peut installer le CRM pour vous</h2><p>On importe vos clients, on inscrit vos services et vos prix, puis on montre le CRM à votre équipe. C’est facultatif : un guide vous aide aussi à commencer seul.</p></div>
         <div><p class="montant"><strong>495 $</strong> une seule fois, plus taxes</p><a class="bouton noir" href="#contact" data-sujet="crm">Demander la mise en place</a></div>
       </div>
+    </section>
+    <section class="cote-a-cote large-droite">
+      <div><h2>Tout voir au même endroit</h2><p>Vos demandes, vos soumissions, vos chantiers et vos factures. Les images montrent des données inventées.</p></div>
+      <img class="capture" src="img/crm-tableau.jpg" width="1600" height="1009" loading="lazy" alt="Tableau de bord du CRM Korpo, avec des données inventées.">
+    </section>
+    <section class="cote-a-cote large-droite">
+      <div><h2>Votre profit, chantier par chantier</h2><p>La main-d’œuvre est calculée avec le vrai salaire de chaque employé et ses vraies heures.</p></div>
+      <img class="capture" src="img/crm-rentabilite.jpg" width="1600" height="950" loading="lazy" alt="Page Rentabilité du CRM, avec des données inventées.">
+    </section>
+    <section class="cote-a-cote large-droite">
+      <div><h2>Qui est où, et jusqu’à quand</h2><p>Une ligne par équipe et par sous-traitant, avec la météo et les congés de la construction.</p></div>
+      <img class="capture" src="img/crm-calendrier.jpg" width="1600" height="830" loading="lazy" alt="Calendrier d’une semaine dans le CRM, avec des données inventées.">
+    </section>
+    <section>
+      <h2>Essayez-le avec vos propres chantiers</h2>
+      <p class="sous">14 jours gratuits, sans carte. Vos données sont hébergées au Canada.</p>
+      <p><a class="bouton" href="https://crm.korposolutions.com/inscription.html" target="_blank" rel="noopener">Essayer 14 jours gratuits</a> <a class="lien" href="https://crm.korposolutions.com/tests/voir.html?visite" target="_blank" rel="noopener">Explorer la démonstration</a></p>
     </section>
     <section class="reponses">
       <h2>Avant de choisir</h2>
