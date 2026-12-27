@@ -4,20 +4,20 @@ use strict; use warnings; use utf8; local $/;
 my $site = 'https://korposolutions.com/';
 open my $f, '<:raw:utf8', 'source/site.txt' or die $!; my $h = <$f>; close $f;
 my %p = (
-  accueil => ['', 'Représentants des ventes en construction au Québec · Korpo Solutions', 'Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation.', 'olivier.jpg'],
-  representants => ['representants.html', 'Représentant des ventes en construction, sans l’embaucher · Korpo Solutions', 'Un représentant appelle vos demandes, visite vos clients, prépare les soumissions et fait les relances, au nom de votre entreprise de construction ou de rénovation.', 'olivier.jpg'],
-  formation => ['formation.html', 'Formation en vente pour entrepreneurs en construction · Korpo Solutions', 'Visite, prix, objections et relances : une formation en vente pour la construction. Calculez ce que vos soumissions perdues vous coûtent et débloquez une trousse gratuite.', 'trousse-visite.jpg'],
+  accueil => ['', 'Représentants des ventes en construction au Québec · Korpo', 'Des représentants qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation.', 'olivier.jpg'],
+  representants => ['representants.html', 'Représentant des ventes en construction · Korpo Solutions', 'Un représentant appelle vos demandes, visite vos clients, prépare les soumissions et fait les relances, au nom de votre entreprise de construction.', 'olivier.jpg'],
+  formation => ['formation.html', 'Formation en vente pour la construction · Korpo Solutions', 'Visite, prix, objections et relances : la formation en vente pour la construction. Calculez vos ventes perdues et débloquez une trousse gratuite.', 'trousse-visite.jpg'],
   crm => ['crm.html', 'CRM pour entrepreneurs en construction · Korpo Solutions', 'Clients, soumissions, équipes, heures, chantiers et factures au même endroit. Un CRM en français fait pour la construction, avec 14 jours d’essai gratuits.', 'crm-tableau.jpg'],
-  prix => ['prix.html', 'Prix : représentant, formation et CRM en construction · Korpo Solutions', 'Choisissez le service dont vous voulez voir le prix : représentant sur la route, formation en vente ou CRM pour la construction.', 'olivier.jpg'],
-  'p-representant' => ['prix-representant.html', 'Prix d’un représentant des ventes en construction · Korpo Solutions', 'À partir de 8 % des ventes et 395 $ de frais de gestion par mois, sans salaire à payer. Voyez ce qui est compris et la garantie de départ en 14 jours.', 'olivier.jpg'],
-  'p-formation' => ['prix-formation.html', 'Prix de la formation en vente pour la construction · Korpo Solutions', 'Formation en vente pour la construction : 495 $ un à un, 1 995 $ avec votre équipe, ou un programme sur mesure pour l’entreprise.', 'trousse-visite.jpg'],
-  'p-crm' => ['prix-crm.html', 'Prix du CRM pour entrepreneurs en construction · Korpo Solutions', 'Le CRM Korpo coûte de 149 $ à 599 $ par mois selon le nombre d’utilisateurs, employés de chantier gratuits. Par mois ou par année. 14 jours gratuits, sans carte.', 'crm-tableau.jpg'],
-  resultats => ['resultats.html', 'Résultats de vente en construction et témoignages · Korpo Solutions', 'Plus de 25 M$ de ventes conclues en 5 ans, dont 6,2 M$ en 2026, et les témoignages de nos clients.', 'olivier.jpg'],
+  prix => ['prix.html', 'Prix : représentant, formation et CRM · Korpo Solutions', 'Choisissez le service dont vous voulez voir le prix : représentant sur la route, formation en vente ou CRM pour la construction.', 'olivier.jpg'],
+  'p-representant' => ['prix-representant.html', 'Prix d’un représentant des ventes · Korpo Solutions', 'À partir de 8 % des ventes et 395 $ de frais de gestion par mois, sans salaire à payer. Voyez ce qui est compris et la garantie de départ en 14 jours.', 'olivier.jpg'],
+  'p-formation' => ['prix-formation.html', 'Prix de la formation en vente · Korpo Solutions', 'Formation en vente pour la construction : 495 $ un à un, 1 995 $ avec votre équipe, ou un programme sur mesure pour l’entreprise.', 'trousse-visite.jpg'],
+  'p-crm' => ['prix-crm.html', 'Prix du CRM pour entrepreneurs en construction · Korpo Solutions', 'Le CRM Korpo coûte de 149 $ à 599 $ par mois selon le nombre d’utilisateurs, employés de chantier gratuits. Mensuel ou annuel. 14 jours gratuits, sans carte.', 'crm-tableau.jpg'],
+  resultats => ['resultats.html', 'Résultats de vente et témoignages · Korpo Solutions', 'Plus de 25 M$ de ventes conclues en 5 ans, dont 6,2 M$ en 2026, et les témoignages de nos clients.', 'olivier.jpg'],
   apropos => ['a-propos.html', 'À propos de Korpo Solutions et de son fondateur', 'Korpo Solutions s’occupe de la vente pour des entreprises de construction et de rénovation. Voyez qui est derrière l’équipe.', 'olivier.jpg'],
   contact => ['contact.html', 'Réserver un appel de 20 minutes · Korpo Solutions', 'Trouvez où vous perdez des ventes, en 20 minutes au téléphone. Sans frais et sans engagement.', 'olivier.jpg'],
   'g-relances' => ['relancer-une-soumission.html', 'Relancer une soumission : quand et quoi écrire · Korpo Solutions', 'Un calendrier de relances sur 30 jours et trois messages à copier pour vos soumissions en construction.', 'trousse-suivi.jpg'],
   'g-cher' => ['client-trop-cher.html', '« C’est trop cher » : quoi répondre au client · Korpo Solutions', 'Quoi répondre à un client qui trouve votre soumission trop chère, et aux quatre autres objections fréquentes en construction.', 'trousse-visite.jpg'],
-  'g-vendeur' => ['embaucher-un-vendeur.html', 'Embaucher un vendeur ou un représentant externe ? · Korpo Solutions', 'Coût, formation, encadrement et contrôle : comment choisir entre un vendeur employé et un représentant externe en construction.', 'olivier.jpg'],
+  'g-vendeur' => ['embaucher-un-vendeur.html', 'Embaucher un vendeur ou un représentant ? · Korpo Solutions', 'Coût, formation, encadrement et contrôle : comment choisir entre un vendeur employé et un représentant externe en construction.', 'olivier.jpg'],
 );
 my %sujet = (map({ $_ => $_ } qw(representants formation crm)), 'p-representant' => 'representants', 'p-formation' => 'formation', 'p-crm' => 'crm');
 my ($avant, $milieu, $apres) = $h =~ m{^(.*?<main>\n)(.*?)(</main>.*)$}s or die 'main';
@@ -52,7 +52,7 @@ for my $n (sort keys %p) {
   }
   # Demandé par la direction : aucun numéro de téléphone sur le site
   die "numéro sur $n" if "$tete$corps$fin" =~ /href="tel:/;
-  $tete =~ s{(<link rel="stylesheet")}{<script src="intro.js?v=30"></script>\n$1} if $n eq 'accueil';
+  $tete =~ s{(<link rel="stylesheet")}{<script src="intro.js?v=31"></script>\n$1} if $n eq 'accueil';
   my $page = $tete . $corps . $fin;
   my $lien = sub { my ($avantH, $cible, $reste) = @_;
     my $s = $reste =~ s/ data-sujet="([^"]*)"// ? $1 : ($sujet{$n} || ''); my $ancre = $reste =~ s/ data-ancre="([^"]*)"// ? "#$1" : '';
