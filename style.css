@@ -334,6 +334,7 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 .retour-formation{margin-bottom:14px}
 /* Aperçu vidéo verrouillé, en attendant les vraies vidéos */
 .video-floue{position:relative;max-width:760px;aspect-ratio:16/9;margin:18px 0 34px;border-radius:10px;overflow:hidden;background:#1b1b1d}
-.scene-floue{position:absolute;inset:-30px;filter:blur(18px);background:linear-gradient(160deg,#4a474d,#1b1b1d 70%)}.scene-floue i{position:absolute;display:block;border-radius:50%}
-.scene-floue i:nth-child(1){width:22%;aspect-ratio:1;left:39%;top:18%;background:#caa489}.scene-floue i:nth-child(2){width:44%;height:55%;left:28%;top:53%;background:#2d2c33;border-radius:45% 45% 0 0}.scene-floue i:nth-child(3){width:30%;height:42%;right:6%;top:14%;background:var(--or);border-radius:12px;opacity:.75}
+.video-floue img{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;object-position:50% 22%;filter:blur(9px) brightness(.8)}
+.commandes{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:26px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75))}.commandes i{border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff}.commandes b{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}.commandes u{display:block;width:8%;height:100%;border-radius:3px;background:var(--or)}
+#en-ligne .trois-prix{grid-template-columns:minmax(0,420px)}
 .video-floue .verrou{top:50%}

@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/partage.png">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=41">
+<link rel="stylesheet" href="style.css?v=42">
 </head>
 <body>
 <header><div class="large">
@@ -615,25 +615,30 @@
       <p class="intro">La formation en ligne pour les entrepreneurs en construction, en segments vidéo.</p>
       <div class="actions"><a class="bouton grand" href="#en-ligne" data-ancre="acheter">Acheter la formation</a><a class="lien" href="#en-ligne" data-ancre="rappel">J’aimerais qu’on me rappelle</a></div>
     </div>
-    <div class="video-floue" role="img" aria-label="Aperçu flouté d’une vidéo de la formation, verrouillée"><div class="scene-floue"><i></i><i></i><i></i></div><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
-    <section>
-      <h2>Faite pour vous si</h2>
-      <ul class="inclus">
-        <li><b>Vous faites vos soumissions vous-même</b><p>Et vous n’avez jamais appris à vendre.</p></li>
-        <li><b>On vous demande souvent un rabais</b><p>Et vous finissez par baisser votre prix.</p></li>
-        <li><b>Vos soumissions restent sans réponse</b><p>Et vous ne savez pas quoi écrire.</p></li>
-        <li><b>Quelqu’un vend pour vous</b><p>Et vous voulez une méthode claire à lui montrer.</p></li>
-      </ul>
-    </section>
+    <div class="video-floue" role="img" aria-label="Aperçu flouté d’une vidéo de la formation, verrouillée"><img src="img/olivier.jpg" width="828" height="900" alt=""><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="commandes" aria-hidden="true"><i></i><b><u></u></b></span></div>
 
     <section class="f-bloc">
-      <h2>Ce que vous allez apprendre</h2>
+      <h2>Quatre moments où la vente se perd</h2>
       <ul class="f-quatre">
         <li><b>La visite</b><p>Quoi demander et quoi regarder chez le client.</p></li>
         <li><b>Le prix</b><p>Comment le présenter sans le baisser tout de suite.</p></li>
         <li><b>L’objection</b><p>Quoi répondre à « C’est trop cher » ou « Je vais y penser ».</p></li>
         <li><b>La relance</b><p>Quand rappeler et quoi écrire.</p></li>
       </ul>
+    </section>
+    <section>
+      <h2>Comment ça fonctionne</h2>
+      <ol class="f-etapes">
+        <li><b>Vous payez</b><p>En ligne, sans appel à réserver.</p></li>
+        <li><b>Vous recevez l’accès</b><p>Les segments vidéo de la formation.</p></li>
+        <li><b>Vous appliquez</b><p>La méthode sert dès votre prochaine soumission.</p></li>
+      </ol>
+    </section>
+    <section id="acheter">
+      <h2>En ligne</h2>
+      <p class="sous">En segments vidéo, à votre rythme.</p>
+      <div class="trois-prix"><article><h2>Formation en ligne</h2><p class="montant"><strong>495 $</strong> plus taxes</p><p>Une seule vente sauvée peut la rembourser.</p><button class="bouton grand" type="button" disabled>Acheter la formation, 495 $</button>
+      <p class="rassure">Le paiement en ligne ouvre bientôt. Prix plus taxes.</p></article></div>
     </section>
     <section>
       <h2>Le programme : 12 segments</h2>
@@ -647,15 +652,28 @@
     </section>
     <section><div class="garantie seule"><strong>Plus de 25 M$ de ventes conclues en 5 ans</strong><p>La méthode vient du terrain : des visites chez de vrais clients, de vraies soumissions et de vraies objections.</p><p style="margin-top:18px"><a class="lien" href="#resultats">Voir nos résultats</a></p></div></section>
     <section>
-      <h2>Comment ça fonctionne</h2>
-      <ol class="f-etapes">
-        <li><b>Vous payez</b><p>En ligne, sans appel à réserver.</p></li>
-        <li><b>Vous recevez l’accès</b><p>Les segments vidéo de la formation.</p></li>
-        <li><b>Vous appliquez</b><p>La méthode sert dès votre prochaine soumission.</p></li>
-      </ol>
+      <h2>Combien vous coûtent les « je vais y penser » ?</h2>
+      <p class="sous">Mettez vos chiffres. Ceux de départ sont un exemple.</p>
+      <div class="calcul" id="calcul">
+        <div class="calcul-champs">
+          <label><span>Soumissions perdues par mois <output>10</output></span><input type="range" aria-label="Soumissions perdues par mois" name="perdues" min="1" max="60" value="10"></label>
+          <label><span>Montant moyen <output>8 000 $</output></span><input type="range" aria-label="Montant moyen" name="montant" min="1000" max="50000" step="500" value="8000"></label>
+          <label><span>Votre marge <output>25 %</output></span><input type="range" aria-label="Votre marge" name="marge" min="5" max="60" value="25"></label>
+          <label><span>Part que vous pourriez récupérer <output>10 %</output></span><input type="range" aria-label="Part que vous pourriez récupérer" name="part" min="1" max="50" value="10"></label>
+        </div>
+        <div class="calcul-total" aria-live="polite"><span>Marge à aller chercher</span><strong id="calcul-mois">2 000 $</strong><span>par mois</span><b id="calcul-an">24 000 $ par année</b><a class="bouton" href="#en-ligne" data-ancre="acheter">Voir la formation en ligne</a></div>
+      </div>
+      <p class="note">C’est une estimation, pas une promesse.</p>
     </section>
-    <section id="acheter"><div class="garantie seule"><strong>La formation en ligne : 495 $</strong><p>Une seule vente sauvée peut la rembourser.</p><p style="margin-top:18px"><button class="bouton grand" type="button" disabled>Acheter la formation, 495 $</button>
-      <p class="rassure">Le paiement en ligne ouvre bientôt. Prix plus taxes.</p></p></div></section>
+    <section id="trousses">
+      <h2>Commencez gratuitement dès ce soir</h2>
+      <p class="sous">Trois trousses à imprimer et trois guides à lire. Laissez vos coordonnées une seule fois pour tout ouvrir.</p>
+      <div class="trousses">
+        <div><div class="apercu"><img src="img/trousse-suivi.jpg" width="900" height="1165" loading="lazy" alt="Trousse Le suivi des soumissions : calendrier de relances du jour 0 au jour 30 et messages prêts à envoyer."><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div><h3>Le suivi des soumissions</h3><p>Le calendrier de relances, les messages prêts à envoyer et un tableau à remplir.</p><button class="bouton" type="button" data-trousse="suivi">Débloquer ma trousse</button><a class="lien" href="#g-relances" style="margin-top:8px">Guide : relancer une soumission</a></div>
+        <div><div class="apercu"><img src="img/trousse-visite.jpg" width="900" height="1165" loading="lazy" alt="Trousse De la visite au dépôt : aide-mémoire de la rencontre et réponses aux objections."><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div><h3>De la visite au dépôt</h3><p>L’aide-mémoire de la rencontre, les réponses aux objections et les textes de relance.</p><button class="bouton" type="button" data-trousse="visite">Débloquer ma trousse</button><a class="lien" href="#g-cher" style="margin-top:8px">Guide : répondre à « C’est trop cher »</a></div>
+        <div><div class="apercu"><img src="img/trousse-route.jpg" width="900" height="1165" loading="lazy" alt="Trousse Des ventes sur la route : liste de vérification de la visite et modèle de soumission claire."><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div><h3>Des ventes sur la route</h3><p>La liste de vérification, le modèle de soumission claire et le coût des ventes perdues.</p><button class="bouton" type="button" data-trousse="route">Débloquer ma trousse</button><a class="lien" href="#g-vendeur" style="margin-top:8px">Guide : vendeur ou représentant ?</a></div>
+      </div>
+    </section>
     <section>
       <h2>Vos questions</h2>
       <details><summary>Est-ce que je dois réserver un appel ?</summary><p>Non. Vous pouvez demander un rappel si vous le souhaitez.</p></details>
@@ -987,6 +1005,6 @@
   <p class="pied-fin"><span>© Korpo Solutions</span><a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=41"></script>
+<script src="site.js?v=42"></script>
 </body>
 </html>
