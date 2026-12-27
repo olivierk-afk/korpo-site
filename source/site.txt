@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/partage.png">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=48">
 </head>
 <body>
 <header><div class="large">
@@ -639,6 +639,8 @@
       <div class="trois-prix"><article><h2>Formation en ligne</h2><p class="montant"><strong>495 $</strong> plus taxes</p><p>Une seule vente sauvée peut la rembourser.</p><button class="bouton grand" type="button" disabled>Acheter la formation, 495 $</button>
       <p class="rassure">Le paiement en ligne ouvre bientôt. Prix plus taxes.</p></article></div>
     </section>
+    <section><div class="garantie seule"><strong>Une soumission signée, ou on vous rembourse</strong><p>Suivez la formation et appliquez la méthode. Si vous ne signez aucun contrat dans les 90 jours, on vous rembourse vos 495 $ et les taxes.</p>
+      <details><summary>Les conditions</summary><ul><li>Avoir regardé tous les segments.</li><li>Avoir envoyé au moins 10 soumissions pendant les 90 jours suivant l’achat, et nous en fournir la liste.</li><li>Demander le remboursement dans les 15 jours après ces 90 jours.</li></ul></details></div></section>
     <section>
       <h2>Le programme : 12 segments</h2>
       <p class="sous">Courts, pour en écouter un avant votre prochaine visite.</p>
@@ -674,6 +676,7 @@
     </section>
     <section>
       <h2>Vos questions</h2>
+      <details><summary>Et si ça ne fonctionne pas pour moi ?</summary><p>Si vous ne signez aucun contrat dans les 90 jours, on vous rembourse, selon les conditions de la garantie ci-dessus.</p></details>
       <details><summary>Est-ce que je dois réserver un appel ?</summary><p>Non. Vous pouvez demander un rappel si vous le souhaitez.</p></details>
       <details><summary>Sous quelle forme est la formation ?</summary><p>En segments vidéo.</p></details>
       <details><summary>Et si je préfère être accompagné en personne ?</summary><p>La formation un à un est à 995 $ et la formation avec votre équipe à 1 995 $, plus taxes. <a href="#p-formation">Voir les prix</a></p></details>
@@ -1003,6 +1006,6 @@
   <p class="pied-fin"><span>© Korpo Solutions</span><a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=46"></script>
+<script src="site.js?v=48"></script>
 </body>
 </html>
