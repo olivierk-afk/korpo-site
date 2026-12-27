@@ -79,7 +79,7 @@ const SCENES = [
     <div class="f-bord"><div class="f-cases"><p data-a=".2"><small>Clients à suivre</small><b>6</b></p><p data-a=".4"><small>En soumission</small><b>55 k$</b></p><p data-a=".6"><small>Chantiers en cours</small><b>3</b></p><p data-a=".8"><small>À recevoir</small><b>73 k$</b></p></div>
       <div class="f-objectif"><small>Ventes du mois</small><b><span data-compte="0 51150 .600 2.400" data-format="argent"></span></b><u><s data-large="68" data-a=".700"></s></u><span>68 % de votre objectif de 75 000 $</span></div></div>` }
 ];
-const DUREE = SCENES.reduce((s, x) => s + x.duree, 0);
+const DUREE = Math.round(SCENES.reduce((s, x) => s + x.duree, 0));
 const FORMATS = {
   entier: n => String(Math.round(n)),
   argent: n => Math.round(n).toLocaleString('fr-CA') + ' $',
