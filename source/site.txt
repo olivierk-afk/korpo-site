@@ -711,18 +711,10 @@
     </div>
     <p class="annee"><b>6,2 M$</b><span>de ventes en 2026</span></p>
     <div class="graphique" role="group" aria-label="Moyenne cumulée des ventes, de janvier à décembre 2026">
-      <div class="barre montre" tabindex="0" aria-label="Janv. : 0,5 M$"><b>0,5 M$</b><i style="--v:0.0833"></i><span>Janv.</span></div>
-      <div class="barre" tabindex="0" aria-label="Févr. : 1,0 M$"><b>1,0 M$</b><i style="--v:0.1667"></i><span>Févr.</span></div>
-      <div class="barre" tabindex="0" aria-label="Mars : 1,6 M$"><b>1,6 M$</b><i style="--v:0.2500"></i><span>Mars</span></div>
-      <div class="barre" tabindex="0" aria-label="Avr. : 2,1 M$"><b>2,1 M$</b><i style="--v:0.3333"></i><span>Avr.</span></div>
-      <div class="barre" tabindex="0" aria-label="Mai : 2,6 M$"><b>2,6 M$</b><i style="--v:0.4167"></i><span>Mai</span></div>
-      <div class="barre montre" tabindex="0" aria-label="Juin : 3,1 M$"><b>3,1 M$</b><i style="--v:0.5000"></i><span>Juin</span></div>
-      <div class="barre" tabindex="0" aria-label="Juill. : 3,6 M$"><b>3,6 M$</b><i style="--v:0.5833"></i><span>Juill.</span></div>
-      <div class="barre" tabindex="0" aria-label="Août : 4,1 M$"><b>4,1 M$</b><i style="--v:0.6667"></i><span>Août</span></div>
-      <div class="barre" tabindex="0" aria-label="Sept. : 4,7 M$"><b>4,7 M$</b><i style="--v:0.7500"></i><span>Sept.</span></div>
-      <div class="barre" tabindex="0" aria-label="Oct. : 5,2 M$"><b>5,2 M$</b><i style="--v:0.8333"></i><span>Oct.</span></div>
-      <div class="barre" tabindex="0" aria-label="Nov. : 5,7 M$"><b>5,7 M$</b><i style="--v:0.9167"></i><span>Nov.</span></div>
-      <div class="barre montre" tabindex="0" aria-label="Déc. : 6,2 M$"><b>6,2 M$</b><i style="--v:1.0000"></i><span>Déc.</span></div>
+      <div class="barre montre" tabindex="0" aria-label="Fin mars : 1,6 M$"><b>1,6 M$</b><i style="--v:0.25"></i><span>Mars</span></div>
+      <div class="barre montre" tabindex="0" aria-label="Fin juin : 3,1 M$"><b>3,1 M$</b><i style="--v:0.5"></i><span>Juin</span></div>
+      <div class="barre montre" tabindex="0" aria-label="Fin sept. : 4,7 M$"><b>4,7 M$</b><i style="--v:0.75"></i><span>Sept.</span></div>
+      <div class="barre montre" tabindex="0" aria-label="Fin déc. : 6,2 M$"><b>6,2 M$</b><i style="--v:1.0"></i><span>Déc.</span></div>
     </div>
     <p class="note">Moyenne cumulée : 6,2 M$ répartis également sur 12 mois, soit environ 517 000 $ par mois. Ce ne sont pas les ventes réelles de chaque mois.</p>
     <section>
@@ -731,7 +723,7 @@
       <div class="cas">
         <div><p><b>Chiffre d’affaires triplé en 12 mois.</b> Un partenaire est passé de 600 k$ à 1,8 M$.</p><div class="avant"><span>Avant</span><i style="width:33.3%"></i><b>600 k$</b><span>12 mois après</span><i style="width:100%"></i><b>1,8 M$</b></div></div>
         <div><p><b>Plus que doublé en 6 mois.</b> Un autre partenaire est passé de 350 k$ à 721 k$.</p><div class="avant"><span>Avant</span><i style="width:48.5%"></i><b>350 k$</b><span>6 mois après</span><i style="width:100%"></i><b>721 k$</b></div></div>
-        <div><p><b>+67 000 $ de plus par mois.</b> Chez un troisième, le représentant interne vend 160 k$ par mois en moyenne. Le nôtre : 227 k$.</p><div class="avant"><span>Interne</span><i style="width:70.5%"></i><b>160 k$</b><span>Korpo</span><i style="width:100%"></i><b>227 k$</b></div></div>
+        <div><p><b>67 000 $ de plus par mois.</b> Chez un troisième, notre représentant vend 227 k$ par mois, contre 160 k$ pour l’interne.</p><div class="avant"><span>Interne</span><i style="width:70.5%"></i><b>160 k$</b><span>Korpo</span><i style="width:100%"></i><b>227 k$</b></div></div>
       </div>
       <p class="note">On ne peut pas vous garantir les mêmes résultats : ça dépend de vos prix, de votre secteur et de ce que vous pouvez livrer.</p>
     </section>
