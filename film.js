@@ -20,14 +20,24 @@ const carte = (nom, travail, prix) => `<div class="f-carte"><b>${nom}</b><small>
 
 // duree en secondes, menu = page allumée dans le menu, dit = sous-titres [à partir de, texte]
 const SCENES = [
-  { duree: 3.4, plein: 1, dit: [], html: `<div class="f-titre"><small>CRM Korpo</small><b>Un client, du premier appel au dernier paiement</b></div>` },
+  { duree: 2.6, base: 3.4, plein: 1, dit: [], html: `<div class="f-titre"><small>CRM Korpo</small><b>Un client, du premier appel au dernier paiement</b></div>` },
 
-  { duree: 7, menu: 1, dit: [[0, 'Une demande arrive : elle se place dans « Nouveau »'], [3.2, 'Après l’appel, glissez-la à l’étape suivante']], html: `${tete('Pipeline', '+ Nouveau lead')}
+  { duree: 5, base: 7, menu: 1, dit: [[0, 'Une demande arrive : elle se place dans « Nouveau »'], [3.2, 'Après l’appel, glissez-la à l’étape suivante']], html: `${tete('Pipeline', '+ Nouveau lead')}
     <div class="f-colonnes"><div><h6>Nouveau</h6></div><div><h6>Rendez-vous</h6>${carte('Marc Exemple', 'Isolation', '6 200 $')}</div><div><h6>Soumission</h6>${carte('Sophie Exemple', 'Revêtement', '14 500 $')}</div>
       <div class="f-carte f-julie" data-a=".7" data-pas="0:0 4.300:1" data-c="3.900"><b>Julie Exemple</b><small>Toiture · Laval</small><i data-z="4.500">Appeler aujourd’hui</i><i class="vert" data-a="4.500">Visite jeudi, 9 h</i></div></div>
     <div class="f-toast" data-a="1.100" data-z="3">Nouvelle demande : Julie Exemple</div>` },
 
-  { duree: 7.6, menu: 2, dit: [[0, 'Montez la soumission et choisissez l’équipe'], [3.4, 'Le vrai coût de vos employés donne votre marge']], html: `${tete('Soumission nº 1001')}
+  { duree: 5, menu: 1, dit: [[0, 'Les relances sont déjà écrites : courriels et textos']], html: `${tete('Relances')}
+    <div class="f-extra"><small>Marc Exemple</small><b>Suivi de soumission</b><p><span>Courriel prêt à envoyer</span><strong>6 200 $</strong></p><ol><li data-a=".6">Jour 1 · premier contact</li><li data-a="1.500">Jour 6 · petit suivi</li><li data-a="2.400">Jour 11 · êtes-vous là ?</li></ol></div>
+    <div class="f-toast" data-a="3.300">Courriel envoyé à Marc Exemple</div>` },
+
+  { duree: 4.4, menu: 4, dit: [[0, 'Vos rendez-vous, avec l’heure de début et de fin']], html: `${tete('Rendez-vous', '+ Rendez-vous')}
+    <div class="f-facture"><div class="f-papier"><b>Jeudi</b>
+      <p data-a=".3"><span>Julie Exemple · toiture</span><b>9 h à 10 h</b></p><p data-a=".9"><span>Marc Exemple · isolation</span><b>13 h à 14 h</b></p><p data-a="1.500"><span>Sophie Exemple · revêtement</span><b>16 h à 17 h</b></p></div></div>
+    <div class="f-toast" data-a="2.400">Texto de confirmation prêt à envoyer</div>` },
+
+  { duree: 7, base: 7.6, menu: 2, dit: [[0, 'Montez la soumission et choisissez l’équipe'], [3.4, 'Le vrai coût de vos employés donne votre marge']], html: `${tete('Soumission nº 1001')}
+    <div class="f-toast" data-a=".2" data-z="2.400">4 styles de soumission au choix</div>
     <div class="f-deux"><div class="f-papier"><b>Julie Exemple</b><small>Toiture, 18 carrés</small>
       <p data-a=".5"><span>Bardeaux et membrane</span><b>4 700 $</b></p><p data-a="1"><span>Main-d’œuvre</span><b>3 200 $</b></p><p data-a="1.500"><span>Conteneur</span><b>500 $</b></p>
       <p class="taxe" data-a="2"><span>TPS et TVQ</span><b>1 257,90 $</b></p><p class="total" data-a="2"><span>Total</span><b>9 657,90 $</b></p></div>
@@ -35,36 +45,37 @@ const SCENES = [
       <p data-a="3.500"><span>3 jours, 72 h</span><b>2 520 $</b></p><p data-a="3.900"><span>Matériaux et conteneur</span><b>2 840 $</b></p>
       <div class="f-marge" data-a="4.500"><span>Votre marge</span><b><span data-compte="0 36 4.500 5.700"></span> %</b><u><s data-large="36" data-a="4.600"></s></u></div></div></div>` },
 
-  { duree: 7.4, plein: 2, dit: [[0, 'Le client signe sur place ou de son téléphone'], [3.6, 'La demande de dépôt est déjà écrite : envoyez-la par texto']], html: `<div class="f-tels"><div class="f-tel"><b>Votre soumission</b><p><span>Total</span><strong>9 657,90 $</strong></p><p><span>Dépôt de 20 %</span><strong>1 931,58 $</strong></p>
+  { duree: 6.6, base: 7.4, plein: 2, dit: [[0, 'Le client signe sur place ou de son téléphone'], [3.6, 'La demande de dépôt est déjà écrite : envoyez-la par texto']], html: `<div class="f-tels"><div class="f-tel"><b>Votre soumission</b><p><span>Total</span><strong>9 657,90 $</strong></p><p><span>Dépôt de 20 %</span><strong>1 931,58 $</strong></p>
       <div class="f-signe"><svg viewBox="0 0 200 60" fill="none" stroke="#1b1b1d" stroke-width="3" stroke-linecap="round"><path pathLength="1" data-a=".8" d="M14 42c14-34 26-38 26-20 0 14-14 26-20 18 8-10 26-14 34-16-4 10-2 14 4 10s8-10 12-10-4 14 4 12 8-14 14-12-4 14 6 12c14-4 18-20 32-18-10 2-14 16-4 16s14-12 20-14c0 8 2 12 10 10 10-3 16-8 32-10"/></svg></div>
       <button type="button" tabindex="-1" data-c="2.500"><span data-z="2.700">Signer et accepter</span><span class="ok" data-a="2.700">Signée ✓</span></button></div>
       <div class="f-tel f-textos"><b>Messages</b><div class="f-bulle" data-a="3.800">Bonjour Julie, merci ! Le dépôt est de 1 931,58 $, par virement Interac. Inscrivez le nº 1001 dans le message.</div><div class="f-bulle moi" data-a="5.200">C’est envoyé !</div><div class="f-recu" data-a="6">Dépôt reçu ✓ 1 931,58 $</div></div></div>` },
 
-  { duree: 6, menu: 4, dit: [[0, 'Vente signée : placez le chantier au calendrier'], [3, 'Équipes, sous-traitants, météo et congés sur la même page']], html: `${tete('Calendrier', '+ À l’horaire')}
+  { duree: 4.8, base: 6, menu: 4, dit: [[0, 'Vente signée : placez le chantier au calendrier'], [3, 'Équipes, sous-traitants, météo et congés sur la même page']], html: `${tete('Calendrier', '+ À l’horaire')}
     <div class="f-cal"><div class="f-jours"><span></span><b>Lun<small>☀ 19°</small></b><b>Mar<small>☀ 21°</small></b><b>Mer<small>☁ 18°</small></b><b>Jeu<small>☂ 14°</small></b><b>Ven<small>☀ 17°</small></b></div>
       <div class="f-rang"><span><i style="background:#2f7fe0"></i>Équipe Nord</span></div><div class="f-rang"><span><i style="background:#ee7030"></i>Équipe Sud</span><u style="--d:0;--n:4" class="orange">Duplex Démo</u></div><div class="f-rang"><span><i style="background:#6a4fe0"></i>Électro Démo<small>Sous-traitant</small></span><u style="--d:3;--n:2" class="mauve">Panneau</u></div>
       <div class="f-pose" data-pas="0:0 2.200:1" data-c="1.500">Toiture Julie Exemple<small>3 jours, 3 personnes</small></div></div>` },
 
-  { duree: 6, menu: 5, dit: [[0, 'L’équipe pointe de son téléphone, même sans réseau'], [3, 'Vous voyez qui est où, et depuis quand']], html: `${tete('Carte des chantiers')}
+  { duree: 5, base: 6, menu: 5, dit: [[0, 'L’équipe pointe de son téléphone, même sans réseau'], [3, 'Vous voyez qui est où, et depuis quand']], html: `${tete('Carte des chantiers')}
     <div class="f-terrain"><div class="f-carte-ville"><svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice"><rect width="520" height="320" fill="#e4e8df"/><path d="M0 250c90-40 150 20 250-10s170-60 270-30v110H0z" fill="#bcd6e6"/><path d="M-10 70l540 60M120-10l-30 340M330-10l40 340M-10 190l540-40" stroke="#fff" stroke-width="13"/><path d="M220-10l10 340M-10 20l540 30" stroke="#fff" stroke-width="6"/></svg>
       <span class="f-rep" style="left:24%;top:36%;--c:#ee7030">Équipe Sud</span><span class="f-rep" data-a="2.300" style="left:62%;top:26%;--c:#2f7fe0">Équipe Nord</span>
       <div class="f-info" data-a="3.200"><b>Toiture Julie Exemple</b><small>3 personnes, jour 1 sur 3</small><strong>Depuis <span data-compte="0 134 3.300 5.300" data-format="heures"></span></strong></div></div>
       <div class="f-tel petit"><b>Bonjour Samuel</b><small>Toiture, Laval</small><button type="button" tabindex="-1" data-c="1.700"><span data-z="1.900">Commencer</span><span class="ok" data-a="1.900">Au travail ✓</span></button></div></div>` },
 
-  { duree: 5, menu: 3, dit: [[0, 'Un imprévu ? Le client approuve l’extra avant les travaux']], html: `${tete('Toiture Julie Exemple')}
+  { duree: 3.8, base: 5, menu: 3, dit: [[0, 'Un imprévu ? Le client approuve l’extra avant les travaux']], html: `${tete('Toiture Julie Exemple')}
     <div class="f-extra"><small>Extra nº 1</small><b>Contreplaqué à remplacer</b><p><span>3 feuilles, pose comprise</span><strong>285 $</strong></p><ol><li data-a=".9">Envoyé au client</li><li data-a="1.900">Ouvert</li><li data-a="2.900">Approuvé et signé</li></ol></div>
     <div class="f-toast" data-a="3.100">Extra accepté : ajouté à la facture</div>` },
 
-  { duree: 6, menu: 7, dit: [[0, 'Les heures réelles mettent votre profit à jour'], [3.2, 'Vous savez quels chantiers rapportent']], html: `${tete('Rentabilité')}
+  { duree: 4.8, base: 6, menu: 7, dit: [[0, 'Les heures réelles mettent votre profit à jour'], [3.2, 'Vous savez quels chantiers rapportent']], html: `${tete('Rentabilité')}
     <div class="f-renta"><div class="f-profit"><small>Marge du chantier</small><b><span data-compte="0 3275 1.800 3.200" data-format="argent"></span></b><span>38 % du revenu, 36 % prévus</span></div>
       <div class="f-barres"><p><span>Revenu</span><u><s data-large="100" data-a=".3"></s></u><b>8 685 $</b></p><p><span>Main-d’œuvre, 70 h</span><u><s class="gris" data-large="28" data-a=".7"></s></u><b>2 450 $</b></p><p><span>Matériaux</span><u><s class="gris" data-large="30" data-a="1.100"></s></u><b>2 570 $</b></p><p><span>Conteneur</span><u><s class="gris" data-large="4.500" data-a="1.500"></s></u><b>390 $</b></p><p><span>Marge</span><u><s class="vert" data-large="38" data-a="1.900"></s></u><b>3 275 $</b></p></div></div>` },
 
-  { duree: 6.6, menu: 6, dit: [[0, 'Chantier fini : la facture se prépare toute seule'], [3, 'Extra ajouté, dépôt déjà déduit']], html: `${tete('Facture nº 3001')}
+  { duree: 5.4, base: 6.6, menu: 6, dit: [[0, 'Chantier fini : la facture se prépare toute seule'], [3, 'Extra ajouté, dépôt déjà déduit']], html: `${tete('Facture nº 3001')}
     <div class="f-facture"><div class="f-papier"><b>Julie Exemple</b>
       <p data-a=".4"><span>Travaux</span><b>8 400,00 $</b></p><p data-a=".8"><span>Extra : contreplaqué</span><b>285,00 $</b></p><p class="taxe" data-a="1.200"><span>TPS et TVQ</span><b>1 300,58 $</b></p><p class="moins" data-a="1.900"><span>Dépôt reçu</span><b>− 1 931,58 $</b></p><p class="total" data-a="2.500"><span>Reste à payer</span><b>8 054,00 $</b></p></div>
       <button type="button" class="f-envoi" tabindex="-1" data-c="3.900"><span data-z="4.100">Envoyer au client</span><span class="ok" data-a="4.100">Envoyée ✓</span></button><div class="f-tampon" data-a="5.100">Payée</div></div>` },
 
-  { duree: 4.6, menu: 0, dit: [[0, 'Et toute votre entreprise, d’un coup d’œil']], html: `${tete('Tableau de bord')}
+  { duree: 5.6, base: 4.6, menu: 0, dit: [[0, 'Et toute votre entreprise, d’un coup d’œil']], html: `${tete('Tableau de bord')}
+    <div class="f-toast" data-a="2.800">Alerte : soumission signée par Julie Exemple</div>
     <div class="f-bord"><div class="f-cases"><p data-a=".2"><small>Clients à suivre</small><b>6</b></p><p data-a=".4"><small>En soumission</small><b>55 k$</b></p><p data-a=".6"><small>Chantiers en cours</small><b>3</b></p><p data-a=".8"><small>À recevoir</small><b>73 k$</b></p></div>
       <div class="f-objectif"><small>Ventes du mois</small><b><span data-compte="0 51150 .600 2.400" data-format="argent"></span></b><u><s data-large="68" data-a=".700"></s></u><span>68 % de votre objectif de 75 000 $</span></div></div>` }
 ];
@@ -103,7 +114,7 @@ export function creer(racine) {
     return [(a.left - b.left + a.width * .62) / z, (a.top - b.top + a.height * .6) / z];
   }
   function dessiner() {
-    const ici = scenes.find(s => t < s.a) || scenes[scenes.length - 1], l = t - ici.de;
+    const ici = scenes.find(s => t < s.a) || scenes[scenes.length - 1], l = (t - ici.de) * ((ici.base || ici.duree) / ici.duree);
     scenes.forEach(s => s.el.classList.toggle('la', s === ici));
     ici.bouge.forEach(([e, a, z]) => e.classList.toggle('la', l >= a && l < z));
     ici.pas.forEach(([e, p]) => e.style.setProperty('--pas', p.filter(x => l >= x[0]).pop()[1]));
