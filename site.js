@@ -51,10 +51,17 @@ document.addEventListener('click', function (e) {
 // La demande arrive dans le Pipeline du portail. La clé est publique : elle permet seulement d'envoyer une demande.
 var DEMANDE = { url: 'https://fdxqmmudhhofvtuxntqu.supabase.co/rest/v1/rpc/korpo_demande_site', cle: 'sb_publishable_3O9kZKQw37CbTWvqM__9Rw_EneiNPpo' };
 var ouvertLe = Date.now(), envoi = false;
+// Arrivée par une publicité ou un lien Facebook : retenu le temps de l'onglet. L'identifiant fbclid n'est ni gardé ni envoyé.
+var PUB_FACEBOOK = (function () {
+  var q = new URLSearchParams(location.search), oui = q.get('utm_source') === 'facebook' || q.has('fbclid');
+  try { if (oui) sessionStorage.setItem('pub-facebook', '1'); oui = oui || sessionStorage.getItem('pub-facebook') === '1'; } catch (e) {}
+  return oui;
+})();
 function demander(v, interet, message) {
   return fetch(DEMANDE.url, { method: 'POST', headers: { apikey: DEMANDE.cle, 'Content-Type': 'application/json' }, body: JSON.stringify({ p: {
     nom: v.nom.value, entreprise: v.entreprise.value, interet: interet, telephone: v.telephone.value, courriel: v.courriel.value,
-    consentement: v.consentement.checked, site_web: v.site_web.value, message: message, duree: Date.now() - ouvertLe } }) })
+    consentement: v.consentement.checked, site_web: v.site_web.value, message: message, duree: Date.now() - ouvertLe,
+    provenance: PUB_FACEBOOK ? 'facebook' : undefined } }) })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
 }
 // Le service d'où vient le visiteur ajuste les phrases et le formulaire
@@ -175,7 +182,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=29').then(function (m) {
+    import('./maison.js?v=30').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
       // Une touche ouvre la description du service, une deuxième la referme
       function choisir(metier) {
@@ -196,7 +203,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=29').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=30').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });
