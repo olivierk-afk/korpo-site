@@ -30,7 +30,7 @@ for my $n (sort keys %p) {
   $tete =~ s{(<meta name="description" content=")[^"]*}{$1$desc};
   $tete =~ s{(og:title" content=")[^"]*}{$1$titre}; $tete =~ s{(og:description" content=")[^"]*}{$1$desc};
   $tete =~ s{(rel="canonical" href=")[^"]*}{$1$site$fichier}; $tete =~ s{(og:url" content=")[^"]*}{$1$site$fichier};
-  $tete =~ s{(og:image" content=")[^"]*}{$1${site}img/$image};
+  $tete =~ s{(og:image" content=")[^"]*}{$1${site}img/partage.png};
   my $menu = $n =~ /^p-/ ? 'prix' : $n;
   $tete =~ s{<a href="#$menu">}{<a href="#$menu" class="actif"${\($menu eq $n ? ' aria-current="page"' : '')}>};
   # Ce que Google lit : l'entreprise, le service ou le guide, le fil d'Ariane et les questions déjà affichées sur la page
