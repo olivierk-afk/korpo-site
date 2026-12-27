@@ -887,7 +887,8 @@
   <div class="pied">
     <div class="pied-korpo"><a class="marque" href="#accueil"><img src="img/logo.png" alt="">Korpo Solutions</a>
       <p>Représentants, formation et CRM pour les entrepreneurs en construction du Québec.</p>
-      <a class="pied-courriel" href="mailto:info@korposolutions.com">info@korposolutions.com</a></div>
+      <a class="pied-courriel" href="mailto:info@korposolutions.com">info@korposolutions.com</a>
+      <span style="display:flex;gap:18px"><a class="pied-courriel" href="https://www.facebook.com/profile.php?id=61597794105581" target="_blank" rel="noopener">Facebook</a><a class="pied-courriel" href="https://www.linkedin.com/company/korposolutions/" target="_blank" rel="noopener">LinkedIn</a></span></div>
     <nav aria-label="Services"><b>Services</b><a href="#representants">Représentants</a><a href="#formation">Formation en vente</a><a href="#crm">CRM</a><a href="#prix">Prix</a></nav>
     <nav aria-label="Guides gratuits"><b>Guides gratuits</b><a href="#g-relances">Relancer une soumission</a><a href="#g-cher">« C’est trop cher »</a><a href="#g-vendeur">Embaucher un vendeur</a><a href="#formation" data-ancre="guides">Toutes les trousses</a></nav>
     <nav aria-label="Korpo"><b>Korpo</b><a href="#resultats">Résultats</a><a href="#apropos">À propos</a><a href="#contact">Réserver un appel</a><a href="https://crm.korposolutions.com/">Connexion au CRM</a></nav>
