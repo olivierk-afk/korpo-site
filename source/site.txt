@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/partage.png">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 <header><div class="large">
@@ -609,6 +609,7 @@
 <div class="page" id="en-ligne">
   <div class="large">
     <div class="form-tete">
+      <p class="retour-formation"><a class="lien" href="#formation">← Retour à la formation</a></p>
       <h1>Apprenez à vendre sans baisser vos prix</h1>
       <p class="intro">La formation en ligne pour les entrepreneurs en construction, en segments vidéo.</p>
       <div class="actions"><a class="bouton grand" href="#en-ligne" data-ancre="acheter">Acheter la formation</a><a class="lien" href="#en-ligne" data-ancre="rappel">J’aimerais qu’on me rappelle</a></div>
@@ -984,6 +985,6 @@
   <p class="pied-fin"><span>© Korpo Solutions</span><a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=39"></script>
+<script src="site.js?v=40"></script>
 </body>
 </html>

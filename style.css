@@ -331,3 +331,4 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 #rappel-form{max-width:520px;margin-top:18px}#rappel-retour:empty{display:none}#en-ligne button:disabled{opacity:.6;cursor:default}
 #en-ligne .garantie .lien{color:#fff}#en-ligne main ul,#en-ligne details ul{margin-bottom:12px}#en-ligne details li{padding:4px 0}
 #en-ligne details ul{padding-left:24px}
+.retour-formation{margin-bottom:14px}
