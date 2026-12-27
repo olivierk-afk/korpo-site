@@ -773,10 +773,43 @@
       <div><dt>entrepreneurs nous ont choisis</dt><dd>15+</dd></div>
     </dl>
     <section>
+      <h2>Pourquoi Korpo existe</h2>
+      <p>Un bon entrepreneur sait faire une toiture, poser des fenêtres ou isoler un entretoit. Vendre, c’est un autre métier. Et il se fait souvent en dernier : le soir, fatigué, entre deux chantiers.</p>
+      <p>Pendant ce temps, des clients attendent leur soumission, d’autres ne sont jamais rappelés, et le travail part chez le concurrent qui a été le plus vite. Ce n’est pas la qualité de vos travaux qui fait défaut. C’est le temps de les vendre.</p>
+      <p>On s’occupe de ce bout-là. Vous restez sur vos chantiers, avec vos prix, vos équipes et vos décisions.</p>
+    </section>
+    <section>
+      <h2>Trois façons de vous aider</h2>
+      <ul class="inclus">
+        <li><b>On vend pour vous</b>Notre représentant se présente au nom de votre entreprise. Il appelle vos demandes, visite vos clients, présente la soumission, fait les relances et demande le dépôt. <a href="#representants">Le représentant</a></li>
+        <li><b>On vous montre à vendre</b>La visite, le prix, les objections et les relances, avec vos produits et vos vraies soumissions. <a href="#formation">La formation</a></li>
+        <li><b>On vous outille</b>Clients, soumissions, calendrier, heures, factures et rentabilité au même endroit, en français et fait pour la construction. <a href="#crm">Korpo CRM</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Notre façon de travailler</h2>
+      <ul class="inclus">
+        <li><b>Vos prix restent les vôtres</b>Vous gardez vos prix, vos marges et le choix des travaux.</li>
+        <li><b>Vous voyez chaque vente</b>Un relevé avec la date, le client et le montant, à comparer avec vos propres factures.</li>
+        <li><b>Payés pour vendre</b>Le représentant coûte une commission sur les ventes conclues et des frais de gestion. Aucun salaire à payer.</li>
+        <li><b>Pas de prison</b>L’entente n’a pas de durée fixe. Un préavis écrit de 30 jours suffit pour arrêter.</li>
+        <li><b>Pas de promesses en l’air</b>On ne garantit pas un chiffre de ventes : ça dépend de vos prix, de votre secteur et de ce que vous pouvez livrer.</li>
+        <li><b>Peu de places</b>Pas plus de 3 nouvelles entreprises en 2027, pour bien s’occuper de chacune.</li>
+      </ul>
+    </section>
+    <section>
       <h2>Notre CRM, on ne l’a pas imaginé dans un bureau</h2>
       <p>On n’est pas des gens qui ont bâti un logiciel puis cherché à qui le vendre. Des CRM, on en utilise depuis des années, un ou plusieurs, tous les jours.</p>
       <p>On a vu ce qui manquait. Au lieu de continuer à faire avec, on a créé le nôtre. <b>Et c’est celui qu’on utilise chaque jour.</b></p>
       <p><a class="lien" href="#crm">Voir Korpo CRM</a></p>
+    </section>
+    <section>
+      <h2>Ce que nos clients disent</h2>
+      <div class="avis">
+        <figure><blockquote>« Depuis plus de 3 ans, Olivier et son équipe sont des partenaires incontournables pour notre entreprise de toiture plate. Grâce à leur professionnalisme et leur disponibilité, notre chiffre d’affaires a littéralement explosé. Olivier est le meilleur allié que nous pouvions espérer pour optimiser nos ventes dans ce secteur spécialisé. »</blockquote><figcaption><b>M. Côté</b>Toiture</figcaption></figure>
+        <figure><blockquote>« Grâce à son expérience de plus de 7 ans en vente, Olivier est un atout inestimable pour notre équipe. »</blockquote><figcaption><b>C. Tremblay</b>Automobile</figcaption></figure>
+        <figure><blockquote>« Grâce à leur aide, j’ai pu étendre mon entreprise à une vitesse impressionnante. »</blockquote><figcaption><b>T. Paquette</b>Marketing</figcaption></figure>
+      </div>
     </section>
     <section>
       <blockquote>« Chez Korpo Solutions, nous croyons en la puissance de la formation. »</blockquote>
