@@ -322,7 +322,7 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 /* Graphique des 90 jours : texte lisible au téléphone */
 @media(max-width:920px){.graphique[aria-label^="Ventes"] .barre span,.graphique[aria-label^="Ventes"] .barre b{font-size:13px}}
 /* Page Formation */
-.f-tete{max-width:760px;padding:18px 0 8px}
+.form-tete{max-width:760px;padding:18px 0 8px}
 .f-bloc{background:var(--noir);color:#fff;border-radius:10px;padding:40px}.f-bloc h2{color:#fff;margin-top:0}
 .f-quatre,.f-etapes{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:20px}
 .f-quatre{grid-template-columns:repeat(4,1fr)}.f-quatre li{border-top:4px solid var(--or);padding-top:16px}.f-quatre b{display:block;font-size:22px;color:var(--or)}.f-quatre p{color:#d2d0ca;margin-top:8px;font-size:17px}
