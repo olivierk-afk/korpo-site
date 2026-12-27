@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/crm-tableau.jpg">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
 <header><div class="large">
@@ -53,9 +53,9 @@
         <ul><li><span>30 jours</span><i style="width:22.3%"></i><b>150 k$</b></li><li><span>60 jours</span><i style="width:51.1%"></i><b>344 k$</b></li><li><span>90 jours</span><i style="width:100%"></i><b>673 k$</b></li></ul>
       </div>
       <div class="gains">
-        <div><strong>600 k$ <i aria-label="à">→</i> 1,8 M$</strong><p>Le chiffre d’affaires d’un partenaire a triplé.</p></div>
-        <div><strong>×2 en 6 mois</strong><p>Un autre a doublé son chiffre d’affaires.</p></div>
-        <div><strong>Nº 1 des ventes</strong><p>Notre représentant est le meilleur vendeur de l’entreprise.</p></div>
+        <div><strong>600 k$ <i aria-label="à">→</i> 1,8 M$</strong><p>Triplé en 12 mois.</p><div class="avant"><span>Avant</span><i style="width:33.3%"></i><b>600 k$</b><span>Après</span><i style="width:100%"></i><b>1,8 M$</b></div></div>
+        <div><strong>350 k$ <i aria-label="à">→</i> 721 k$</strong><p>Plus que doublé en 6 mois.</p><div class="avant"><span>Avant</span><i style="width:48.5%"></i><b>350 k$</b><span>Après</span><i style="width:100%"></i><b>721 k$</b></div></div>
+        <div><strong>227 k$ par mois</strong><p>Notre représentant, contre 160 k$ pour le représentant interne. En moyenne.</p><div class="avant"><span>Interne</span><i style="width:70.5%"></i><b>160 k$</b><span>Korpo</span><i style="width:100%"></i><b>227 k$</b></div></div>
       </div>
       <p class="note">Les résultats varient selon vos prix, votre secteur et ce que vous pouvez livrer. <a href="#resultats">Voir tous les résultats</a></p>
     </section>
@@ -733,9 +733,9 @@
       <h2>Chez trois de nos partenaires</h2>
       <p class="sous">On ne nomme pas une entreprise sans son accord.</p>
       <div class="cas">
-        <div><p>Le chiffre d’affaires d’un partenaire est passé de 600 k$ à 1,8 M$.</p><div class="avant"><span>Avant</span><i style="width:33.3%"></i><b>600 k$</b><span>Après</span><i style="width:100%"></i><b>1,8 M$</b></div></div>
-        <div><p>Un autre a doublé son chiffre d’affaires en 6 mois.</p><div class="avant"><span>Avant</span><i style="width:50%"></i><b>×1</b><span>6 mois après</span><i style="width:100%"></i><b>×2</b></div></div>
-        <div><p>Chez un troisième, notre représentant vend plus que le meilleur représentant interne.</p><p class="ecart"><b>+67 000 $</b><span>par mois, en moyenne</span></p></div>
+        <div><p><b>Chiffre d’affaires triplé en 12 mois.</b> Un partenaire est passé de 600 k$ à 1,8 M$.</p><div class="avant"><span>Avant</span><i style="width:33.3%"></i><b>600 k$</b><span>12 mois après</span><i style="width:100%"></i><b>1,8 M$</b></div></div>
+        <div><p><b>Plus que doublé en 6 mois.</b> Un autre partenaire est passé de 350 k$ à 721 k$.</p><div class="avant"><span>Avant</span><i style="width:48.5%"></i><b>350 k$</b><span>6 mois après</span><i style="width:100%"></i><b>721 k$</b></div></div>
+        <div><p><b>+67 000 $ de plus par mois.</b> Chez un troisième, le représentant interne vend 160 k$ par mois en moyenne. Le nôtre : 227 k$.</p><div class="avant"><span>Interne</span><i style="width:70.5%"></i><b>160 k$</b><span>Korpo</span><i style="width:100%"></i><b>227 k$</b></div></div>
       </div>
       <p class="note">On ne peut pas vous garantir les mêmes résultats : ça dépend de vos prix, de votre secteur et de ce que vous pouvez livrer.</p>
     </section>
@@ -895,6 +895,6 @@
   <p class="pied-fin"><span>© Korpo Solutions</span><a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=26"></script>
+<script src="site.js?v=27"></script>
 </body>
 </html>
