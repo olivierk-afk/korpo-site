@@ -329,7 +329,6 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 .f-etapes{grid-template-columns:repeat(3,1fr);counter-reset:f}.f-etapes li{counter-increment:f;background:var(--or);border-radius:10px;padding:24px}.f-etapes li::before{content:counter(f);display:block;font-size:52px;font-weight:700;line-height:1;margin-bottom:12px}.f-etapes b{display:block;font-size:21px}.f-etapes p{margin-top:6px;font-size:17px;color:var(--noir)}
 @media(max-width:920px){.f-quatre{grid-template-columns:1fr 1fr}.f-etapes{grid-template-columns:1fr;gap:12px}.f-bloc{padding:28px 20px}}
 #rappel-form{max-width:520px;margin-top:18px}#rappel-retour:empty{display:none}#en-ligne button:disabled{opacity:.6;cursor:default}
-#en-ligne .garantie .lien{color:#fff}#en-ligne main ul,#en-ligne details ul{margin-bottom:12px}#en-ligne details li{padding:4px 0}
 #en-ligne details ul{padding-left:24px}
 .retour-formation{margin-bottom:14px}
 /* Aperçu vidéo verrouillé, en attendant les vraies vidéos */
@@ -338,5 +337,11 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 .commandes{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:26px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75))}.commandes i{border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff}.commandes b{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}.commandes u{display:block;width:8%;height:100%;border-radius:3px;background:var(--or)}
 #en-ligne .trois-prix{grid-template-columns:minmax(0,420px)}
 .video-floue .verrou{top:50%}
-#en-ligne .garantie details{margin-top:14px}#en-ligne .garantie details,#en-ligne .garantie summary,#en-ligne .garantie li{color:#fff}
-#en-ligne .garantie details{border:0}
+/* La garantie, bien en vue */
+.promesse{background:var(--or);color:var(--noir);border-radius:12px;padding:48px 40px;text-align:center}
+.promesse h2{font-size:48px;line-height:1.08;margin:0 0 16px}.promesse .grand{font-size:21px;max-width:620px;margin:0 auto 24px}.promesse .bouton.grand{display:inline-block;margin:0}
+.sceau{display:inline-block;border:2px solid var(--noir);border-radius:999px;padding:6px 18px;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px}
+.promesse details{max-width:620px;margin:22px auto 0;text-align:left;border:0}.promesse ul{padding-left:22px}
+.puce{margin-top:14px;font-weight:600}.puce a{color:inherit;text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:3px;text-underline-offset:5px}
+@media(max-width:920px){.promesse{padding:32px 20px}.promesse h2{font-size:32px}.promesse .grand{font-size:18px}}
+.promesse{margin-bottom:28px}@media(max-width:480px){.promesse h2{font-size:28px}.promesse h2 br{display:none}}
