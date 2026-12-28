@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/partage.png">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=57">
+<link rel="stylesheet" href="style.css?v=58">
 </head>
 <body>
 <header><div class="large">
@@ -29,7 +29,7 @@
   <div class="intro-logo" id="intro-logo"><div class="intro-scene" id="intro-scene">
     <p class="intro-mot" aria-label="Korpo"><span aria-hidden="true"><b>K</b><b>O</b><b>R</b><b>P</b><b>O</b></span></p>
     <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="119"/><polygon points="72.5,82 84,74.7 84,119.5 72.5,113.5"/><polygon points="72.5,82 106.5,60.5 106.5,75 72.5,96"/><polygon points="95,67.8 106.5,60.5 106.5,92 95,99"/><polygon points="84,105.5 165.5,54.5 165.5,67.5 84,119.5"/><polygon points="154.3,61.6 165.5,54.5 165.5,97 154.3,104.3"/><polygon points="72.5,143 165.5,84 165.5,97 72.5,157"/><polygon points="72.5,143 84,135.7 84,178.6 72.5,186"/><polygon points="129,120.5 162,143 162,156 117.5,128"/><polygon points="151,135.5 162,143 162,186 151,178.8"/><polygon points="117.5,143 117.5,157 72.5,186 72.5,171.5"/><polygon points="117.5,143 162,171.5 162,186 117.5,157"/></svg>
-    <div class="intro-bas"><p>Représentants, formation et CRM pour la construction</p><button type="button" id="intro-passer">Défilez vers le bas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
+    <div class="intro-bas"><p>Représentants, formation et CRM pour la construction</p></div>
   </div></div>
   <div class="ouverture"><div class="large">
     <div class="ouverture-texte">
@@ -983,6 +983,6 @@
   <p class="pied-fin"><span>© Korpo Solutions</span><a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=57"></script>
+<script src="site.js?v=58"></script>
 </body>
 </html>
