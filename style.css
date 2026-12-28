@@ -351,3 +351,4 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 #en-ligne .ecosysteme{font-size:23px;font-weight:600;line-height:1.35;max-width:620px;margin:0 auto 14px;text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:4px;text-underline-offset:7px}@media(max-width:480px){#en-ligne .ecosysteme{font-size:19px}}
 #en-ligne .ecosysteme{margin-top:14px}
 #en-ligne .ecosysteme{margin-bottom:22px}#en-ligne .form-tete h1{font-size:34px;line-height:1.15}@media(max-width:480px){#en-ligne .form-tete h1{font-size:28px}}
+#en-ligne .titre-apres{text-align:center;font-size:34px;line-height:1.15;margin:0 auto 26px}@media(max-width:480px){#en-ligne .titre-apres{font-size:28px}}
