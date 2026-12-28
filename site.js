@@ -149,7 +149,7 @@ if (document.getElementById('debloquer')) (function () {
   });
   if (memoire.lire('trousses')) ouvrirTout();
 })();
-// Le coût des soumissions perdues : perdues × montant moyen × marge × part récupérable
+// Le calculateur de la formation : vos ventes au taux de conversion actuel, comparées à notre taux de 41 %
 if (document.getElementById('calcul')) (function () {
   var zone = document.getElementById('calcul'), champs = zone.querySelectorAll('input');
   var argent = function (n) { return Math.round(n).toLocaleString('fr-CA') + ' $'; };
@@ -157,14 +157,16 @@ if (document.getElementById('calcul')) (function () {
     var v = {};
     champs.forEach(function (c) {
       v[c.name] = Number(c.value);
-      c.parentNode.querySelector('output').textContent = c.name === 'montant' ? argent(v.montant) : c.value + (c.name === 'perdues' ? '' : ' %');
+      c.parentNode.querySelector('output').textContent = c.name === 'montant' ? argent(v.montant) : c.value + (c.name === 'soumissions' ? '' : ' %');
     });
-    var mois = v.perdues * v.montant, marge = mois * v.marge / 100;
+    var mois = Math.round(v.soumissions * v.montant * Math.max(0, 41 - v.conversion) / 100), marge = mois * v.marge / 100;
+    var vous = 'Calcul fait sur le site : ' + v.soumissions + ' soumissions par mois à ' + argent(v.montant) + ', marge de ' + v.marge + ' %, conversion de ' + v.conversion + ' %';
+    document.getElementById('calcul-titre').textContent = mois ? 'À 41 %, notre taux, il vous manque chaque mois' : 'Vous êtes à notre taux de 41 % ou mieux';
     document.getElementById('calcul-mois').textContent = argent(mois);
-    document.getElementById('calcul-marge').textContent = 'en ventes, dont ' + argent(marge) + ' de marge';
-    memoire.garder('calcul', { phrase: 'Votre calcul : ' + argent(mois) + ' de ventes perdues par mois. C’est une estimation.',
-      note: 'Calcul fait sur le site : ' + v.perdues + ' soumissions perdues par mois à ' + argent(v.montant) + ', marge de ' + v.marge + ' % = ' + argent(mois) + ' de ventes et ' + argent(marge) + ' de marge perdues par mois.' });
+    document.getElementById('calcul-marge').textContent = mois ? 'en ventes, dont ' + argent(marge) + ' de marge' : 'de ventes manquantes par mois';
     document.getElementById('calcul-an').textContent = argent(mois * 12) + ' de ventes par année';
+    memoire.garder('calcul', { phrase: mois ? 'Votre calcul : ' + argent(mois) + ' de ventes de plus par mois à 41 % de conversion. C’est une estimation.' : 'Votre calcul : vous convertissez à ' + v.conversion + ' %. C’est une estimation.',
+      note: vous + (mois ? '. À 41 % : ' + argent(mois) + ' de ventes et ' + argent(marge) + ' de marge de plus par mois.' : '.') });
   }
   zone.addEventListener('input', calculer);
   calculer();
@@ -194,7 +196,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=61').then(function (m) {
+    import('./maison.js?v=62').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
       // Une touche ouvre la description du service, une deuxième la referme
       function choisir(metier) {
@@ -215,7 +217,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=61').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=62').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });

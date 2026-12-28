@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/partage.png">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=61">
+<link rel="stylesheet" href="style.css?v=62">
 </head>
 <body>
 <header><div class="large">
@@ -316,11 +316,12 @@
       <p class="sous">Mettez vos chiffres. Ceux de départ sont un exemple.</p>
       <div class="calcul" id="calcul">
         <div class="calcul-champs">
-          <label><span>Soumissions perdues par mois <output>10</output></span><input type="range" aria-label="Soumissions perdues par mois" name="perdues" min="1" max="60" value="10"></label>
+          <label><span>Soumissions envoyées par mois <output>20</output></span><input type="range" aria-label="Soumissions envoyées par mois" name="soumissions" min="1" max="100" value="20"></label>
           <label><span>Montant moyen <output>8 000 $</output></span><input type="range" aria-label="Montant moyen" name="montant" min="1000" max="50000" step="500" value="8000"></label>
           <label><span>Votre marge <output>25 %</output></span><input type="range" aria-label="Votre marge" name="marge" min="5" max="60" value="25"></label>
+          <label><span>Votre taux de conversion <output>25 %</output></span><input type="range" aria-label="Votre taux de conversion" name="conversion" min="5" max="80" value="25"></label>
         </div>
-        <div class="calcul-total" aria-live="polite"><span>Vous perdez chaque mois</span><strong id="calcul-mois">80 000 $</strong><span id="calcul-marge">en ventes, dont 20 000 $ de marge</span><b id="calcul-an">960 000 $ de ventes par année</b><a class="bouton" href="#contact" data-sujet="calcul">Aller chercher ces ventes</a></div>
+        <div class="calcul-total" aria-live="polite"><span id="calcul-titre">À 41 %, notre taux, il vous manque chaque mois</span><strong id="calcul-mois">25 600 $</strong><span id="calcul-marge">en ventes, dont 6 400 $ de marge</span><b id="calcul-an">307 200 $ de ventes par année</b><a class="bouton" href="#contact" data-sujet="calcul">Aller chercher ces ventes</a></div>
       </div>
       <p class="note">C’est une estimation, pas une promesse.</p>
     </section>
@@ -992,6 +993,6 @@
   <p class="pied-fin"><span>© Korpo Solutions</span><a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=61"></script>
+<script src="site.js?v=62"></script>
 </body>
 </html>
