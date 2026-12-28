@@ -347,3 +347,4 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 .promesse{margin-bottom:28px}@media(max-width:480px){.promesse h2{font-size:28px}.promesse h2 br{display:none}}
 /* En ligne : étapes en blanc, puis garantie en doré, puis bloc foncé */
 #en-ligne .f-etapes li{background:#fff;border:1px solid var(--trait);border-top:5px solid var(--or)}
+#en-ligne .promesse button{display:inline-block;margin:0}#en-ligne .promesse .bientot{margin-top:12px;font-size:15px}#en-ligne main section,#en-ligne .large>section{margin-bottom:56px}#en-ligne .video-floue{margin:18px auto 56px}#en-ligne .form-tete{margin:0 auto;text-align:center}#en-ligne .form-tete .actions{justify-content:center}
