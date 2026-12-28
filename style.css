@@ -283,7 +283,8 @@ section.mot{display:grid;grid-template-columns:minmax(0,.8fr) 1fr;gap:0 56px;ali
 .traits g{transition:opacity .3s}.traits.dedans g{opacity:0}
 /* L'intro du téléphone : le mot se défait, les poutres forment le logo, puis le logo va se ranger dans l'en-tête */
 html.intro{margin-top:0;max-width:none;font-size:medium;color:inherit}.intro-logo{display:none}.intro .intro-logo{display:block;height:0;color:#fff}
-.intro .intro-scene{position:fixed;inset:0;z-index:10;overflow:hidden;background:var(--noir);animation:intro-secours 0s 5s forwards}@keyframes intro-secours{to{visibility:hidden}}.intro-finie .intro-scene{visibility:hidden}
+html.intro:not(.intro-finie),html.intro:not(.intro-finie) body{overflow:hidden}
+.intro .intro-scene{position:fixed;inset:0;z-index:10;overflow:hidden;background:var(--noir);touch-action:none;animation:intro-secours 0s 5s forwards}@keyframes intro-secours{to{visibility:hidden}}.intro-finie .intro-scene{visibility:hidden}
 .intro .marque{visibility:hidden}.intro.intro-finie .marque{visibility:visible}.intro:not(.intro-finie) .barre-appel{display:none}
 .intro-mot{position:absolute;left:0;right:0;top:36%;margin:0;text-align:center;font-weight:800;font-size:min(23vw,104px);line-height:1;letter-spacing:.01em}.intro-mot b{display:inline-block;font-weight:inherit;will-change:transform}
 .intro-scene>svg{position:absolute;left:0;top:0;width:240px;height:240px;transform-origin:0 0;overflow:visible;will-change:transform}.intro-scene>svg circle{fill:#242426;opacity:0}.intro-scene polygon{fill:#ffd65a;stroke:#ffd65a;stroke-width:.7;opacity:0;transform-box:fill-box;transform-origin:center;will-change:transform}

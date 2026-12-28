@@ -194,7 +194,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=58').then(function (m) {
+    import('./maison.js?v=59').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
       // Une touche ouvre la description du service, une deuxième la referme
       function choisir(metier) {
@@ -215,7 +215,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=58').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=59').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });
@@ -235,7 +235,7 @@ if (document.documentElement.classList.contains('intro')) (function () {
   var departs = poutres.map(function (p, i) { var a = i * 2.4; return { x: Math.cos(a) * 120, y: Math.sin(a) * 105 - 20, r: (i % 2 ? 1 : -1) * (70 + i * 13) }; });
   function finir() {
     if (fini) return;
-    fini = true; racine.classList.add('intro-finie');
+    fini = true; racine.classList.add('intro-finie'); scrollTo({ top: 0, behavior: 'instant' });
     try { sessionStorage.setItem('intro', '1'); } catch (e) {}
   }
   function placer(t) {
@@ -252,6 +252,8 @@ if (document.documentElement.classList.contains('intro')) (function () {
     dessin.style.transform = 'translate(' + (x0 + (but.left - x0) * vol) + 'px,' + (y0 + (but.top - y0) * vol) + 'px) scale(' + taille / 240 + ')';
     requestAnimationFrame(placer);
   }
+  scrollTo({ top: 0, behavior: 'instant' });
+  scene.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
   requestAnimationFrame(placer);
   scene.addEventListener('click', finir);
   setTimeout(finir, 3500);
