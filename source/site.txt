@@ -13,7 +13,7 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/partage.png">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="style.css?v=54">
 </head>
 <body>
 <header><div class="large">
@@ -611,6 +611,7 @@
     <div class="form-tete">
       <p class="retour-formation"><a class="lien" href="#formation">← Retour à la formation en personne</a></p>
       <h1>Apprenez à vendre sans baisser vos prix</h1>
+      <p class="ecosysteme">L’écosystème qui nous a permis de générer plus de 25 M$ en ventes au cours des 5 dernières années.</p>
       <p class="intro">La formation en ligne pour les entrepreneurs en construction, en segments vidéo.</p>
       <div class="actions"><a class="bouton grand" href="#en-ligne" data-ancre="acheter">Acheter la formation</a><a class="lien" href="#en-ligne" data-ancre="rappel">J’aimerais qu’on me rappelle</a></div>
     </div>
@@ -626,7 +627,7 @@
     </section>
     <section>
       <h2>Le programme : 12 segments</h2>
-      <p class="sous">Une méthode qui vient du terrain : plus de 25 M$ de ventes conclues en 5 ans.</p>
+      <p class="sous">Courts, pour en écouter un avant votre prochaine visite.</p>
       <div>
         <details><summary>La visite (3 segments)</summary><ul><li>Préparer la visite</li><li>Poser les bonnes questions</li><li>Observer et noter ce qui compte</li></ul></details>
         <details><summary>Le prix (3 segments)</summary><ul><li>Quand parler d’argent</li><li>Présenter le prix</li><li>Tenir son prix sans rabais</li></ul></details>
@@ -981,6 +982,6 @@
   <p class="pied-fin"><span>© Korpo Solutions</span><a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
 <div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=52"></script>
+<script src="site.js?v=54"></script>
 </body>
 </html>
