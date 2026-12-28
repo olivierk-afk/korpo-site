@@ -54,7 +54,7 @@ for my $n (sort keys %p) {
   }
   # Demandé par la direction : aucun numéro de téléphone sur le site
   die "numéro sur $n" if "$tete$corps$fin" =~ /href="tel:/;
-  $tete =~ s{(<link rel="stylesheet")}{<script src="intro.js?v=56"></script>\n$1} if $n eq 'accueil';
+  $tete =~ s{(<link rel="stylesheet")}{<script src="intro.js?v=57"></script>\n$1} if $n eq 'accueil';
   my $page = $tete . $corps . $fin;
   my $lien = sub { my ($avantH, $cible, $reste) = @_;
     my $s = $reste =~ s/ data-sujet="([^"]*)"// ? $1 : ($sujet{$n} || ''); my $ancre = $reste =~ s/ data-ancre="([^"]*)"// ? "#$1" : '';

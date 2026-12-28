@@ -352,3 +352,4 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 #en-ligne .ecosysteme{margin-top:14px}
 #en-ligne .ecosysteme{margin-bottom:22px}#en-ligne .form-tete h1{font-size:34px;line-height:1.15}@media(max-width:480px){#en-ligne .form-tete h1{font-size:28px}}
 #en-ligne .titre-apres{text-align:center;font-size:34px;line-height:1.15;margin:0 auto 26px}@media(max-width:480px){#en-ligne .titre-apres{font-size:28px}}
+#en-ligne .cta-titre{text-align:center;margin:0 0 56px}#en-ligne .cta-titre .bouton{display:inline-block;margin:0}
