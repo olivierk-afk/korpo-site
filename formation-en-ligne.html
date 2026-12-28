@@ -13,14 +13,14 @@
 <meta property="og:title" content="Formation en vente en ligne · Korpo Solutions"><meta property="og:description" content="La formation en vente pour la construction, en segments vidéo : la visite, le prix, les objections et les relances. 495 $ plus taxes."><meta property="og:url" content="https://korposolutions.com/formation-en-ligne.html"><meta property="og:image" content="https://korposolutions.com/img/partage.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icone-192.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=62">
+<link rel="stylesheet" href="style.css?v=63">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://korposolutions.com/#korpo","name":"Korpo Solutions","legalName":"Korpo Solutions inc.","url":"https://korposolutions.com/","sameAs":["https://www.facebook.com/profile.php?id=61597794105581","https://www.linkedin.com/company/korposolutions/"],"logo":"https://korposolutions.com/img/logo.png","image":"https://korposolutions.com/img/olivier.jpg","founder":{"@type":"Person","name":"Olivier Kropodra"},"areaServed":{"@type":"AdministrativeArea","name":"Québec"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://korposolutions.com/"},{"@type":"ListItem","position":2,"name":"Formation en vente en ligne","item":"https://korposolutions.com/formation-en-ligne.html"}]}]}</script>
 </head>
 <body>
 <header><div class="large">
   <a class="marque" href="./" title="Retour à l’accueil"><img src="img/logo.png" width="40" height="40" alt="">Korpo Solutions</a>
   <nav id="nav">
-    <a href="./">Accueil</a><a href="representants.html">Représentants</a><a href="formation.html" class="actif">Formation</a><a href="crm.html">CRM</a><a href="prix.html">Prix</a><a href="resultats.html">Résultats</a><a href="a-propos.html">À propos</a><a class="bouton" href="contact.html?sujet=formation">Réserver un appel</a>
+    <a href="./">Accueil</a><a href="representants.html">Représentants</a><a href="formation.html" class="actif">Formation</a><a href="crm.html">CRM</a><a href="prix.html">Prix</a><a href="resultats.html">Résultats</a><a href="a-propos.html">À propos</a><a class="bouton" href="contact.html?sujet=formation">Réserver mon appel</a>
   </nav>
   <button type="button" class="menu" id="menu" aria-expanded="false">Menu</button>
 </div></header>
@@ -31,7 +31,7 @@
       <p class="retour-formation"><a class="lien" href="formation.html">← Retour à la formation en personne</a></p>
       <p class="ecosysteme">L’écosystème qui nous a permis de générer plus de 25 M$ en ventes au cours des 5 dernières années.</p>
       <p class="intro">La formation en ligne pour les entrepreneurs en construction, en segments vidéo.</p>
-      <div class="actions"><a class="bouton grand" href="formation-en-ligne.html#acheter">Acheter la formation</a><a class="lien" href="formation-en-ligne.html#rappel">J’aimerais qu’on me rappelle</a></div>
+      <div class="actions"><a class="bouton grand" href="formation-en-ligne.html#rappel" data-avertir>Me prévenir à l’ouverture</a><a class="lien" href="formation-en-ligne.html#rappel">J’aimerais qu’on me rappelle</a></div>
     </div>
     <div class="video-floue" role="img" aria-label="Aperçu flouté d’une vidéo de la formation, verrouillée"><img src="img/video-formation.jpg" width="960" height="540" alt=""><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="commandes" aria-hidden="true"><i></i><b><u></u></b></span></div>
     <h1 class="titre-apres">Et si vous augmentiez vos prix au lieu de les baisser ?</h1>
@@ -67,8 +67,8 @@
       <p class="sceau">Garantie</p>
       <h2>Une soumission signée,<br>ou on vous rembourse.</h2>
       <p class="grand">La formation en ligne : <b>495 $</b> plus taxes. Si vous ne signez aucun contrat dans les 90 jours, on vous redonne votre argent.</p>
-      <button class="bouton noir grand" type="button" disabled>Acheter la formation, 495 $</button>
-      <p class="bientot">Le paiement en ligne ouvre bientôt.</p>
+      <p><a class="bouton noir grand" href="formation-en-ligne.html#rappel" data-avertir>Me prévenir à l’ouverture</a></p>
+      <p class="bientot">Le paiement en ligne ouvre bientôt. Laissez vos coordonnées et on vous avertit.</p>
       <details><summary>Les conditions</summary><ul><li>Avoir regardé tous les segments.</li><li>Avoir envoyé au moins 10 soumissions pendant les 90 jours suivant l’achat, et nous en fournir la liste.</li><li>Demander le remboursement dans les 15 jours après ces 90 jours.</li></ul></details>
     </section>
     <section>
@@ -78,7 +78,7 @@
       <details><summary>Et si je préfère être accompagné en personne ?</summary><p>La formation un à un est à 995 $ et la formation avec votre équipe à 1 995 $, plus taxes. <a href="prix-formation.html">Voir les prix</a></p></details>
     </section>
     <section id="rappel">
-      <h2>Vous préférez parler à quelqu’un ?</h2>
+      <h2 id="rappel-titre">Vous préférez parler à quelqu’un ?</h2>
       <details><summary>J’aimerais qu’on me rappelle</summary>
         <form id="rappel-form">
           <label>Votre nom<input name="nom" maxlength="120" required autocomplete="name"></label>
@@ -86,7 +86,7 @@
           <label>Téléphone<input name="telephone" maxlength="30" required type="tel" autocomplete="tel"></label>
           <label>Courriel<input name="courriel" maxlength="160" required type="email" autocomplete="email"></label>
           <label class="piege" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
-          <label class="consent"><input name="consentement" type="checkbox" required><span>J’accepte que Korpo Solutions utilise ces renseignements pour me rappeler. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></span></label>
+          <label class="consent"><input name="consentement" type="checkbox" required><span><span id="rappel-accord">J’accepte que Korpo Solutions utilise ces renseignements pour me rappeler.</span> <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></span></label>
           <button class="bouton" type="submit">Me rappeler</button>
           <p id="rappel-retour" role="status"></p>
         </form>
@@ -103,10 +103,10 @@
       <span style="display:flex;gap:18px"><a class="pied-courriel" href="https://www.facebook.com/profile.php?id=61597794105581" target="_blank" rel="noopener">Facebook</a><a class="pied-courriel" href="https://www.linkedin.com/company/korposolutions/" target="_blank" rel="noopener">LinkedIn</a></span></div>
     <nav aria-label="Services"><b>Services</b><a href="representants.html">Représentants</a><a href="formation.html">Formation en vente</a><a href="crm.html">CRM</a><a href="prix.html">Prix</a></nav>
     <nav aria-label="Guides gratuits"><b>Guides gratuits</b><a href="relancer-une-soumission.html">Relancer une soumission</a><a href="client-trop-cher.html">« C’est trop cher »</a><a href="embaucher-un-vendeur.html">Embaucher un vendeur</a><a href="formation.html#trousses">Toutes les trousses</a></nav>
-    <nav aria-label="Korpo"><b>Korpo</b><a href="resultats.html">Résultats</a><a href="a-propos.html">À propos</a><a href="contact.html?sujet=formation">Réserver un appel</a><a href="https://crm.korposolutions.com/">Connexion au CRM</a></nav>
+    <nav aria-label="Korpo"><b>Korpo</b><a href="resultats.html">Résultats</a><a href="a-propos.html">À propos</a><a href="contact.html?sujet=formation">Réserver mon appel</a><a href="https://crm.korposolutions.com/">Connexion au CRM</a></nav>
   </div>
   <p class="pied-fin"><span>© Korpo Solutions</span><a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
-<script src="site.js?v=62"></script>
+<script src="site.js?v=63"></script>
 </body>
 </html>

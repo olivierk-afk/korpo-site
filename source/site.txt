@@ -13,13 +13,13 @@
 <meta property="og:title" content="Korpo Solutions : représentants, formation et CRM pour la construction"><meta property="og:description" content="Des représentants sur la route qui rencontrent vos clients et concluent les ventes, une formation en vente et un CRM faits pour la construction et la rénovation."><meta property="og:url" content="https://korposolutions.com/"><meta property="og:image" content="https://korposolutions.com/img/partage.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icone-192.png">
 <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=62">
+<link rel="stylesheet" href="style.css?v=63">
 </head>
 <body>
 <header><div class="large">
   <a class="marque" href="#accueil" title="Retour à l’accueil"><img src="img/logo.png" width="40" height="40" alt="">Korpo Solutions</a>
   <nav id="nav">
-    <a href="#accueil">Accueil</a><a href="#representants">Représentants</a><a href="#formation">Formation</a><a href="#crm">CRM</a><a href="#prix">Prix</a><a href="#resultats">Résultats</a><a href="#apropos">À propos</a><a class="bouton" href="#contact">Réserver un appel</a>
+    <a href="#accueil">Accueil</a><a href="#representants">Représentants</a><a href="#formation">Formation</a><a href="#crm">CRM</a><a href="#prix">Prix</a><a href="#resultats">Résultats</a><a href="#apropos">À propos</a><a class="bouton" href="#contact">Réserver mon appel</a>
   </nav>
   <button type="button" class="menu" id="menu" aria-expanded="false">Menu</button>
 </div></header>
@@ -336,7 +336,7 @@
     </section>
     <section id="guides">
       <h2>Guides gratuits à lire en ligne</h2>
-      <p class="sous">Des articles de quelques minutes, à lire directement ici. Rien à imprimer.</p>
+      <p class="sous">Des articles de quelques minutes, à lire en ligne. Rien à imprimer. La fin s’ouvre avec vos coordonnées.</p>
       <div class="guides">
         <a href="#g-relances"><b>Relancer une soumission</b><span>Quand rappeler le client, sur 30 jours, et les messages à copier.</span><em>Lire le guide →</em></a>
         <a href="#g-cher"><b>Répondre à « C’est trop cher »</b><span>Quoi dire quand le client trouve votre prix trop élevé, et aux autres objections.</span><em>Lire le guide →</em></a>
@@ -383,7 +383,7 @@
     <div class="cadenas" data-pour-suite>
       <h2>Lisez la suite : les trois messages à copier</h2>
       <p>Quoi écrire au jour 0, au jour 7 et au jour 30, et par où commencer cette semaine.</p>
-      <button class="bouton" type="button" data-suite="g-relances">Débloquer le reste et mes ventes</button>
+      <button class="bouton" type="button" data-suite="g-relances">Lire la suite gratuitement</button>
       <p class="note">Gratuit. Vos coordonnées ouvrent aussi les deux autres guides et les trois trousses à imprimer.</p>
     </div>
     <p>À lire aussi : <a href="#g-cher">« C’est trop cher » : quoi répondre au client</a></p>
@@ -424,7 +424,7 @@
     <div class="cadenas" data-pour-suite>
       <h2>Lisez la suite : quoi répondre, mot pour mot</h2>
       <p>Ce que « trop cher » veut vraiment dire, quoi faire avant de baisser le prix et les réponses à quatre autres objections.</p>
-      <button class="bouton" type="button" data-suite="g-cher">Débloquer le reste et mes ventes</button>
+      <button class="bouton" type="button" data-suite="g-cher">Lire la suite gratuitement</button>
       <p class="note">Gratuit. Vos coordonnées ouvrent aussi les deux autres guides et les trois trousses à imprimer.</p>
     </div>
     <p>À lire aussi : <a href="#g-relances">Relancer une soumission sans déranger le client</a></p>
@@ -471,7 +471,7 @@
     <div class="cadenas" data-pour-suite>
       <h2>Lisez la suite : la comparaison complète</h2>
       <p>Le coût, l’encadrement et le contrôle, côte à côte, et les cinq questions à poser avant de signer.</p>
-      <button class="bouton" type="button" data-suite="g-vendeur">Débloquer le reste et mes ventes</button>
+      <button class="bouton" type="button" data-suite="g-vendeur">Lire la suite gratuitement</button>
       <p class="note">Gratuit. Vos coordonnées ouvrent aussi les deux autres guides et les trois trousses à imprimer.</p>
     </div>
     <p>À lire aussi : <a href="#g-cher">« C’est trop cher » : quoi répondre au client</a></p>
@@ -622,7 +622,7 @@
       <p class="retour-formation"><a class="lien" href="#formation">← Retour à la formation en personne</a></p>
       <p class="ecosysteme">L’écosystème qui nous a permis de générer plus de 25 M$ en ventes au cours des 5 dernières années.</p>
       <p class="intro">La formation en ligne pour les entrepreneurs en construction, en segments vidéo.</p>
-      <div class="actions"><a class="bouton grand" href="#en-ligne" data-ancre="acheter">Acheter la formation</a><a class="lien" href="#en-ligne" data-ancre="rappel">J’aimerais qu’on me rappelle</a></div>
+      <div class="actions"><a class="bouton grand" href="#en-ligne" data-ancre="rappel" data-avertir>Me prévenir à l’ouverture</a><a class="lien" href="#en-ligne" data-ancre="rappel">J’aimerais qu’on me rappelle</a></div>
     </div>
     <div class="video-floue" role="img" aria-label="Aperçu flouté d’une vidéo de la formation, verrouillée"><img src="img/video-formation.jpg" width="960" height="540" alt=""><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="commandes" aria-hidden="true"><i></i><b><u></u></b></span></div>
     <h1 class="titre-apres">Et si vous augmentiez vos prix au lieu de les baisser ?</h1>
@@ -658,8 +658,8 @@
       <p class="sceau">Garantie</p>
       <h2>Une soumission signée,<br>ou on vous rembourse.</h2>
       <p class="grand">La formation en ligne : <b>495 $</b> plus taxes. Si vous ne signez aucun contrat dans les 90 jours, on vous redonne votre argent.</p>
-      <button class="bouton noir grand" type="button" disabled>Acheter la formation, 495 $</button>
-      <p class="bientot">Le paiement en ligne ouvre bientôt.</p>
+      <p><a class="bouton noir grand" href="#en-ligne" data-ancre="rappel" data-avertir>Me prévenir à l’ouverture</a></p>
+      <p class="bientot">Le paiement en ligne ouvre bientôt. Laissez vos coordonnées et on vous avertit.</p>
       <details><summary>Les conditions</summary><ul><li>Avoir regardé tous les segments.</li><li>Avoir envoyé au moins 10 soumissions pendant les 90 jours suivant l’achat, et nous en fournir la liste.</li><li>Demander le remboursement dans les 15 jours après ces 90 jours.</li></ul></details>
     </section>
     <section>
@@ -669,7 +669,7 @@
       <details><summary>Et si je préfère être accompagné en personne ?</summary><p>La formation un à un est à 995 $ et la formation avec votre équipe à 1 995 $, plus taxes. <a href="#p-formation">Voir les prix</a></p></details>
     </section>
     <section id="rappel">
-      <h2>Vous préférez parler à quelqu’un ?</h2>
+      <h2 id="rappel-titre">Vous préférez parler à quelqu’un ?</h2>
       <details><summary>J’aimerais qu’on me rappelle</summary>
         <form id="rappel-form">
           <label>Votre nom<input name="nom" maxlength="120" required autocomplete="name"></label>
@@ -677,7 +677,7 @@
           <label>Téléphone<input name="telephone" maxlength="30" required type="tel" autocomplete="tel"></label>
           <label>Courriel<input name="courriel" maxlength="160" required type="email" autocomplete="email"></label>
           <label class="piege" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
-          <label class="consent"><input name="consentement" type="checkbox" required><span>J’accepte que Korpo Solutions utilise ces renseignements pour me rappeler. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></span></label>
+          <label class="consent"><input name="consentement" type="checkbox" required><span><span id="rappel-accord">J’accepte que Korpo Solutions utilise ces renseignements pour me rappeler.</span> <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></span></label>
           <button class="bouton" type="submit">Me rappeler</button>
           <p id="rappel-retour" role="status"></p>
         </form>
@@ -859,7 +859,7 @@
       <h1>On ne fait pas que parler de vente. On vend.</h1>
       <p class="intro">Korpo Solutions est une équipe de vente pour la construction. Nos représentants sont sur la route, chez vos clients, pour conclure vos ventes.</p>
       <p>Toiture, portes et fenêtres, climatisation, isolation d’entretoit, revêtement, rénovation : on connaît les soumissions faites le soir, les suivis qui attendent et les ventes qui se perdent. On est là pour aller les chercher.</p>
-      <p class="actions"><a class="bouton" href="#contact">Réserver un appel</a> <a class="lien" href="#resultats">Voir nos résultats</a></p>
+      <p class="actions"><a class="bouton" href="#contact">Réserver mon appel</a> <a class="lien" href="#resultats">Voir nos résultats</a></p>
       </div>
       <figure class="portrait cadre"><img src="img/olivier.jpg" width="828" height="900" loading="lazy" alt="Olivier Kropodra, fondateur de Korpo Solutions"></figure>
     </div>
@@ -944,7 +944,7 @@
     <form id="formulaire">
       <label>Votre nom<input name="nom" maxlength="120" required autocomplete="name"></label>
       <label>Entreprise<input name="entreprise" maxlength="120" required autocomplete="organization"></label>
-      <label>Ce qui vous intéresse<select name="interet" required><option value="">Choisir…</option><option value="representant">Représentant sur la route</option><option value="formation">Formation en vente</option><option value="crm">CRM</option><option value="rdv">Prise de rendez-vous</option></select></label>
+      <label>Ce qui vous intéresse<select name="interet" required><option value="">Choisir…</option><option value="representant">Représentant sur la route</option><option value="formation">Formation en vente</option><option value="crm">CRM</option><option value="rdv">Prise de rendez-vous</option><option value="autre">Je ne sais pas encore</option></select></label>
       <label>Téléphone<input name="telephone" maxlength="30" required type="tel" autocomplete="tel"></label>
       <label>Courriel<input name="courriel" maxlength="160" required type="email" autocomplete="email"></label>
       <fieldset class="moments"><legend>Meilleur moment pour vous joindre</legend><label><input type="radio" name="moment" value="Peu importe" checked><span>Peu importe</span></label><label><input type="radio" name="moment" value="Le matin"><span>Le matin</span></label><label><input type="radio" name="moment" value="Sur l’heure du dîner"><span>Au dîner</span></label><label><input type="radio" name="moment" value="En fin de journée"><span>En fin de journée</span></label></fieldset>
@@ -988,11 +988,11 @@
       <span style="display:flex;gap:18px"><a class="pied-courriel" href="https://www.facebook.com/profile.php?id=61597794105581" target="_blank" rel="noopener">Facebook</a><a class="pied-courriel" href="https://www.linkedin.com/company/korposolutions/" target="_blank" rel="noopener">LinkedIn</a></span></div>
     <nav aria-label="Services"><b>Services</b><a href="#representants">Représentants</a><a href="#formation">Formation en vente</a><a href="#crm">CRM</a><a href="#prix">Prix</a></nav>
     <nav aria-label="Guides gratuits"><b>Guides gratuits</b><a href="#g-relances">Relancer une soumission</a><a href="#g-cher">« C’est trop cher »</a><a href="#g-vendeur">Embaucher un vendeur</a><a href="#formation" data-ancre="trousses">Toutes les trousses</a></nav>
-    <nav aria-label="Korpo"><b>Korpo</b><a href="#resultats">Résultats</a><a href="#apropos">À propos</a><a href="#contact">Réserver un appel</a><a href="https://crm.korposolutions.com/">Connexion au CRM</a></nav>
+    <nav aria-label="Korpo"><b>Korpo</b><a href="#resultats">Résultats</a><a href="#apropos">À propos</a><a href="#contact">Réserver mon appel</a><a href="https://crm.korposolutions.com/">Connexion au CRM</a></nav>
   </div>
   <p class="pied-fin"><span>© Korpo Solutions</span><a href="confidentialite.html">Politique de confidentialité</a></p>
 </div></footer>
-<div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver un appel</a></div>
-<script src="site.js?v=62"></script>
+<div class="barre-appel" id="barre-appel" hidden><a class="bouton" href="#contact">Réserver mon appel</a></div>
+<script src="site.js?v=63"></script>
 </body>
 </html>

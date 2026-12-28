@@ -92,12 +92,29 @@ formulaire.addEventListener('submit', function (e) {
 });
 })();
 // Formation en ligne : le seul moment où l'on parle à quelqu'un, à la demande du visiteur
+// Formation en ligne : le même formulaire sert à être rappelé ou averti à l'ouverture
+var AVERTIR = false;
+if (document.getElementById('rappel-form')) (function () {
+  var bloc = document.querySelector('#rappel details'), form = document.getElementById('rappel-form');
+  function mode(avertir) {
+    AVERTIR = avertir;
+    document.getElementById('rappel-titre').textContent = avertir ? 'La formation ouvre bientôt' : 'Vous préférez parler à quelqu’un ?';
+    bloc.querySelector('summary').textContent = avertir ? 'Me prévenir à l’ouverture' : 'J’aimerais qu’on me rappelle';
+    form.querySelector('[type="submit"]').textContent = avertir ? 'Me prévenir' : 'Me rappeler';
+    document.getElementById('rappel-accord').textContent = 'J’accepte que Korpo Solutions utilise ces renseignements pour ' + (avertir ? 'm’avertir à l’ouverture.' : 'me rappeler.');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href$="#rappel"]');
+    if (a) { mode(a.hasAttribute('data-avertir')); bloc.open = true; }
+  });
+  if (location.hash === '#rappel') bloc.open = true;
+})();
 if (document.getElementById('rappel-form')) document.getElementById('rappel-form').addEventListener('submit', function (e) {
   e.preventDefault();
   if (envoi) return;
   var form = e.target, retour = document.getElementById('rappel-retour'), bouton = form.querySelector('[type="submit"]');
   envoi = bouton.disabled = true; retour.textContent = 'Envoi en cours…';
-  demander(form.elements, 'formation', 'Formation en ligne : veut être rappelé.')
+  demander(form.elements, 'formation', AVERTIR ? 'Formation en ligne : veut être averti à l’ouverture (pas un rappel).' : 'Formation en ligne : veut être rappelé.')
     .then(function (r) { if (r.ok) { noter('demande-envoyee'); form.reset(); } retour.textContent = r.ok ? 'Merci ! Votre demande est reçue.' : r.message; })
     .catch(function () { retour.textContent = 'La demande n’a pas pu partir. Réessayez, ou écrivez-nous à info@korposolutions.com.'; })
     .then(function () { envoi = bouton.disabled = false; });
@@ -134,7 +151,7 @@ if (document.getElementById('debloquer')) (function () {
     var b = e.target.closest('[data-trousse]');
     if (b) { voulue = b.dataset.trousse; guide = null; preparer('Débloquer ma trousse', '« ' + TROUSSES[voulue][0] + ' », gratuite. Le téléchargement est immédiat.'); }
     var s = e.target.closest('[data-suite]');
-    if (s) { guide = document.querySelector('h1').textContent; preparer('Débloquer le reste et mes ventes', 'La suite s’ouvre tout de suite, sur cette page.'); }
+    if (s) { guide = document.querySelector('h1').textContent; preparer('Lire la suite gratuitement', 'La suite s’ouvre tout de suite, sur cette page.'); }
     if (e.target === fenetre || e.target.closest('[data-fermer]')) fenetre.close();
   });
   form.addEventListener('submit', function (e) {
@@ -196,7 +213,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=62').then(function (m) {
+    import('./maison.js?v=63').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
       // Une touche ouvre la description du service, une deuxième la referme
       function choisir(metier) {
@@ -217,7 +234,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=62').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=63').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });
