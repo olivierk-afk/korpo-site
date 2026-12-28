@@ -78,7 +78,7 @@
             <li>La signature et la demande de dépôt</li>
             <li>Un relevé de toutes vos ventes</li>
           </ul>
-          <p class="prix-offre"><b>Le prix :</b> à partir de 10 % des ventes conclues et 595 $ de frais de gestion, une seule fois. CRM facultatif à 99 $ par mois. <a href="#p-representant">Voir le prix</a></p>
+          <p class="prix-offre"><b>Le prix :</b> à partir de 10 % des ventes conclues et 595 $ de frais de gestion, une seule fois. CRM facultatif au taux partenaire de représentant : 99 $ par mois. <a href="#p-representant">Voir le prix</a></p>
         </div>
         <div class="garantie"><strong>Première visite en 14 jours, sinon le frais de gestion de 595 $ est gratuit.</strong><p>Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter.</p></div>
       </div>
@@ -261,7 +261,7 @@
 
     <section>
       <h2>Ce qu’on nous demande le plus</h2>
-      <details><summary>Combien ça coûte ?</summary><p>À partir de 10 % des ventes conclues, plus des frais de gestion de 595 $ payés une seule fois, avant taxes. Le CRM est facultatif : 99 $ par mois au lieu de 149 $, pour 1 à 3 utilisateurs. On vous donne votre pourcentage exact à l’appel et il est inscrit dans l’entente. <a href="#p-representant">Voir ce qui est compris</a>.</p></details>
+      <details><summary>Combien ça coûte ?</summary><p>À partir de 10 % des ventes conclues, plus des frais de gestion de 595 $ payés une seule fois, avant taxes. Le CRM est facultatif, au taux partenaire de représentant : 99 $ par mois au lieu de 149 $, pour 1 à 3 utilisateurs. On vous donne votre pourcentage exact à l’appel et il est inscrit dans l’entente. <a href="#p-representant">Voir ce qui est compris</a>.</p></details>
       <details><summary>Quand est-ce que ça commence ?</summary><p>La première visite chez un client a lieu dans les 14 jours, sinon le frais de gestion de 595 $ est gratuit. Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter. Pendant ce temps, le représentant apprend vos produits.</p></details>
       <details><summary>Combien d’entreprises prenez-vous ?</summary><p>Jusqu’à 3 nouvelles en 2027 pour la représentation sur la route. Cette limite ne touche pas la formation ni le CRM.</p></details>
       <details><summary>Suis-je engagé pour longtemps ?</summary><p>L’entente n’a pas de durée fixe. Vous pouvez y mettre fin avec un préavis écrit de 30 jours. Elle précise aussi les commissions qui restent dues après.</p></details>
@@ -591,7 +591,7 @@
         <li><b>La soumission</b>Il la prépare et la présente, selon vos prix.</li>
         <li><b>Les relances</b>Il répond aux objections et fait le suivi.</li>
         <li><b>La signature</b>Il fait signer le client et demande le dépôt.</li>
-        <li><b>Le CRM à prix partenaire</b>Facultatif : 99 $ par mois au lieu de 149 $, pour 1 à 3 utilisateurs.</li>
+        <li><b>Le CRM au taux partenaire</b>Facultatif, avec un représentant : 99 $ par mois au lieu de 149 $, pour 1 à 3 utilisateurs.</li>
         <li><b>L’encadrement</b>On forme et on dirige le représentant.</li>
       </ul>
     </section>
@@ -799,7 +799,7 @@
       <details><summary>Comment fonctionne l’essai gratuit ?</summary><p>Vous essayez toutes les fonctions pendant 14 jours, jusqu’à 50 utilisateurs, sans donner de carte. Si vous ne vous abonnez pas, rien n’est facturé.</p></details>
       <details><summary>Et si mon équipe grandit ?</summary><p>Les employés de chantier sont gratuits, peu importe leur nombre. Le CRM vous avertit quand vos accès bureau et vendeur dépassent votre forfait. Pour ajouter d’autres accès, vous changez de forfait. Rien n’est facturé de plus sans votre accord.</p></details>
       <details><summary>Est-ce que je peux arrêter ?</summary><p>Par mois, vous arrêtez quand vous voulez et gardez votre accès jusqu’à la fin du mois payé. Par année, la partie restante n’est pas remboursée.</p></details>
-      <details><summary>Est-ce que la représentation est comprise ?</summary><p>Non. Le CRM se loue seul. Avec un représentant, il coûte 99 $ par mois au lieu de 149 $, pour 1 à 3 utilisateurs : voyez <a href="#p-representant">le prix d’un représentant</a>.</p></details>
+      <details><summary>Est-ce que la représentation est comprise ?</summary><p>Non. Le CRM se loue seul. Avec un représentant, vous avez le taux partenaire : 99 $ par mois au lieu de 149 $, pour 1 à 3 utilisateurs. Voyez <a href="#p-representant">le prix d’un représentant</a>.</p></details>
     </section>
   </div>
 </div>
