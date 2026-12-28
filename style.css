@@ -350,3 +350,4 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 #en-ligne .promesse button{display:inline-block;margin:0}#en-ligne .promesse .bientot{margin-top:12px;font-size:15px}#en-ligne main section,#en-ligne .large>section{margin-bottom:56px}#en-ligne .video-floue{margin:18px auto 56px}#en-ligne .form-tete{margin:0 auto;text-align:center}#en-ligne .form-tete .actions{justify-content:center}
 #en-ligne .ecosysteme{font-size:23px;font-weight:600;line-height:1.35;max-width:620px;margin:0 auto 14px;text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:4px;text-underline-offset:7px}@media(max-width:480px){#en-ligne .ecosysteme{font-size:19px}}
 #en-ligne .ecosysteme{margin-top:14px}
+#en-ligne .ecosysteme{margin-bottom:22px}#en-ligne .form-tete h1{font-size:34px;line-height:1.15}@media(max-width:480px){#en-ligne .form-tete h1{font-size:28px}}
