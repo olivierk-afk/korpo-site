@@ -613,10 +613,7 @@
       <h1>Apprenez à vendre sans baisser vos prix</h1>
       <p class="intro">La formation en ligne pour les entrepreneurs en construction, en segments vidéo.</p>
       <div class="actions"><a class="bouton grand" href="#en-ligne" data-ancre="acheter">Acheter la formation</a><a class="lien" href="#en-ligne" data-ancre="rappel">J’aimerais qu’on me rappelle</a></div>
-      <p class="puce"><a href="#en-ligne" data-ancre="garantie">✓ Une soumission signée, ou on vous rembourse</a></p>
     </div>
-    <div class="video-floue" role="img" aria-label="Aperçu flouté d’une vidéo de la formation, verrouillée"><img src="img/video-formation.jpg" width="960" height="540" alt=""><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="commandes" aria-hidden="true"><i></i><b><u></u></b></span></div>
-
     <section>
       <h2>Comment ça fonctionne</h2>
       <ol class="f-etapes">
@@ -625,6 +622,8 @@
         <li><b>Vous appliquez</b><p>La méthode sert dès votre prochaine soumission.</p></li>
       </ol>
     </section>
+    <div class="video-floue" role="img" aria-label="Aperçu flouté d’une vidéo de la formation, verrouillée"><img src="img/video-formation.jpg" width="960" height="540" alt=""><span class="verrou" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="commandes" aria-hidden="true"><i></i><b><u></u></b></span></div>
+
     <section class="promesse" id="garantie">
       <p class="sceau">Notre garantie</p>
       <h2>Une soumission signée,<br>ou on vous rembourse.</h2>
