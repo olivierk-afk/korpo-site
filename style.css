@@ -370,3 +370,5 @@ main{overflow-x:clip}
 .soumission .total{font-size:20px;font-weight:700;border-top:2px solid var(--noir);padding-top:10px}@media(max-width:480px){.soumission .rabais{font-size:29px}}
 .soumission .marge{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--gris)}.soumission .marge p{font-size:16px}.soumission .marge .reste{font-weight:800;font-size:19px;border-top:1px solid var(--trait);margin-top:6px;padding-top:6px}.soumission p>span:last-child{white-space:nowrap}
 .soumission .perte{justify-content:center;margin-top:12px;font-weight:800;font-size:19px;color:#c62828}
+/* Formation : tout le haut de page centré sur le même axe que la soumission */
+.form-tete:has(.soumission){margin:0 auto;text-align:center;padding-bottom:36px}.form-tete:has(.soumission) .soumission{margin:22px auto}.form-tete:has(.soumission) .actions{justify-content:center}.form-tete:has(.soumission) .intro{margin-left:auto;margin-right:auto}
