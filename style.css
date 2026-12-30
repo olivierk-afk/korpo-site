@@ -363,3 +363,8 @@ main{overflow-x:clip}
 #accueil section .actions{justify-content:center;margin-top:24px}#accueil .fin{text-align:center}body:has(#accueil) .appel{display:none}
 @media(max-width:920px){.quatre,.quatre.trois,.apercu{grid-template-columns:1fr}#accueil section .actions .bouton,#accueil .ouverture .actions .bouton{width:100%;text-align:center}}
 #accueil .garantie{margin-top:20px;padding:22px 20px;border-radius:12px}
+/* Formation : la soumission dont le rabais est barré */
+.soumission{max-width:460px;margin:18px 0;padding:18px 20px;background:#fff;color:var(--texte);border:1px solid var(--trait);border-top:5px solid var(--or);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.14);text-align:left}
+.soumission figcaption,.soumission p{display:flex;justify-content:space-between;gap:12px;margin:0}.soumission figcaption{font-size:14px;color:var(--doux);border-bottom:1px solid var(--trait);padding-bottom:8px;margin-bottom:10px}.soumission figcaption b{font-size:20px;color:var(--texte)}
+.soumission .rabais{justify-content:center;margin:12px 0;font-size:36px;font-weight:800;line-height:1.2;color:#c62828}.soumission .rabais s{text-decoration-thickness:5px;text-decoration-color:var(--noir)}
+.soumission .total{font-size:20px;font-weight:700;border-top:2px solid var(--noir);padding-top:10px}@media(max-width:480px){.soumission .rabais{font-size:29px}}
