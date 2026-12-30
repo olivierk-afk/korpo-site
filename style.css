@@ -357,7 +357,6 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 main{overflow-x:clip}
 /* Accueil à l'essai : promesse, preuves, vidéo, puis le reste */
 #accueil .ouverture{padding-top:36px;padding-bottom:36px;text-align:center}#accueil .ouverture h1,#accueil .ouverture .intro{margin-left:auto;margin-right:auto}#accueil .ouverture .actions{justify-content:center}#accueil .ouverture strong{color:#fff}
-.video-vide{width:100%;max-width:760px;margin:6px auto 0;aspect-ratio:16/9;border:2px dashed #6a6963;border-radius:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;color:#bdbbb5}.video-vide i{width:68px;height:68px;border-radius:50%;background:var(--or);color:var(--noir);font-style:normal;font-size:28px;line-height:68px}
 .quatre{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;padding:0;list-style:none;counter-reset:e}.quatre.trois{grid-template-columns:repeat(3,1fr)}.quatre>*{background:var(--gris);border-radius:12px;padding:20px;color:inherit;text-decoration:none}.quatre h3{margin:0 0 6px;font-size:20px}.quatre p{margin:0;color:var(--doux)}
 .marche li:before{counter-increment:e;content:counter(e);display:block;width:34px;height:34px;border-radius:50%;background:var(--or);text-align:center;line-height:34px;font-weight:800;margin-bottom:10px}
 .apercu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.apercu img{width:100%;height:auto;border-radius:10px;border:1px solid var(--trait)}

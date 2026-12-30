@@ -38,7 +38,6 @@
       <div><dt>entrepreneurs nous ont choisis</dt><dd>15+</dd></div>
       <div><dt>pour la première visite</dt><dd>14 jours</dd></div>
     </dl>
-    <div class="video-vide"><i aria-hidden="true">▶</i>Votre vidéo de 30 à 60 secondes ici</div>
   </div></div>
   <div class="large">
     <section>
