@@ -285,10 +285,10 @@ section.mot{display:grid;grid-template-columns:minmax(0,.8fr) 1fr;gap:0 56px;ali
 html.intro{margin-top:0;max-width:none;font-size:medium;color:inherit}.intro-logo{display:none}.intro .intro-logo{display:block;height:185vh;height:185svh;margin-top:-68px;background:var(--noir);color:#fff}
 .intro .intro-scene{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}.intro-finie .intro-scene{visibility:hidden}
 .intro .marque{visibility:hidden}.intro.intro-finie .marque{visibility:visible}.intro:not(.intro-finie) .barre-appel{display:none}
-.intro-mot{position:absolute;left:0;right:0;top:36%;margin:0;text-align:center;font-weight:800;font-size:min(23vw,104px);line-height:1;letter-spacing:.01em}.intro-mot b{display:inline-block;font-weight:inherit;will-change:transform}
+.intro-mot{position:absolute;left:0;right:0;top:17%;margin:0;text-align:center;font-weight:800;font-size:min(23vw,104px);line-height:1;letter-spacing:.01em}.intro-mot b{display:inline-block;font-weight:inherit;will-change:transform}
 .intro-scene>svg{position:absolute;left:0;top:0;width:240px;height:240px;transform-origin:0 0;overflow:visible;will-change:transform}.intro-scene>svg circle{fill:#242426;opacity:0}.intro-scene polygon{fill:#ffd65a;stroke:#ffd65a;stroke-width:.7;opacity:0;transform-box:fill-box;transform-origin:center;will-change:transform}
-.intro-bas{position:absolute;left:24px;right:24px;top:calc(36% + min(23vw,104px) + 22px);text-align:center;pointer-events:auto}.intro-bas p{font-size:19px;line-height:1.4;color:#d2d0ca;max-width:17em;margin:0 auto}
-.intro-bas button{background:none;border:0;color:#fff;font:600 17px/1.3 Outfit,system-ui,sans-serif;padding:14px;margin-top:34px;cursor:pointer}.intro-bas button svg{display:block;width:28px;height:28px;margin:8px auto 0;fill:none;stroke:var(--or);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.intro-bas{position:absolute;left:24px;right:24px;top:calc(17% + min(23vw,104px) + 20px);text-align:center;pointer-events:auto}.intro-bas p{font-size:19px;line-height:1.4;color:#d2d0ca;max-width:17em;margin:0 auto}
+.intro-bas button{background:none;border:0;color:#fff;font:600 17px/1.3 Outfit,system-ui,sans-serif;padding:14px;margin-top:6px;cursor:pointer}.intro-bas button svg{display:block;width:28px;height:28px;margin:8px auto 0;fill:none;stroke:var(--or);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 /* Au téléphone, seize lignes se croiseraient : seule celle du service en cours ou touché se montre, les points restent */
 .traits .choisi polyline{stroke:var(--or);stroke-width:2}.traits .choisi circle{fill:var(--or)}@media(max-width:920px){.traits g:not(.ici):not(.choisi) polyline{opacity:0}}
@@ -353,3 +353,6 @@ header:has(#menu[aria-expanded=true])~main .intro-scene{visibility:hidden}
 #en-ligne .ecosysteme{margin-bottom:22px}#en-ligne .form-tete h1{font-size:34px;line-height:1.15}@media(max-width:480px){#en-ligne .form-tete h1{font-size:28px}}
 #en-ligne .titre-apres{text-align:center;font-size:34px;line-height:1.15;margin:0 auto 26px}@media(max-width:480px){#en-ligne .titre-apres{font-size:28px}}
 #en-ligne .cta-titre{text-align:center;margin:0 0 56px}#en-ligne .cta-titre .bouton{display:inline-block;margin:0}
+.intro-bas p.intro-promesse{font-size:27px;font-weight:700;line-height:1.2;color:#fff;margin-bottom:12px}.intro-bas .bouton{display:block;margin-top:20px;padding-left:12px;padding-right:12px;white-space:normal;text-align:center}@media(max-height:640px){.intro-bas p.intro-promesse{font-size:22px}.intro-bas p{font-size:16px}.intro-bas button{padding:8px}}
+/* Les blocs qui glissent en arrivant ne doivent pas élargir la page sur téléphone */
+main{overflow-x:clip}
