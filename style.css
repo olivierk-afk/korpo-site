@@ -376,3 +376,6 @@ main{overflow-x:clip}
 #consentement{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:620px;margin:0 auto;background:#fff;color:var(--texte);border:1px solid var(--trait);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:14px 16px;font-size:15px;line-height:1.45}
 #consentement p{margin:0 0 10px}#consentement a{color:inherit}#consentement div{display:flex;gap:10px}#consentement button{flex:1;font:600 15px Outfit,system-ui,sans-serif;padding:10px;border-radius:8px;border:2px solid var(--noir);background:#fff;color:var(--noir);cursor:pointer}
 button.lien[data-temoins]{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer;color:inherit}
+/* Bannière compacte */
+#consentement{display:flex;align-items:center;gap:12px;max-width:760px;padding:10px 12px;font-size:14px;line-height:1.35}#consentement p{margin:0;flex:1}#consentement div{gap:8px}#consentement button{padding:8px 12px;font-size:14px}
+@media(max-width:600px){#consentement{display:block}#consentement p{margin-bottom:8px}}

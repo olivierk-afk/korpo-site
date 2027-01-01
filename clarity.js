@@ -16,7 +16,7 @@
     if (document.getElementById('consentement')) return;
     var b = document.createElement('div');
     b.id = 'consentement'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Témoins');
-    b.innerHTML = '<p>Acceptez-vous que Microsoft Clarity enregistre votre navigation sur ce site pour nous aider à l’améliorer ? <a href="/confidentialite.html#temoins">En savoir plus</a></p><div><button type="button" data-choix="non">Refuser</button><button type="button" data-choix="oui">Accepter</button></div>';
+    b.innerHTML = '<p>Nous utilisons des témoins et enregistrons votre navigation pour améliorer le site. <a href="/confidentialite.html#temoins">En savoir plus</a></p><div><button type="button" data-choix="non">Refuser</button><button type="button" data-choix="oui">Accepter</button></div>';
     b.addEventListener('click', function (e) {
       var choix = e.target.getAttribute('data-choix'); if (!choix) return;
       ecrire(choix); b.remove();
