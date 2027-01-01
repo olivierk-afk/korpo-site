@@ -80,7 +80,7 @@
         <li><h3>Visites</h3><p>La première en 14 jours.</p></li>
         <li><h3>Relances et signature</h3><p>Jusqu’à un oui ou un non, avec un relevé.</p></li>
       </ol>
-      <div class="garantie"><strong>Première visite en 14 jours, sinon le frais de gestion de 595 $ est gratuit.</strong><p>Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter.</p></div>
+      <div class="garantie"><strong>Première visite en 14 jours, sinon les frais de gestion sont gratuits.</strong><p>Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter.</p></div>
       <div class="actions"><a class="bouton grand" href="#contact">Réserver mon appel de 20 minutes</a></div>
     </section>
     <section>
@@ -93,8 +93,8 @@
     </section>
     <section>
       <h2>Questions fréquentes</h2>
-      <details><summary>Combien ça coûte ?</summary><p>À partir de 10 % des ventes conclues, plus des frais de gestion de 595 $ payés une seule fois, avant taxes. Le CRM est facultatif, au taux partenaire de représentant : 99 $ par mois au lieu de 149 $, pour 1 à 3 utilisateurs. On vous donne votre pourcentage exact à l’appel et il est inscrit dans l’entente. <a href="#p-representant">Voir ce qui est compris</a>.</p></details>
-      <details><summary>Quand est-ce que ça commence ?</summary><p>La première visite chez un client a lieu dans les 14 jours, sinon le frais de gestion de 595 $ est gratuit. Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter. Pendant ce temps, le représentant apprend vos produits.</p></details>
+      <details><summary>Combien ça coûte ?</summary><p>Un % fixe de chaque vente conclue, plus des frais de gestion payés une seule fois, avant taxes. Le CRM est facultatif, au taux partenaire de représentant : 99 $ par mois au lieu de 149 $, pour 1 à 3 utilisateurs. On vous donne votre pourcentage exact à l’appel et il est inscrit dans l’entente. <a href="#p-representant">Voir ce qui est compris</a>.</p></details>
+      <details><summary>Quand est-ce que ça commence ?</summary><p>La première visite chez un client a lieu dans les 14 jours, sinon les frais de gestion sont gratuits. Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter. Pendant ce temps, le représentant apprend vos produits.</p></details>
       <details><summary>Combien d’entreprises prenez-vous ?</summary><p>Jusqu’à 3 nouvelles en 2027 pour la représentation sur la route. Cette limite ne touche pas la formation ni le CRM.</p></details>
       <details><summary>Suis-je engagé pour longtemps ?</summary><p>L’entente n’a pas de durée fixe. Vous pouvez y mettre fin avec un préavis écrit de 30 jours. Elle précise aussi les commissions qui restent dues après.</p></details>
     </section>
@@ -155,7 +155,7 @@
         <div class="ligne"><div>Recrutement</div><div>Vous affichez, rencontrez et choisissez.</div><div>Nous fournissons le représentant.</div></div>
         <div class="ligne"><div>Formation</div><div>À vous de la monter.</div><div>Le représentant arrive formé.</div></div>
         <div class="ligne"><div>Encadrement</div><div>Vos soirs et vos fins de semaine.</div><div>Nous le dirigeons.</div></div>
-        <div class="ligne"><div>Coût</div><div>Salaire ou avances, avant la première vente.</div><div>Dès 10 % des ventes, plus 595 $ de frais de gestion, une seule fois.</div></div>
+        <div class="ligne"><div>Coût</div><div>Salaire ou avances, avant la première vente.</div><div>Un % fixe de chaque vente, plus des frais de gestion payés une seule fois.</div></div>
       </div>
       <p class="note"><a href="#g-vendeur">Lire la comparaison complète</a></p>
     </section>
@@ -173,7 +173,7 @@
     </section>
 
     <section>
-      <div class="garantie seule"><strong>Première visite en 14 jours, sinon le frais de gestion de 595 $ est gratuit.</strong><p>Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter. Un report demandé par vous ou par votre client ne compte pas.</p></div>
+      <div class="garantie seule"><strong>Première visite en 14 jours, sinon les frais de gestion sont gratuits.</strong><p>Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter. Un report demandé par vous ou par votre client ne compte pas.</p></div>
     </section>
 
     <section>
@@ -214,8 +214,8 @@
 
     <section>
       <h2>Ce qu’on nous demande le plus</h2>
-      <details><summary>Combien ça coûte ?</summary><p>À partir de 10 % des ventes conclues, plus des frais de gestion de 595 $ payés une seule fois, avant taxes. Le CRM est facultatif, au taux partenaire de représentant : 99 $ par mois au lieu de 149 $, pour 1 à 3 utilisateurs. On vous donne votre pourcentage exact à l’appel et il est inscrit dans l’entente. <a href="#p-representant">Voir ce qui est compris</a>.</p></details>
-      <details><summary>Quand est-ce que ça commence ?</summary><p>La première visite chez un client a lieu dans les 14 jours, sinon le frais de gestion de 595 $ est gratuit. Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter. Pendant ce temps, le représentant apprend vos produits.</p></details>
+      <details><summary>Combien ça coûte ?</summary><p>Un % fixe de chaque vente conclue, plus des frais de gestion payés une seule fois, avant taxes. Le CRM est facultatif, au taux partenaire de représentant : 99 $ par mois au lieu de 149 $, pour 1 à 3 utilisateurs. On vous donne votre pourcentage exact à l’appel et il est inscrit dans l’entente. <a href="#p-representant">Voir ce qui est compris</a>.</p></details>
+      <details><summary>Quand est-ce que ça commence ?</summary><p>La première visite chez un client a lieu dans les 14 jours, sinon les frais de gestion sont gratuits. Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter. Pendant ce temps, le représentant apprend vos produits.</p></details>
       <details><summary>Combien d’entreprises prenez-vous ?</summary><p>Jusqu’à 3 nouvelles en 2027 pour la représentation sur la route. Cette limite ne touche pas la formation ni le CRM.</p></details>
       <details><summary>Suis-je engagé pour longtemps ?</summary><p>L’entente n’a pas de durée fixe. Vous pouvez y mettre fin avec un préavis écrit de 30 jours. Elle précise aussi les commissions qui restent dues après.</p></details>
       <details><summary>Le représentant est-il mon employé ?</summary><p>Non. Il fait partie de l’équipe Korpo Solutions, mais il se présente au nom de votre entreprise.</p></details>
@@ -529,7 +529,7 @@
       <p class="intro">Trois services, à prendre seuls ou ensemble. Choisissez-en un.</p>
     </div>
     <div class="trois-prix">
-      <a class="carte-prix" href="#p-representant"><h2>Représentant sur la route</h2><p>Il visite vos clients et vend à votre nom.</p><strong>Dès 10 % des ventes, plus 595 $ une seule fois</strong><span class="bouton">Voir le prix</span></a>
+      <a class="carte-prix" href="#p-representant"><h2>Représentant sur la route</h2><p>Il visite vos clients et vend à votre nom.</p><strong>Un % fixe de chaque vente</strong><span class="bouton">Voir le prix</span></a>
       <a class="carte-prix" href="#p-formation"><h2>Formation en vente</h2><p>Votre équipe apprend à conclure plus de soumissions.</p><strong>Dès 495 $</strong><span class="bouton">Voir le prix</span></a>
       <a class="carte-prix" href="#p-crm"><h2>CRM pour la construction</h2><p>Vos clients, vos chantiers et vos factures au même endroit.</p><strong>Dès 149 $ par mois</strong><span class="bouton">Voir le prix</span></a>
     </div>
@@ -544,7 +544,7 @@
       <p class="intro">Vous ne payez pas de salaire. Une commission sur les ventes, et un frais unique au départ.</p>
     </div>
     <div class="deux-prix">
-      <article><h2>Commission</h2><p class="montant"><small>À partir de</small><strong>10 %</strong> des ventes conclues</p><p>À 10 %, une vente de 10 000 $ vous coûte 1 000 $ de commission.</p></article>
+      <article><h2>Commission</h2><p class="montant"><strong>Un % fixe</strong> de chaque vente</p><p>Votre pourcentage est confirmé à l’appel et inscrit dans l’entente.</p></article>
       <article><h2>Frais de gestion</h2><p class="montant"><strong>595 $</strong> une seule fois, plus taxes</p><p>Ils se paient au départ. Aucun frais mensuel fixe.</p></article>
     </div>
     <div class="demande-prix"><p>Votre pourcentage exact dépend de votre secteur, de vos services et du nombre de clients que vous pouvez prendre. On vous le donne à l’appel, puis il est inscrit dans l’entente.</p><a class="bouton" href="#contact" data-sujet="representants">Demander mon prix</a></div>
