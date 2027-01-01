@@ -44,7 +44,7 @@
       <h2>Ce que ça donne chez nos partenaires</h2>
       <div class="gains">
         <div><strong>×3 en 12 mois</strong><p>Le chiffre d’affaires d’un partenaire a triplé.</p><div class="avant"><span>Avant</span><i style="width:33.3%"></i><b>600 k$</b><span>Après</span><i style="width:100%"></i><b>1,8 M$</b></div></div>
-        <div><strong>×2 en 6 mois</strong><p>Un autre a plus que doublé le sien.</p><div class="avant"><span>Avant</span><i style="width:48.5%"></i><b>350 k$</b><span>Après</span><i style="width:100%"></i><b>721 k$</b></div></div>
+        <div><strong>+12 % de marge</strong><p>Voyez comment on a réussi à augmenter la marge d’un partenaire en moins de 30 jours.</p></div>
         <div><strong>+67 000 $ par mois</strong><p>Notre représentant contre le représentant interne, en moyenne.</p><div class="avant"><span>Interne</span><i style="width:70.5%"></i><b>160 k$</b><span>Korpo</span><i style="width:100%"></i><b>227 k$</b></div></div>
       </div>
       <p class="note">Les résultats varient selon vos prix, votre secteur et ce que vous pouvez livrer. <a href="#resultats">Voir tous les résultats</a></p>
