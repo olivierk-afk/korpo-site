@@ -44,7 +44,7 @@
       <h2>Ce que ça donne chez nos partenaires</h2>
       <div class="gains">
         <div><strong>×3 en 12 mois</strong><p>Le chiffre d’affaires d’un partenaire a triplé.</p><div class="avant"><span>Avant</span><i style="width:33.3%"></i><b>600 k$</b><span>Après</span><i style="width:100%"></i><b>1,8 M$</b></div></div>
-        <div><strong>+12 % de marge</strong><p>Voyez comment on a réussi à augmenter la marge d’un partenaire en moins de 30 jours.</p></div>
+        <div><strong>+12 % de marge</strong><p>Voyez comment on a réussi à augmenter la marge d’un partenaire en moins de 30 jours.</p><div class="avant"><span>Avant</span><i style="width:61.3%"></i><b>19 %</b><span>Après</span><i style="width:100%"></i><b>31 %</b></div></div>
         <div><strong>+67 000 $ par mois</strong><p>Notre représentant contre le représentant interne, en moyenne.</p><div class="avant"><span>Interne</span><i style="width:70.5%"></i><b>160 k$</b><span>Korpo</span><i style="width:100%"></i><b>227 k$</b></div></div>
       </div>
       <p class="note">Les résultats varient selon vos prix, votre secteur et ce que vous pouvez livrer. <a href="#resultats">Voir tous les résultats</a></p>
@@ -796,7 +796,7 @@
       <p class="sous">On ne nomme pas une entreprise sans son accord.</p>
       <div class="cas">
         <div><p><b>Chiffre d’affaires triplé en 12 mois.</b> Un partenaire est passé de 600 k$ à 1,8 M$.</p><div class="avant"><span>Avant</span><i style="width:33.3%"></i><b>600 k$</b><span>12 mois après</span><i style="width:100%"></i><b>1,8 M$</b></div></div>
-        <div><p><b>Plus que doublé en 6 mois.</b> Un autre partenaire est passé de 350 k$ à 721 k$.</p><div class="avant"><span>Avant</span><i style="width:48.5%"></i><b>350 k$</b><span>6 mois après</span><i style="width:100%"></i><b>721 k$</b></div></div>
+        <div><p><b>De 19 % à 31 % de marge.</b> Chez un partenaire, en moins de 30 jours.</p><div class="avant"><span>Avant</span><i style="width:61.3%"></i><b>19 %</b><span>Après</span><i style="width:100%"></i><b>31 %</b></div></div>
         <div><p><b>67 000 $ de plus par mois.</b> Chez un troisième, notre représentant vend 227 k$ par mois, contre 160 k$ pour l’interne.</p><div class="avant"><span>Interne</span><i style="width:70.5%"></i><b>160 k$</b><span>Korpo</span><i style="width:100%"></i><b>227 k$</b></div></div>
       </div>
       <p class="note">On ne peut pas vous garantir les mêmes résultats : ça dépend de vos prix, de votre secteur et de ce que vous pouvez livrer.</p>
