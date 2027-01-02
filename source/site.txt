@@ -128,7 +128,7 @@
 
     <section>
       <h2>Un représentant, 90 jours, 673 000 $ de ventes</h2>
-      <p class="sous">C’est ce qu’un seul de nos représentants a vendu chez un partenaire en construction, du 8 juin au 5 septembre 2026 : 90 ventes, toutes avec le dépôt reçu.</p>
+      <p class="sous">Voyez comment un de nos représentants a généré <strong>673 000 $ de ventes en 90 jours</strong> chez un de nos partenaires.</p>
       <div class="graphique" role="group" aria-label="Ventes cumulées pendant les 90 premiers jours chez un partenaire">
         <div class="barre montre" tabindex="0" aria-label="Jour 15 : 57 000 $"><b>57 k$</b><i style="--v:0.0845"></i><span>Jour 15</span></div>
         <div class="barre montre" tabindex="0" aria-label="Jour 30 : 150 000 $"><b>150 k$</b><i style="--v:0.2232"></i><span>Jour 30</span></div>
