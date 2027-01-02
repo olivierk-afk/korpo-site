@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.clarity.ms https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.clarity.ms https://c.bing.com https://www.facebook.com; connect-src https://fdxqmmudhhofvtuxntqu.supabase.co https://omdpayumodhxqgnwltpx.supabase.co https://*.clarity.ms https://c.bing.com https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Un vendeur chez vos clients · Korpo Solutions</title>
+<meta name="description" content="Un représentant des ventes pour les entrepreneurs en construction, sans salaire à payer.">
+<link rel="icon" href="img/icone-192.png">
+<link rel="stylesheet" href="style.css?v=71">
+<style>
+body{margin:0;background:#fff}
+.mq{max-width:1040px;margin:0 auto;padding:0 20px}
+.haut{background:var(--noir);color:#fff;padding:18px 0 44px}
+.marque{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin-bottom:28px}
+.marque img{width:34px;height:34px;border-radius:50%}
+.duo{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.haut h1{font-size:clamp(34px,4.4vw,52px);line-height:1.08;margin:0 0 16px;color:#fff}
+.haut p{font-size:19px;color:#d6d4cf;margin:0 0 18px}.haut strong{color:var(--or)}
+.chiffres{display:flex;gap:26px;margin-top:22px}.chiffres b{display:block;font-size:28px;color:var(--or)}.chiffres span{font-size:14px;color:#c9c7c2}
+.boite{background:#fff;color:var(--texte);border-radius:12px;padding:22px}
+.boite h2{margin:0 0 14px;font-size:22px;line-height:1.25}
+.boite label{display:block;font-weight:600;font-size:15px;margin-bottom:10px}
+.boite input[type=text],.boite input[type=tel],.boite input[type=email]{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:12px;font-size:17px;border:1px solid var(--trait);border-radius:6px}
+.boite .ok{display:flex;gap:8px;font-weight:400;font-size:13px;color:var(--doux)}
+.boite .bouton{width:100%}
+.petit{font-size:13px!important;color:var(--doux)!important;text-align:center;margin:10px 0 0!important}
+section.bloc{padding:40px 0 0}section.bloc h2{margin:0 0 16px}
+.non{background:var(--gris);border-radius:10px;padding:22px}.non li{margin-bottom:8px}
+.garantie{margin-top:18px;padding:22px;border-radius:10px}.non ul{padding-left:20px;margin:0}
+blockquote{margin:0;font-size:21px;line-height:1.5}cite{display:block;margin-top:10px;color:var(--doux);font-style:normal}
+.fin-mq{background:var(--or);margin-top:44px;padding:32px 0;text-align:center}.fin-mq h2{margin:0 0 14px}.fin-mq a{background:var(--noir);color:#fff}
+.pied{padding:18px 0;font-size:13px;color:var(--doux);text-align:center}
+@media(max-width:800px){.duo{grid-template-columns:1fr;gap:22px}}
+.haut{padding-top:16px;padding-bottom:36px}
+.marque{justify-content:space-between;margin-bottom:22px}.marque div{display:flex;align-items:center;gap:10px}.marque small{font-size:13px;font-weight:500;color:#c9c7c2}
+.duo{align-items:start}
+.etiquette{display:inline-block;background:var(--or);color:var(--noir);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:4px;margin-bottom:14px}
+.scene{position:relative;margin-top:14px}.scene img{display:block;width:100%;aspect-ratio:1100/600;object-fit:cover;object-position:50% 80%}
+.fiche{position:absolute;right:0;top:4px;background:#fff;color:var(--texte);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.45;box-shadow:0 10px 30px #0008;transform:rotate(2deg)}
+.fiche b{display:block;font-size:24px}.fiche em{display:inline-block;margin-top:4px;font-style:normal;font-weight:700;color:#1f7a3d;border:2px solid #1f7a3d;border-radius:4px;padding:1px 8px;text-transform:uppercase;font-size:12px}
+.fiche small{display:block;color:var(--doux);font-size:11px;margin-top:4px}
+.boite{border-top:8px solid var(--or);box-shadow:0 20px 50px #0007}
+.ruban{height:14px;background:repeating-linear-gradient(-45deg,var(--or) 0 20px,var(--noir) 20px 40px)}
+.metiers{background:var(--gris);padding:22px 0;text-align:center}.metiers h2{font-size:20px;margin:0 0 12px}
+.metiers ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.metiers li{background:#fff;border:1px solid var(--trait);border-left:5px solid var(--or);border-radius:6px;padding:8px 14px;font-weight:600;font-size:15px}
+.marche li svg{display:block;width:40px;height:40px;margin:10px 0 2px;fill:none;stroke:var(--noir);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cout{margin:14px 0 0;font-size:18px;text-align:center}
+.cta{text-align:center;margin-top:24px}
+.tel-seul{display:none}
+@media(max-width:800px){.tel-seul{display:block;width:100%;box-sizing:border-box;margin-bottom:8px}.marque small{display:none}.duo{gap:0}.duo>div:first-child{display:contents}.scene{order:1}.duo .boite{margin-top:18px}.etiquette{justify-self:start}.fiche{font-size:11px;padding:8px 10px}.fiche b{font-size:18px}}
+/* Formulaire : mêmes champs que la page Contact, plus serrés */
+form.boite{gap:11px}.boite h2{margin:0}
+.boite label{display:grid;gap:4px;margin:0;font-size:15px}
+.boite input[type=text],.boite input[type=tel],.boite input[type=email]{margin:0;width:100%;padding:11px 12px;border:1px solid #8d8b85;background:#fff;font:17px Outfit,system-ui,sans-serif;color:var(--texte)}
+.boite label.consent{font-size:13px!important;gap:9px!important}
+.boite .petit{margin:0!important}
+/* Ventes signées autour de la maison */
+.scene{margin-top:18px;padding:0}.scene img{width:68%;height:auto;margin:0 auto;aspect-ratio:1100/640}
+.vente{position:absolute;width:118px;background:#fff;color:var(--texte);border-radius:9px;padding:8px 10px;font-size:12px;line-height:1.35;box-shadow:0 8px 24px #0008}
+.vente b{display:block;font-size:19px}.vente i{display:block;font-style:normal;font-weight:700;color:#1f7a3d;text-transform:uppercase;font-size:11px}
+.v1{left:0;top:0}.v2{right:0;top:0}.v3{left:0;top:37%}.v4{right:0;top:37%}.v5{left:0;top:74%}.v6{right:0;top:74%}
+.fictif{margin:10px 0 0!important;font-size:12px!important;text-align:center;color:#a9a7a1!important}
+@media(max-width:800px){.scene{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start;align-self:start;padding:0}.scene img{grid-column:1/-1;width:100%;height:auto;align-self:start}.vente{position:static;width:auto;padding:7px 8px;font-size:11px}.vente b{font-size:16px}.fictif{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="haut"><div class="mq">
+  <div class="marque"><div><img src="img/logo.png" alt="">Korpo Solutions</div><small>Équipe de vente pour la construction · Québec</small></div>
+  <div class="duo">
+    <div>
+      <span class="etiquette">Entrepreneurs en construction</span>
+      <h1>Un vendeur chez vos clients, sans l’embaucher.</h1>
+      <p>Un de nos représentants a généré <strong>673 000 $ de ventes en 90 jours</strong> chez un de nos partenaires en construction.</p>
+      <div class="chiffres"><div><b>25 M$+</b><span>vendus en 5 ans</span></div><div><b>15+</b><span>entrepreneurs</span></div><div><b>14 jours</b><span>1re visite</span></div></div>      <div class="scene"><img src="img/pub-maison.png" width="1100" height="760" alt="Maison en construction résidentielle : toiture, fenêtres, revêtement, maçonnerie">
+        <div class="vente v1">Toiture<b>12 400 $</b><i>✓ Signée</i></div>
+        <div class="vente v2">Portes et fenêtres<b>14 800 $</b><i>✓ Signée</i></div>
+        <div class="vente v3">Climatisation<b>6 200 $</b><i>✓ Signée</i></div>
+        <div class="vente v4">Maçonnerie<b>8 900 $</b><i>✓ Signée</i></div>
+        <div class="vente v5">Pavage<b>7 600 $</b><i>✓ Signée</i></div>
+        <div class="vente v6">Clôture<b>5 400 $</b><i>✓ Signée</i></div>
+        <p class="fictif">Exemples fictifs</p></div>
+    </div>
+
+    <form class="boite" id="f">
+      <h2>On vous rappelle pour voir si ça convient à votre entreprise</h2>
+      <label>Votre nom<input type="text" name="nom" maxlength="120" required autocomplete="name"></label>
+      <label>Entreprise<input type="text" name="entreprise" maxlength="120" required autocomplete="organization"></label>
+      <label>Téléphone<input type="tel" name="telephone" maxlength="30" required autocomplete="tel"></label>
+      <label>Courriel<input type="email" name="courriel" maxlength="160" required autocomplete="email"></label>
+      <label class="piege" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
+      <label class="consent"><input type="checkbox" name="consentement" required><span>J’accepte que Korpo Solutions utilise ces renseignements pour me rappeler. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></span></label>
+      <button class="bouton grand" type="submit">Réserver mon appel de 20 minutes</button>
+      <p class="petit">Sans frais et sans engagement. Jusqu’à 3 nouvelles entreprises en 2027.</p>
+      <p id="retour" role="status"></p>
+    </form>
+  </div>
+</div></div>
+<div class="ruban"></div>
+<div class="metiers"><div class="mq"><h2>On vend des travaux. C’est tout ce qu’on fait.</h2>
+  <ul><li>Toiture</li><li>Portes et fenêtres</li><li>Revêtement</li><li>Isolation</li><li>Maçonnerie</li><li>Pavage</li><li>Clôture</li><li>Climatisation</li><li>Paysagement</li><li>Rénovation</li></ul></div></div>
+
+<div class="mq">
+  <section class="bloc"><h2>Ce que ça donne chez nos partenaires</h2>
+    <div class="gains">
+      <div><strong>×3 en 12 mois</strong><p>Le chiffre d’affaires d’un partenaire a triplé.</p><div class="avant"><span>Avant</span><i style="width:33.3%"></i><b>600 k$</b><span>Après</span><i style="width:100%"></i><b>1,8 M$</b></div></div>
+      <div><strong>+12 % de marge</strong><p>La marge d’un partenaire, en moins de 30 jours.</p><div class="avant"><span>Avant</span><i style="width:61.3%"></i><b>19 %</b><span>Après</span><i style="width:100%"></i><b>31 %</b></div></div>
+      <div><strong>+67 000 $ par mois</strong><p>Notre représentant contre l’interne, en moyenne.</p><div class="avant"><span>Interne</span><i style="width:70.5%"></i><b>160 k$</b><span>Korpo</span><i style="width:100%"></i><b>227 k$</b></div></div>
+    </div>
+    <p class="note">Les résultats varient selon vos prix, votre secteur et ce que vous pouvez livrer.</p>
+  </section>
+  <section class="bloc"><h2>Comment ça marche</h2>
+    <ol class="quatre marche">
+      <li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><h3>Appel de 20 minutes</h3><p>On trouve où vous perdez des ventes.</p></li>
+      <li><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg><h3>Entente et prix</h3><p>Un % fixe de chaque vente.</p></li>
+      <li><svg viewBox="0 0 24 24"><path d="M2 7h11v10H2zM13 11h5l3 3v3h-8"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><h3>Visites</h3><p>La première en 14 jours.</p></li>
+      <li><svg viewBox="0 0 24 24"><path d="M3 21h18M5 17l1-4L16 3l4 4-10 10zM14 5l4 4"/></svg><h3>Relances et signature</h3><p>Jusqu’à un oui ou un non.</p></li>
+    </ol>
+    <div class="garantie"><strong>Première visite en 14 jours, sinon les frais de gestion sont gratuits.</strong><p>Les 14 jours partent quand l’entente est signée et que nous avons vos prix et une première demande à visiter.</p></div>
+    <p class="cout"><b>Aucun salaire à payer :</b> un % fixe sur les ventes conclues, plus des frais de gestion une seule fois.</p>
+    <div class="cta"><a class="bouton grand" href="#f">Réserver mon appel de 20 minutes</a></div>
+  </section>
+  <section class="bloc"><blockquote>« Depuis plus de 3 ans, Olivier et son équipe sont des partenaires incontournables pour notre entreprise de toiture plate. Grâce à leur professionnalisme et leur disponibilité, notre chiffre d’affaires a littéralement explosé. »</blockquote><cite>M. Côté, toiture</cite></section>
+  <section class="bloc"><div class="non"><h2>Ce n’est pas pour vous si…</h2>
+    <ul>
+      <li>vous ne pouvez pas livrer plus de travaux en ce moment ;</li>
+      <li>vous ne voulez pas confier vos prix à un représentant.</li>
+    </ul>
+  </div></section>
+</div>
+<div class="fin-mq"><div class="mq"><h2>3 places en 2027 pour la représentation</h2><a class="bouton grand" href="#f">Réserver mon appel de 20 minutes</a></div></div>
+<div class="pied">Korpo Solutions · Terrebonne · <a href="confidentialite.html">Confidentialité</a></div>
+<script src="vendeur.js?v=1"></script>
+<script src="clarity.js?v=3"></script>
+</body>
+</html>
