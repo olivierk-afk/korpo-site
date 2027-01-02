@@ -38,6 +38,7 @@ var PROVENANCE = (function () {
   return h || 'direct';
 })();
 function noter(evenement) {
+  if (evenement === 'demande-envoyee' && window.fbq) window.fbq('track', 'Lead');  // seulement avec l'accord du visiteur
   if (!MESURER) return;
   fetch(MESURE.url, { method: 'POST', keepalive: true, headers: { apikey: MESURE.cle, 'Content-Type': 'application/json' },
     body: JSON.stringify({ p_page: location.pathname.toLowerCase(), p_evenement: evenement, p_provenance: PROVENANCE }) }).catch(function () {});
@@ -213,7 +214,7 @@ function batirMaison() {
   var guet = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     guet.disconnect();
-    import('./maison.js?v=70').then(function (m) {
+    import('./maison.js?v=71').then(function (m) {
       var maison = m.creer(cadre, { calme: matchMedia('(prefers-reduced-motion: reduce)').matches, services: services, traits: document.getElementById('traits') });
       // Une touche ouvre la description du service, une deuxième la referme
       function choisir(metier) {
@@ -234,7 +235,7 @@ if (document.getElementById('maison')) { if (document.readyState === 'complete')
 if (document.getElementById('film')) (function () {
   var racine = document.getElementById('film'), film = null;
   function charger() {
-    return film ? Promise.resolve(film) : import('./film.js?v=70').then(function (m) { return film || (film = window.film = m.creer(racine)); });
+    return film ? Promise.resolve(film) : import('./film.js?v=71').then(function (m) { return film || (film = window.film = m.creer(racine)); });
   }
   function lire() { charger().then(function (f) { f.lire(); }); }
   racine.addEventListener('click', function (e) { if (!film && e.target.closest('.film-grand,.film-jouer')) lire(); });
